@@ -22,7 +22,9 @@
   var DECOR = { teen: ['✨ 🌙', '💡', '🎧'], ket: ['🪐 ✨', '🛰️', '🚀'], a1: ['☀️ 🌳', '🦉', '🌻'] };
   var STARS = { c: 1, r: 2, e: 3, x: 4 };
   // khung tính cỡ nhân vật trong tủ đồ: bỏ lề trống 2 bên (cánh / thú cưng vẫn được vẽ tràn ra ngoài)
-  var figBox = function (cat) { return { x: cat.w * 0.16, y: 0, w: cat.w * 0.68, h: cat.h }; };
+  // bộ đầu to (A1, KET chibi) cần khung rộng hơn, không thì đầu/tay lấn sang dải nhóm bên phải
+  var FIG_X = { a1: 0.05, ket: 0.1 };
+  var figBox = function (cat) { var m = FIG_X[cat.dir] != null ? FIG_X[cat.dir] : 0.16; return { x: cat.w * m, y: 0, w: cat.w * (1 - 2 * m), h: cat.h }; };
   // nhóm lọc trong Shop (gộp nhiều ô cho ít nút, dễ tìm; dải dọc chỉ hiện biểu tượng) – 'new' = hàng mới tuần này
   var SHOP_CATS = [
     ['new', '🆕', 'New'], ['look', '💇', 'Hair & Face', ['hair', 'face']],
@@ -254,7 +256,8 @@
     '.yw-chest .yw-btns button[disabled]{opacity:.45;cursor:default}' +
     '.yw-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:2147483002;font-weight:700;max-width:90vw;text-align:center}' +
     '.yav-head{border-radius:50%}' +
-    '@media(max-width:370px){.yw-tabs .tl{display:none}.yw-tabs button{font-size:17px}}' +
+    // điện thoại: tab = biểu tượng trên, chữ nhỏ dưới (trước đây chữ bị cắt thành 'Wardro…')
+    '@media(max-width:480px){.yw-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:4px 2px;font-size:16px}.yw-tabs .tl{font-size:10.5px;font-weight:800;overflow:hidden;text-overflow:clip;max-width:100%}}' +
     // máy tính: khung game đứng giữa, cột đồ rộng 2 cột
     '@media(min-width:721px){.yw{--yw-lw:360px;--yw-rw:54px;height:calc(100% - 32px);margin:16px auto;border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.35)}.yw.wide{--yw-lw:460px}' +
       '.yw-list .yw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.yw-it b{font-size:12.5px}.yw-rail button{font-size:9.5px}.yw-rail button i{font-size:21px}.yw-rail.ic button i{font-size:23px}' +

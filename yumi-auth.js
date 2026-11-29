@@ -297,7 +297,7 @@
     '.ya-react{display:flex;gap:8px;justify-content:center;margin:-2px 0 12px}' +
     '.ya-react button{border:0;border-radius:99px;padding:8px 14px;font:inherit;font-weight:800;font-size:15px;background:var(--ya-field);color:var(--ya-text);cursor:pointer;transition:transform .15s}' +
     '.ya-react button.on{background:linear-gradient(135deg,var(--ya-acc),var(--ya-acc2));color:#fff}.ya-react button:active{transform:scale(1.15)}.ya-react button[disabled]{cursor:default;opacity:.85}' +
-    '.ya-react small{display:block;font-size:10.5px;font-weight:600;opacity:.8}' +
+    '.ya-react small{display:block;font-size:10.5px;font-weight:600;opacity:.8}.ya-react button.arm{outline:2px solid var(--ya-acc);transform:scale(1.06)}' +
     '.ya-gb{margin-top:14px}.ya-gb .c{background:var(--ya-field);border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:14px;line-height:1.35;position:relative}' +
     '.ya-gb .c b{font-size:13px}.ya-gb .c time{font-size:11px;opacity:.6;margin-left:6px}.ya-gb .c .del{position:absolute;top:4px;right:6px;border:0;background:none;cursor:pointer;font-size:14px;opacity:.6}' +
     '.ya-gb form,.ya-rn form{display:flex;gap:6px;margin-top:8px}.ya-gb input,.ya-rn input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border-radius:12px;border:2px solid var(--ya-line);background:var(--ya-field);color:var(--ya-text)}' +
@@ -655,7 +655,10 @@
     var redraw = function (social) { p.social = social; homeCache(pid, p); var top = card.querySelector('.ya-react'); var gb = card.querySelector('.ya-gb');
       if (top) top.outerHTML = socialTop(p).replace(/<div class="ya-rn">[\s\S]*$/, ''); if (gb) gb.outerHTML = guestbook(p); bindSocial(ov, p, pid, opts); };
     var call = function (body) { return post(Object.assign({ token: token() }, body)).then(function (j) { if (j.auth) { ov.remove(); authFailed(opts); throw new Error('auth'); } if (!j.ok) throw new Error(j.error || 'error'); return j; }); };
-    [].forEach.call(card.querySelectorAll('[data-react]'), function (b) { b.onclick = function () { if (p.me) return; b.disabled = true;
+    [].forEach.call(card.querySelectorAll('[data-react]'), function (b) { b.onclick = function () { if (p.me) return;
+      // chạm lần 1 chỉ chọn (hiện 'Tap again'), chạm lần 2 trong 3 giây mới gửi → không gửi nhầm khi bấm trượt
+      if (!b.dataset.arm) { b.dataset.arm = '1'; var sm = b.querySelector('small'), old = sm && sm.textContent; if (sm) sm.textContent = 'Tap again'; b.classList.add('arm'); setTimeout(function () { delete b.dataset.arm; b.classList.remove('arm'); if (sm) sm.textContent = old; }, 3000); return; }
+      b.disabled = true;
       call({ action: 'react', pid: pid, type: b.dataset.react }).then(function (j) { redraw(j.social); }).catch(function () { b.disabled = false; }); }; });
     var gbf = card.querySelector('.ya-gb form'), gerr = card.querySelector('.ya-gb .ya-gerr');
     if (gbf) gbf.onsubmit = function (e) { e.preventDefault(); var inp = gbf.querySelector('input'), btn = gbf.querySelector('button'); if (!inp.value.trim()) return;
@@ -677,12 +680,8 @@
         }).catch(function (ex) { if (ex.message !== 'auth') rerr.textContent = ex.message; }); };
     }
   }
-  function autoBoard(opts) {
-    if (!me()) return;
-    if (LS.get(DAY_KEY) === today()) return;
-    LS.set(DAY_KEY, today());
-    setTimeout(function () { board(opts); }, (opts && opts.delay) || 600);
-  }
+  // 29/11/2026 (cô): bảng xếp hạng KHÔNG tự bật nữa (chắn đường vào bài tập, bấm trượt mở nhà bạn) – chỉ mở khi bấm 🏆 Ranking. Giữ hàm để các trang gọi không lỗi.
+  function autoBoard(opts) { void opts; }
   function trophy(opts) {
     injectCss();
     var b = document.createElement('button');
@@ -707,8 +706,6 @@
     var t = setTimeout(bye, 4000); pushNow(false).then(function () { clearTimeout(t); bye(); }, function () { clearTimeout(t); bye(); });
   }
   if (ready()) syncOnLoad();
-  // hôm nay bảng xếp hạng sẽ tự bật → tải sẵn ngay (song song với tiến độ), lúc bật lên đã có dữ liệu
-  if (ready() && me() && LS.get(DAY_KEY) !== today()) { try { fetchBoard().catch(function () {}); } catch (_) {} }
 
   // nạp sẵn avatar.js (nhân vật + tủ đồ) để bảng xếp hạng vẽ được nhân vật
   (function () {
