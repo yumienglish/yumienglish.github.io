@@ -562,7 +562,7 @@
         if (j.auth) { boardReq = null; close(); return authFailed(opts).then(function () { return board(opts); }); }
         if (!j.ok) throw new Error(j.error || 'error');
         data = j; LS.set(BOARD_CACHE, { at: Date.now(), data: j });
-        if (j.me) { var a = auth(); if (a) { a.me = j.me; LS.set(KEY, a); } }
+        if (j.me) { var a = auth(); if (a) { a.me = j.me; LS.set(KEY, a); useStyle(); } }
         if (document.body.contains(ov)) render();
       })
       .catch(function () {
@@ -612,9 +612,12 @@
           }).then(function (list) {
             var box = ov.querySelector('#ya-col'); if (!box) return;
             list = list.filter(Boolean);
+            var h3 = box.previousElementSibling; if (h3 && h3.classList.contains('ya-h3')) h3.textContent = '🎒 Collection' + (list.length ? ' (' + list.length + ')' : '');
             box.innerHTML = list.length ? list.map(function (t) { return '<div' + (t.rar === 'x' ? ' class="x"' : '') + '><img src="' + esc(t.url) + '" alt="" loading="lazy">' + esc(t.name) + '</div>'; }).join('')
               : '<span style="opacity:.7;font-size:13px">Nothing yet.</span>';
           });
+        } else if (p.owned && p.owned.length && !style) {
+          var box0 = ov.querySelector('#ya-col'); if (box0) box0.innerHTML = '<span style="opacity:.7;font-size:13px">Nothing yet.</span>';
         }
       }
     }
@@ -717,9 +720,14 @@
     } catch (_) {} };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   })();
+  function clearCache() {
+    boardReq = null; LS.del(BOARD_CACHE);
+    var m = me(); if (m && m.user) LS.del('yumi-homes-' + m.user);
+  }
   window.YumiAuth = { ready: ready, me: me, token: token, require: requireLogin, login: loginScreen, board: board, autoBoard: autoBoard,
     trophy: trophy, home: home, setAvatar: setAvatar, authFailed: authFailed, logout: logout, avatarHtml: avHtml, url: SCRIPT_URL,
+    clearCache: clearCache,
     syncNow: function () { return pushNow(false); },
-    setOutfit: function (str) { var a = auth(); if (!a) return; var st = /^([a-z0-9]+):/.exec(str || ''); a.me.avatar = str; if (st) { a.me.outfits = a.me.outfits || {}; a.me.outfits[st[1]] = str; } LS.set(KEY, a); },
+    setOutfit: function (str) { var a = auth(); if (!a) return; var st = /^([a-z0-9]+):/.exec(str || ''); a.me.avatar = str; if (st) { a.me.outfits = a.me.outfits || {}; a.me.outfits[st[1]] = str; } LS.set(KEY, a); clearCache(); },
     site: SITE_ID };
 })();

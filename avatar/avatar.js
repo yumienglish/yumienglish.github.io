@@ -50,8 +50,8 @@
     LOADING[style] = new Promise(function (res, rej) {
       var s = document.createElement('script');
       s.src = BASE + style + '/catalog.js?v=' + (window.YUMI_AV_V || 1);
-      s.onload = function () { CATS[style] ? res(CATS[style]) : rej(new Error('catalog')); };
-      s.onerror = function () { rej(new Error('catalog')); };
+      s.onload = function () { if (CATS[style]) res(CATS[style]); else { delete LOADING[style]; rej(new Error('catalog')); } };
+      s.onerror = function () { delete LOADING[style]; rej(new Error('catalog')); };
       document.head.appendChild(s);
     });
     return LOADING[style];
@@ -186,6 +186,7 @@
   /* ---------------- CSS ---------------- */
   var CSS = '' +
     // khung kiểu game thay đồ: thanh trên · căn phòng (nhân vật to, dải nhóm dọc, nút lưu nổi) · cột đồ bên phải tự cuộn
+    '.yw-ov,.yw-ov *{box-sizing:border-box}' +
     '.yw-ov{position:fixed;inset:0;z-index:2147483001;background:var(--ya-bg,#120d2b);color:var(--ya-text,#fff);font-family:var(--ya-font,system-ui);overflow:hidden;' +
       '--w1:#2a2157;--w2:#4a3a86;--f1:#6d4c38;--f2:#3f2a20;--rug1:#ff7ab8;--rug2:#c2185b;--win1:#0e0a2e;--win2:#3b2a78}' +
     '.yw-st-ket{--w1:#e6f4ff;--w2:#c9e3ff;--f1:#b9c8df;--f2:#8ea2c2;--rug1:#a8d8ff;--rug2:#5aa9f0;--win1:#0b1240;--win2:#2b3a8f}' +
@@ -201,7 +202,7 @@
     '.yw-tabs{flex:1;min-width:0;display:flex;gap:5px}' +
     '.yw-tabs button{flex:1 1 auto;min-width:0;border:0;border-radius:99px;padding:8px 6px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;background:rgba(255,255,255,.9);color:#3a2f5c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px rgba(0,0,0,.15)}' +
     '.yw-tabs button.on{background:linear-gradient(135deg,var(--ya-acc,#ff2e88),var(--ya-acc2,#8f6cf6));color:#fff}' +
-    '.yw-coin{flex:none;font-weight:800;font-size:15px;background:linear-gradient(135deg,#ffcf3f,#ff9f1c);color:#3b2300;border-radius:99px;padding:7px 11px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15)}' +
+    '.yw-coin{flex:none;font-weight:800;font-size:15px;background:#fff7dc;color:#5a3300;border:2px solid #f5a623;border-radius:99px;padding:5px 11px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.18)}' +
     // căn phòng + nhân vật
     '.yw-zone{grid-area:zone;position:relative;min-width:0;min-height:0}' +
     '.yw-win{position:absolute;top:3%;right:calc(var(--yw-rw) + 18px);width:28%;max-width:150px;aspect-ratio:6/5;border-radius:10px;border:5px solid rgba(255,255,255,.95);background:linear-gradient(var(--win1),var(--win2));display:flex;align-items:center;justify-content:center;font-size:clamp(13px,3.6vw,24px);box-shadow:0 2px 0 rgba(0,0,0,.12)}' +
@@ -236,8 +237,9 @@
     '.yw-it small.yw-ltdt{color:#e53935;opacity:1;font-weight:800}' +
     '.yw-chk{position:absolute;top:5px;right:5px;z-index:1;width:20px;height:20px;border-radius:50%;background:var(--ya-acc,#ff2e88);color:#fff;font-size:12px;font-weight:900;line-height:20px;box-shadow:0 0 0 2px #fff}' +
     '.yw-new,.yw-soon{position:absolute;top:5px;left:5px;z-index:1;color:#fff;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:99px;background:linear-gradient(135deg,#ff2e88,#ffb300)}.yw-soon{background:#e53935}' +
-    '.yw-buy{display:block;margin-top:5px;border:0;border-radius:10px;padding:6px 4px;font:inherit;font-weight:800;font-size:12px;cursor:pointer;background:linear-gradient(135deg,#ffcf3f,#ff9f1c);color:#3b2300;width:100%}' +
-    '.yw-buy[disabled]{opacity:.45;cursor:default}' +
+    '.yw-buy{display:block;margin-top:5px;border:1.5px solid #e08e0b;border-radius:10px;padding:6px 4px;font:inherit;font-weight:800;font-size:12px;cursor:pointer;background:linear-gradient(180deg,#fff3c4,#ffd24c);color:#4a2900;width:100%}' +
+    '.yw-buy[disabled]{opacity:.55;cursor:default}' +
+    '.yw-retry{display:inline-block;margin-top:6px;border:0;border-radius:12px;padding:8px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--ya-acc,#ff2e88),var(--ya-acc2,#8f6cf6))}' +
     '.yw-own{display:block;margin-top:5px;font-size:11px;font-weight:800;color:#2e9d4f}.yw-dark .yw-own{color:#7ee2a0}' +
     '.yw-it.lock{cursor:default;opacity:.6}.yw-it.lock .yw-th{filter:grayscale(.5)}' +
     '.yw-cn{display:inline-block;margin-left:4px;background:linear-gradient(135deg,#ff2e88,#ffb300);color:#fff;font-size:9px;font-weight:800;padding:1px 5px;border-radius:99px;animation:yw-pulse 1.6s ease-in-out infinite}' +
@@ -256,7 +258,8 @@
     '.yw-chest .yw-btns button[disabled]{opacity:.45;cursor:default}' +
     '.yw-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:2147483002;font-weight:700;max-width:90vw;text-align:center}' +
     '.yav-head{border-radius:50%}' +
-    // điện thoại: tab = biểu tượng trên, chữ nhỏ dưới (trước đây chữ bị cắt thành 'Wardro…')
+    // điện thoại: tab = biểu tượng trên, chữ nhỏ dưới (trước đây chữ bị cắt thành 'Wardro…'); tab Chest rộng → hạ cửa sổ xuống dưới nút Save để không đè nhau
+    '@media(max-width:720px){.yw.wide .yw-win{top:56px;right:10px;width:44%}.yw.wide .yw-dec.a{top:26%}}' +
     '@media(max-width:480px){.yw-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:4px 2px;font-size:16px}.yw-tabs .tl{font-size:10.5px;font-weight:800;overflow:hidden;text-overflow:clip;max-width:100%}}' +
     // máy tính: khung game đứng giữa, cột đồ rộng 2 cột
     '@media(min-width:721px){.yw{--yw-lw:360px;--yw-rw:54px;height:calc(100% - 32px);margin:16px auto;border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.35)}.yw.wide{--yw-lw:460px}' +
@@ -280,6 +283,7 @@
       .then(function (r) { return r.json(); }).then(function (j) { return wkeep(style, g, j); });
   }
   function toast(msg) { var t = document.createElement('div'); t.className = 'yw-toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+  function errMsg(e, fb) { var m = String(e && e.message || e || ''); return !m || /Failed to fetch|NetworkError|Load failed|JSON/i.test(m) ? (fb || 'Connection error, please try again 😢') : m; }
   function myOutfit(style) { // nhân vật bộ này (mỗi bộ teen / ket lưu riêng)
     var me = A() && A().me(); if (!me) return null;
     var p = me.outfits && me.outfits[style] ? parse(me.outfits[style]) : null;
@@ -304,7 +308,7 @@
         ov.classList.add(th.bg && !th.dark ? 'yw-light' : 'yw-dark'); // trang nền sáng / tối
         document.body.appendChild(ov);
         try { document.documentElement.style.overflow = 'hidden'; } catch (_) {}
-        var W = null, tab = creating ? 'wardrobe' : (opts.tab || 'wardrobe'), slot = creating ? 'body' : 'hair', busy = false, got = null, shopCat = '';
+        var W = null, tab = creating ? 'wardrobe' : (opts.tab || 'wardrobe'), slot = creating ? 'body' : 'hair', busy = false, got = null, shopCat = '', loadErr = false, reqId = 0;
         var saved = myOutfit(style) || {}, cur = withDefaults(cat, saved);
         var G = function () { return genderOf(cat, cur); };
         W = creating ? null : wcached(style, G()); // hiện ngay bản lần trước
@@ -320,16 +324,28 @@
         var vis = function (it) { return !it.hide && (it.slot === 'body' || fitG(it, G())); }; // Boy/Girl luôn chọn được
         var owns = function (id) { var it = cat.items[id]; return vis(it) && (it.src === 'free' || (W && W.owned.indexOf(id) >= 0)); };
         var thumb = function (it) { it = variant(it, G()); return '<div class="yw-th"><img loading="lazy" alt="" src="' + esc(BASE + cat.dir + '/' + (it.thumb || it.img)) + '"></div>'; };
-        var refetch = function () { wallet(style, G()).then(function (j) { if (j.ok) { W = j; draw(); } }).catch(function () {}); };
+        var refetch = function () {
+          var id = ++reqId, g0 = G(); loadErr = false;
+          return wallet(style, g0).then(function (j) {
+            if (id !== reqId) return;
+            if (j && j.ok) { W = j; loadErr = false; draw(); }
+            else if (j && j.auth) { A().authFailed({}).then(function () { refetch(); }); }
+            else { loadErr = true; draw(); }
+          }).catch(function () { if (id === reqId) { loadErr = true; draw(); } });
+        };
         var base = function () { return withDefaults(cat, saved); };
-        var mineNow = function (id) { var it = cat.items[id]; return !!it && (it.src === 'free' || !!(W && W.owned.indexOf(id) >= 0)); };
+        var mineNow = function (id) { var it = cat.items[id]; return !!it && !it.hide && (it.slot === 'body' || fitG(it, G())) && (it.src === 'free' || !!(W && W.owned.indexOf(id) >= 0)); };
         var notMine = function () { return Object.keys(cur).filter(function (s) { return cur[s] && !mineNow(cur[s]); }); }; // ô đang mặc thử đồ chưa mua
-        // cởi món ở ô này → trả lại món đã lưu (nếu có); nhóm quần áo trống hẳn → mặc lại quần áo đã lưu
+        // cởi món ở ô này → trả lại món đã lưu hợp giới tính (nếu có), không thì trả đồ mặc định của thân hiện tại
         var CLOTHES = ['top', 'bottom', 'dress', 'set'];
         var takeOff = function (s) {
-          var b = base(), off = cur[s]; delete cur[s];
+          var b = base(), d = cat.defaults && cat.defaults[cur.body] || {}, off = cur[s]; delete cur[s];
           if (b[s] && b[s] !== off && mineNow(b[s])) cur[s] = b[s];
-          if (CLOTHES.indexOf(s) >= 0 && !CLOTHES.some(function (k) { return cur[k]; })) CLOTHES.forEach(function (k) { if (b[k] && mineNow(b[k])) cur[k] = b[k]; });
+          else if (d[s] && d[s] !== off && mineNow(d[s])) cur[s] = d[s];
+          if (CLOTHES.indexOf(s) >= 0 && !CLOTHES.some(function (k) { return cur[k]; })) {
+            CLOTHES.forEach(function (k) { if (b[k] && mineNow(b[k])) cur[k] = b[k]; });
+            if (!CLOTHES.some(function (k) { return cur[k]; })) CLOTHES.forEach(function (k) { if (d[k] && mineNow(d[k])) cur[k] = d[k]; });
+          }
           cur = normalize(cur, cur.set ? 'set' : cur.dress ? 'dress' : 'top');
         };
         var lastView = '';
@@ -339,8 +355,10 @@
           var z = ov.querySelector('.yw-figwrap'), f = ov.querySelector('.yw-fig'); if (!z || !f) return;
           var b = figBox(cat), w = Math.min(z.clientWidth, z.clientHeight * b.w / b.h); f.style.width = Math.max(80, Math.floor(w)) + 'px';
         }
+        function onKey(e) { if (e.key === 'Escape' && !creating && !busy) { var x = ov.querySelector('[data-x]'); if (x) x.click(); } }
         window.addEventListener('resize', fit);
-        function close(v) { window.removeEventListener('resize', fit); ov.remove(); try { document.documentElement.style.overflow = ''; } catch (_) {} resolve(v); }
+        document.addEventListener('keydown', onKey);
+        function close(v) { window.removeEventListener('resize', fit); document.removeEventListener('keydown', onKey); ov.remove(); try { document.documentElement.style.overflow = ''; } catch (_) {} resolve(v); }
         function draw() {
           var dirty = JSON.stringify(cur) !== JSON.stringify(base());
           var oldList = ov.querySelector('.yw-list'), oldRail = ov.querySelector('.yw-rail');
@@ -360,7 +378,7 @@
               mine.map(function (id) { var it = cat.items[id];
                 return '<button class="yw-it yw-r-' + (it.rar || 'c') + (cur[slot] === id ? ' on' : '') + '" data-eq="' + id + '">' + chk(id) + thumb(it) + '<b>' + esc(it.name) + '</b>' + (slot === 'body' ? '' : stars(it)) + '</button>'; }).join('') + '</div>';
           } else if (tab === 'shop') {
-            if (!W) body = '<p class="yw-note">Loading the shop…</p>';
+            if (!W) body = loadErr ? '<p class="yw-note">Couldn’t load the shop 😢<br><button type="button" class="yw-retry" data-retry>🔄 Try again</button></p>' : '<p class="yw-note">Loading the shop…</p>';
             else {
               var fresh = W.fresh || [], ev = hasEv(W.event) ? W.event : null;
               var soon = !ev && eventSoon(); if (!hasEv(soon)) soon = null; // bộ nhân vật không có đồ sự kiện (vd A1) → không hiện
@@ -396,7 +414,9 @@
           } else {
             var left = items(function (it, id) { return it.src === 'chest' && vis(it) && !(it.rel && it.rel > todayStr()) && !(it.end && it.end < todayStr()) && !(W && W.owned.indexOf(id) >= 0); }).length;
             if (W && hasEv(W.event)) body += '<div class="yw-ev">🎄 Christmas items inside!<small>Snow Queen, Ice Prince, snowflake wings… until ' + dm(W.event.end) + '</small></div>';
-            body += '<div class="yw-chest">' + (got ? '<div class="yw-got">' + thumb(cat.items[got]) + '<b>👑 ' + esc(cat.items[got].name) + '</b></div>' : '<div class="yw-box' + (busy ? ' shake' : '') + '">💎</div>') +
+            var gotIt = got && cat.items[got];
+            body += '<div class="yw-chest">' + (gotIt ? '<div class="yw-got">' + thumb(gotIt) + '<b>👑 ' + esc(gotIt.name) + '</b></div>' : '<div class="yw-box' + (busy ? ' shake' : '') + '">💎</div>') +
+              (!W && loadErr ? '<p class="yw-note">Couldn’t load your wallet 😢<br><button type="button" class="yw-retry" data-retry>🔄 Try again</button></p>' : '') +
               '<p class="yw-note">The Exquisite Chest holds <b>exclusive</b> items you can’t buy in the shop, and it never gives you something you already have. ' + left + ' item' + (left === 1 ? '' : 's') + ' left to find.<span class="yw-vi">Rương Exquisite chứa đồ độc quyền không bán ở shop, và luôn ra món em chưa có.</span></p>' +
               '<div class="yw-btns"><button data-chest="free" ' + (busy || !W || !W.freeChests || !left ? 'disabled' : '') + '>🎁 Open free chest (' + (W ? W.freeChests : 0) + ')</button>' +
               '<button data-chest="coins" ' + (busy || !W || W.coins < W.chestPrice || !left ? 'disabled' : '') + '>🪙 ' + (W ? W.chestPrice : 600) + ' coins</button></div>' +
@@ -419,55 +439,77 @@
         }
         function bind() {
           var q = function (s) { return [].slice.call(ov.querySelectorAll(s)); };
-          q('[data-x]').forEach(function (b) { b.onclick = function () { if (JSON.stringify(cur) !== JSON.stringify(base()) && !confirm('You haven’t saved your character. Leave anyway?')) return; close(); }; });
-          q('[data-t]').forEach(function (b) { b.onclick = function () { tab = b.dataset.t; got = null; draw(); }; });
-          q('[data-s]').forEach(function (b) { b.onclick = function () { slot = b.dataset.s; draw(); }; });
-          q('[data-c]').forEach(function (b) { b.onclick = function () { shopCat = b.dataset.c; draw(); }; });
-          q('[data-eq]').forEach(function (b) { b.onclick = function () { var id = b.dataset.eq; if (id) { cur[slot] = id; cur = normalize(cur, slot); } else delete cur[slot];
+          q('[data-retry]').forEach(function (b) { b.onclick = function () { if (busy) return; loadErr = false; draw(); refetch(); }; });
+          q('[data-x]').forEach(function (b) { b.onclick = function () { if (busy) return; if (JSON.stringify(cur) !== JSON.stringify(base()) && !confirm('You haven’t saved your character. Leave anyway?')) return; close(); }; });
+          q('[data-t]').forEach(function (b) { b.onclick = function () { if (busy) return; tab = b.dataset.t; got = null; draw(); }; });
+          q('[data-s]').forEach(function (b) { b.onclick = function () { if (busy) return; slot = b.dataset.s; draw(); }; });
+          q('[data-c]').forEach(function (b) { b.onclick = function () { if (busy) return; shopCat = b.dataset.c; draw(); }; });
+          q('[data-eq]').forEach(function (b) { b.onclick = function () { if (busy) return; var id = b.dataset.eq; if (id) { cur[slot] = id; cur = normalize(cur, slot); } else delete cur[slot];
             // chọn Boy/Girl → bỏ đồ khác giới + đồ cơ bản của giới mới (lúc tạo: thay hết), shop/rương theo giới mới
-            if (slot === 'body' && id) { applyBody(creating); if (!creating) refetch(); }
+            if (slot === 'body' && id) { applyBody(creating); if (!creating) { W = wcached(style, G()); refetch(); } }
             draw(); }; });
           q('[data-try]').forEach(function (b) { b.onclick = function (e) {
-            if (e.target.closest('[data-buy]')) return;
+            if (busy || e.target.closest('[data-buy]')) return;
             var id = b.dataset.try, it = cat.items[id];
             if (cur[it.slot] === id) { takeOff(it.slot); if (it.slot === 'hair' && !cur.hair) cur.hair = id; } // tóc không để trống
             else { cur[it.slot] = id; cur = normalize(cur, it.slot); }
             draw(); }; });
           q('[data-buy]').forEach(function (b) { b.onclick = function (e) {
-            e.stopPropagation();
-            var id = b.dataset.buy, it = cat.items[id];
+            e.stopPropagation(); if (busy) return;
+            var id = b.dataset.buy, it = cat.items[id], reqG = G();
             if (!confirm('Buy "' + it.name + '" for ' + it.price + ' coins?')) return;
             busy = true; draw();
-            api({ action: 'buy', style: style, item: id, g: G() }).then(function (j) {
+            api({ action: 'buy', style: style, item: id, g: reqG }).then(function (j) {
               if (j.auth) return A().authFailed({}).then(function () { busy = false; draw(); });
-              if (!j.ok) throw new Error(j.error); W = wkeep(style, G(), j); cur[it.slot] = id; cur = normalize(cur, it.slot); toast('🎉 You got ' + it.name + '! Don’t forget to tap Save');
-            }).catch(function (e) { toast(e.message); }).then(function () { busy = false; draw(); });
+              if (!j.ok) throw new Error(j.error); W = wkeep(style, reqG, j); cur[it.slot] = id; cur = normalize(cur, it.slot);
+              if (A() && A().clearCache) A().clearCache();
+              toast('🎉 You got ' + it.name + '! Don’t forget to tap Save');
+            }).catch(function (e) { toast(errMsg(e)); }).then(function () { busy = false; draw(); });
           }; });
           q('[data-chest]').forEach(function (b) { b.onclick = function () {
-            var pay = b.dataset.chest;
+            if (busy) return;
+            var pay = b.dataset.chest, reqG = G();
             if (pay === 'coins' && !confirm('Open a chest for ' + W.chestPrice + ' coins?')) return;
             busy = true; got = null; draw();
             var t0 = Date.now();
-            api({ action: 'chest', style: style, pay: pay, g: G() }).then(function (j) {
+            api({ action: 'chest', style: style, pay: pay, g: reqG }).then(function (j) {
+              if (j.auth) return A().authFailed({}).then(function () { busy = false; draw(); });
               if (!j.ok) throw new Error(j.error);
-              return new Promise(function (r) { setTimeout(r, Math.max(0, 1400 - (Date.now() - t0))); }).then(function () { W = wkeep(style, G(), j); got = j.got; var it = cat.items[j.got]; cur[it.slot] = j.got; cur = normalize(cur, it.slot); });
-            }).catch(function (e) { toast(e.message); }).then(function () { busy = false; draw(); });
+              return new Promise(function (r) { setTimeout(r, Math.max(0, 1400 - (Date.now() - t0))); }).then(function () {
+                W = wkeep(style, reqG, j); got = j.got;
+                var it = cat.items[j.got];
+                if (it) { cur[it.slot] = j.got; cur = normalize(cur, it.slot); toast('👑 You got ' + it.name + '! Don’t forget to tap Save'); }
+                else toast('👑 You won a new item! Reload the page to wear it.');
+                if (A() && A().clearCache) A().clearCache();
+              });
+            }).catch(function (e) { toast(errMsg(e)); }).then(function () { busy = false; draw(); });
           }; });
           q('[data-save]').forEach(function (b) { b.onclick = function () {
-            if (!creating) { var nm = notMine(); if (nm.length) { nm.forEach(takeOff); draw(); } } // đồ mặc thử chưa mua → tự gỡ ra (không hỏi)
-            var sb = ov.querySelector('[data-save]'); sb.disabled = true; sb.textContent = '…';
+            if (busy) return;
+            if (!creating) {
+              var nm = notMine();
+              if (nm.length) {
+                nm.forEach(takeOff); draw();
+                if (JSON.stringify(cur) === JSON.stringify(base())) { toast('🛍️ Buy try-on items first to save them!'); return; }
+              }
+            }
+            busy = true;
+            var sb = ov.querySelector('[data-save]'); if (sb) { sb.disabled = true; sb.textContent = '…'; }
             var o = Object.assign({}, cur);
             api({ action: 'outfit', style: style, outfit: o }).then(function (j) {
-              if (j.auth) return A().authFailed({}).then(function () { draw(); });
+              if (j.auth) return A().authFailed({}).then(function () { busy = false; draw(); });
               if (!j.ok) throw new Error(j.error);
-              saved = parse(j.outfit).o; setMyOutfit(j.outfit); toast('✅ Character saved!');
+              saved = parse(j.outfit).o; cur = withDefaults(cat, saved); setMyOutfit(j.outfit);
+              if (A() && A().clearCache) A().clearCache();
+              toast('✅ Character saved!');
+              busy = false;
               if (creating) close(j.outfit); else draw();
               if (opts.onSave) opts.onSave(j.outfit);
-            }).catch(function (e) { toast(e.message || 'Couldn’t save, please try again'); draw(); });
+            }).catch(function (e) { busy = false; toast(errMsg(e, 'Couldn’t save, please try again')); draw(); });
           }; });
         }
         draw();
-        wallet(style, G()).then(function (j) { if (j.ok) { W = j; draw(); } else if (j.auth) { A().authFailed({}).then(function () { return wallet(style, G()); }).then(function (k) { if (k && k.ok) { W = k; draw(); } }); } }).catch(function () {});
+        if (!creating) refetch();
       });
     });
   }
@@ -487,9 +529,9 @@
   function button(opts) {
     injectCss();
     var b = document.createElement('button'); b.type = 'button'; b.className = 'ya-trophy'; b.style.background = 'linear-gradient(135deg,#7c4dff,#ff2e88)';
-    var ev = eventNow(); b.setAttribute('data-yw-btn', '1'); b._ywOpts = opts || {};
+    var ev = opts && opts.style === 'a1' ? null : eventNow(); b.setAttribute('data-yw-btn', '1'); b._ywOpts = opts || {};
     b.innerHTML = (ev ? ev.icon : '👕') + ' <span>' + esc((opts && opts.label) || 'Wardrobe') + '</span>';
-    b.onclick = function () { open(opts); };
+    b.onclick = function () { open(opts).catch(function () { toast('Couldn’t open Wardrobe 😢 Check your connection'); }); };
     return b;
   }
   /** Mini game xong 1 lượt → +5 xu (máy chủ giới hạn 3 lượt/ngày). */
