@@ -1,5 +1,5 @@
 /* Bộ nhân vật KET (chibi vũ trụ ~11 tuổi). Sinh bằng build-ket.mjs – khớp AV_CATALOG.ket trong Code.gs. */
-YumiAvatar.register('ket', {"w":1024,"h":1536,"dir":"ket","head":{"x":262,"y":50,"w":500,"h":500},"defaults":{"kbm":{"hair":"kmh1","top":"kmt1","bottom":"kmb1","shoes":"kms1"},"kbf":{"hair":"kfh1","top":"kft1","bottom":"kfb1","shoes":"kfs1"}}, "items": {
+YumiAvatar.register('ket', {"w":1024,"h":1536,"dir":"ket","head":{"x":232,"y":0,"w":560,"h":560},"defaults":{"kbm":{"hair":"kmh1","top":"kmt1","bottom":"kmb1","shoes":"kms1"},"kbf":{"hair":"kfh1","top":"kft1","bottom":"kfb1","shoes":"kfs1"}}, "items": {
  "kbm": {
   "slot": "body",
   "name": "Boy",

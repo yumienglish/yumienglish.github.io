@@ -1,5 +1,5 @@
 /* Bộ nhân vật A1 KID (bé ~9 tuổi, 3D mềm, chủ đề rừng/thú). Sinh bằng D:/yumi-art/build-a1.mjs – khớp AV_CATALOG.a1 trong Code.gs. */
-YumiAvatar.register('a1', {"w":1024,"h":1536,"dir":"a1","head":{"x":187,"y":80,"w":650,"h":650},"defaults":{"abm":{"hair":"amh1","top":"amt1","bottom":"amb1","shoes":"ams1"},"abf":{"hair":"afh1","top":"aft1","bottom":"afb1","shoes":"afs1"}}, "items": {
+YumiAvatar.register('a1', {"w":1024,"h":1536,"dir":"a1","head":{"x":152,"y":0,"w":720,"h":720},"defaults":{"abm":{"hair":"amh1","top":"amt1","bottom":"amb1","shoes":"ams1"},"abf":{"hair":"afh1","top":"aft1","bottom":"afb1","shoes":"afs1"}}, "items": {
  "abm": {
   "slot": "body",
   "name": "Boy",

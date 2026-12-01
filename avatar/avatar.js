@@ -32,7 +32,7 @@
     ['acc', '🧢', 'Accessories', ['hat', 'glasses', 'bag', 'hand']], ['pets', '🐾', 'Pets', ['pet', 'petacc']], ['wings', '🪽', 'Wings', ['wings']]
   ];
   // thứ tự vẽ (dưới → trên)
-  var Z = ['wings', 'body', 'bottom', 'shoes', 'top', 'dress', 'set', 'face', 'hair', 'glasses', 'hat', 'bag', 'hand', 'petacc', 'pet']; // đồ thú cưng (đệm, bệ, hộp quà) nằm dưới thú cưng
+  var Z = ['wings', 'body', 'bottom', 'shoes', 'top', 'dress', 'set', 'bag', 'face', 'hair', 'glasses', 'hat', 'hand', 'petacc', 'pet']; // túi dưới tóc dài; đồ thú cưng (đệm, bệ, hộp quà) dưới thú cưng
   var RAR = { c: 'Common', r: 'Rare', e: 'Epic', x: 'Exquisite' };
   // Sự kiện (khớp AV_EVENTS trong Code.gs): đồ giới hạn thời gian
   var EVENTS = [{ id: 'xmas', icon: '🎄', name: 'Christmas Event', start: '2026-12-01', end: '2026-12-31' }];
@@ -111,7 +111,7 @@
   }
   /** HTML nhân vật từ chuỗi outfit (bảng xếp hạng). Danh mục chưa nạp → chỗ trống, nạp xong tự vẽ lại. */
   /* Đầu nhân vật (bảng xếp hạng, trang chủ): ghép các lớp thành 1 ảnh nhỏ 128px rồi nhớ lại → mỗi bạn 1 ảnh nhỏ thay vì 5–8 lớp ảnh lớn. */
-  var HEAD_PX = 128, HEAD_VER = 'h4', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
+  var HEAD_PX = 128, HEAD_VER = 'h5', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
   var canHead = (function () { try { var c = document.createElement('canvas'); return !!(c.getContext && c.getContext('2d')); } catch (_) { return false; } })();
   function headStore() { try { return JSON.parse(localStorage.getItem(HKEY)) || {}; } catch (_) { return {}; } }
   function headGet(k) {
