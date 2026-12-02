@@ -34,6 +34,7 @@
   // thứ tự vẽ (dưới → trên)
   var Z = ['wings', 'body', 'bottom', 'shoes', 'top', 'dress', 'set', 'bag', 'face', 'hair', 'glasses', 'hat', 'hand', 'petacc', 'pet']; // túi dưới tóc dài; đồ thú cưng (đệm, bệ, hộp quà) dưới thú cưng
   var RAR = { c: 'Common', r: 'Rare', e: 'Epic', x: 'Exquisite' };
+  var CHEST_SKIP = ['pet', 'petacc', 'hand']; // rương không rơi thú cưng, đệm ngồi, đồ cầm tay
   // Sự kiện (khớp AV_EVENTS trong Code.gs): đồ giới hạn thời gian
   var EVENTS = [{ id: 'xmas', icon: '🎄', name: 'Christmas Event', start: '2026-12-01', end: '2026-12-31' }];
   var todayStr = function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
@@ -247,15 +248,79 @@
     '.yw-note{font-size:11.5px;opacity:.85;margin:2px 2px 8px;line-height:1.35}.yw-vi{display:block;font-size:10.5px;opacity:.7;font-style:italic;margin-top:2px}' +
     '.yw-sec{font-size:11px;font-weight:800;opacity:.8;margin:14px 2px 6px}' +
     '.yw-ev{background:linear-gradient(135deg,#c62828,#2e7d32);color:#fff;border-radius:12px;padding:7px 9px;margin:0 0 8px;font-weight:800;font-size:12px;line-height:1.25}.yw-ev small{display:block;font-weight:600;opacity:.92;font-size:10.5px;margin-top:2px}' +
-    // rương
-    '.yw-chest{text-align:center;padding:6px 2px}' +
-    '.yw-chest .yw-box{font-size:80px;line-height:1;display:inline-block;filter:drop-shadow(0 0 18px rgba(255,213,79,.7))}' +
-    '.yw-chest .yw-box.shake{animation:yw-sh .6s infinite}@keyframes yw-sh{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}' +
-    '.yw-chest .yw-got{max-width:200px;margin:8px auto;animation:yw-pop .5s cubic-bezier(.2,1.5,.5,1)}@keyframes yw-pop{from{transform:scale(.3);opacity:0}}' +
+    // rương 3D + hiệu ứng mở rương + thẻ nhận quà (Mặc luôn / Cất đi) + thông báo nhận rương khi vào web
+    '.yw-chest{text-align:center;padding:4px 2px;position:relative}' +
+    '.yw-c3d-stage{position:relative;width:210px;height:166px;margin:0 auto 4px;perspective:680px;overflow:visible}' +
+    '.yw-c3d-rays{position:absolute;left:50%;top:48%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .45s ease;' +
+      'background:repeating-conic-gradient(from 0deg,rgba(255,224,102,.48) 0 12deg,transparent 12deg 24deg);-webkit-mask-image:radial-gradient(circle,#000 18%,transparent 70%);mask-image:radial-gradient(circle,#000 18%,transparent 70%)}' +
+    '.yw-c3d-stage.st-shake .yw-c3d-rays{opacity:.45;animation:yw-spin 9s linear infinite}' +
+    '.yw-c3d-stage.st-open .yw-c3d-rays,.yw-c3d-stage.st-reveal .yw-c3d-rays{opacity:1;animation:yw-spin 7s linear infinite}' +
+    '@keyframes yw-spin{to{transform:rotate(360deg)}}' +
+    '.yw-c3d-shadow{position:absolute;left:50%;bottom:10px;width:136px;height:26px;margin-left:-68px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.46),transparent 70%);transition:transform .3s}' +
+    '.yw-c3d-stage.st-idle .yw-c3d-shadow{animation:yw-csh 2.8s ease-in-out infinite}' +
+    '@keyframes yw-csh{50%{transform:scale(.88);opacity:.65}}' +
+    '.yw-c3d{position:absolute;left:50%;top:58%;width:136px;height:92px;margin:-46px 0 0 -68px;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-22deg)}' +
+    '.yw-c3d-stage.st-idle .yw-c3d{animation:yw-cfloat 2.8s ease-in-out infinite}' +
+    '@keyframes yw-cfloat{0%,100%{transform:translateY(0) rotateX(-14deg) rotateY(-22deg)}50%{transform:translateY(-8px) rotateX(-11deg) rotateY(-13deg)}}' +
+    '.yw-c3d-stage.st-shake .yw-c3d{animation:yw-cshake .42s ease-in-out infinite}' +
+    '@keyframes yw-cshake{0%,100%{transform:translateY(3px) scale(1.03,.96) rotateX(-14deg) rotateY(-20deg) rotateZ(0)}20%{transform:translateY(-2px) scale(.98,1.04) rotateX(-12deg) rotateY(-28deg) rotateZ(-7deg)}45%{transform:translateY(4px) scale(1.05,.94) rotateX(-16deg) rotateY(-12deg) rotateZ(7deg)}70%{transform:translateY(-4px) scale(.97,1.05) rotateX(-12deg) rotateY(-26deg) rotateZ(-6deg)}85%{transform:translateY(2px) scale(1.04,.95) rotateX(-15deg) rotateY(-14deg) rotateZ(5deg)}}' +
+    '.yw-c3d-stage.st-open .yw-c3d,.yw-c3d-stage.st-reveal .yw-c3d{transform:translateY(14px) scale(.9) rotateX(-16deg) rotateY(-18deg);transition:transform .55s cubic-bezier(.2,1.3,.4,1)}' +
+    // thân rương 3D
+    '.yw-c3d-base{position:absolute;left:0;bottom:0;width:136px;height:56px;transform-style:preserve-3d}' +
+    '.yw-c3d-base>i,.yw-c3d-lid>i{position:absolute;display:block;font-style:normal;backface-visibility:visible}' +
+    '.yw-c3d-base .f{width:136px;height:56px;transform:translateZ(38px);border-radius:0 0 8px 8px;border:3px solid #f7c948;box-sizing:border-box;' +
+      'background:linear-gradient(90deg,transparent 14px,#f7c948 14px,#ffe89e 20px,#d48a0c 26px,transparent 26px,transparent 104px,#f7c948 104px,#ffe89e 110px,#d48a0c 116px,transparent 116px),' +
+      'repeating-linear-gradient(180deg,#8b4a1e 0 16px,#723914 16px 18px,#9e5624 18px 34px,#6b3310 34px 36px);box-shadow:inset 0 -8px 14px rgba(0,0,0,.35)}' +
+    '.yw-c3d-base .b{width:136px;height:56px;transform:rotateY(180deg) translateZ(38px);background:#4a240c;border:3px solid #c98a18;border-radius:0 0 8px 8px}' +
+    '.yw-c3d-base .r{width:76px;height:56px;left:30px;transform:rotateY(90deg) translateZ(68px);border:3px solid #d99b1e;border-radius:0 0 6px 6px;' +
+      'background:radial-gradient(circle at 50% 54%,transparent 9px,#f7c948 10px 14px,transparent 15px),repeating-linear-gradient(180deg,#6e3714 0 16px,#54270c 16px 18px)}' +
+    '.yw-c3d-base .l{width:76px;height:56px;left:30px;transform:rotateY(-90deg) translateZ(68px);border:3px solid #d99b1e;border-radius:0 0 6px 6px;background:repeating-linear-gradient(180deg,#7a3f18 0 16px,#5c2c0e 16px 18px)}' +
+    '.yw-c3d-base .in{width:128px;height:68px;left:4px;top:-34px;transform:rotateX(90deg) translateZ(0px);background:radial-gradient(circle,#fffef0 12%,#ffd54f 48%,#ff8f00 84%,#4d2200 100%);box-shadow:0 0 28px rgba(255,213,79,.85)}' +
+    '.yw-c3d-lock{position:absolute;left:50%;top:-11px;width:28px;height:28px;margin-left:-14px;border-radius:8px;background:linear-gradient(145deg,#fff0a8,#f5a623 55%,#b86b00);border:2px solid #fff7d1;box-shadow:0 3px 8px rgba(0,0,0,.35),0 0 12px rgba(255,213,79,.6);display:flex;align-items:center;justify-content:center}' +
+    '.yw-c3d-lock:after{content:"";width:11px;height:11px;transform:rotate(45deg);border-radius:2px;background:linear-gradient(135deg,#7ef9ff,#22d3ee 55%,#0284c7);box-shadow:0 0 10px #5ce1e6}' +
+    '.yw-c3d-stage.st-shake .yw-c3d-lock{box-shadow:0 0 22px #fff2a6,0 0 36px #ffcf3f}' +
+    // nắp rương 3D có bản lề thật phía sau
+    '.yw-c3d-lid{position:absolute;left:0;top:0;width:136px;height:36px;transform-style:preserve-3d;transform-origin:50% 36px -38px;transition:transform .72s cubic-bezier(.18,1.32,.38,1)}' +
+    '.yw-c3d-stage.st-open .yw-c3d-lid,.yw-c3d-stage.st-reveal .yw-c3d-lid{transform:rotateX(114deg)}' +
+    '.yw-c3d-lid .lf{width:136px;height:36px;transform:translateZ(38px);border-radius:14px 14px 0 0;border:3px solid #f7c948;border-bottom:3px solid #ffe89e;box-sizing:border-box;' +
+      'background:linear-gradient(90deg,transparent 14px,#f7c948 14px,#fff0b3 20px,#d48a0c 26px,transparent 26px,transparent 104px,#f7c948 104px,#fff0b3 110px,#d48a0c 116px,transparent 116px),' +
+      'linear-gradient(180deg,#b86932,#8a481c 65%,#6d3512)}' +
+    '.yw-c3d-lid .lb{width:136px;height:36px;transform:rotateY(180deg) translateZ(38px);background:#592b0e;border:3px solid #c98a18;border-radius:14px 14px 0 0}' +
+    '.yw-c3d-lid .lt{width:136px;height:76px;top:-38px;transform:rotateX(90deg) translateZ(0px);border:3px solid #f7c948;border-radius:10px;box-sizing:border-box;' +
+      'background:linear-gradient(90deg,transparent 14px,#f7c948 14px,#fff2ba 20px,#d48a0c 26px,transparent 26px,transparent 104px,#f7c948 104px,#fff2ba 110px,#d48a0c 116px,transparent 116px),' +
+      'linear-gradient(180deg,#c9783e,#9c5323 50%,#7d3f18)}' +
+    '.yw-c3d-lid .lr{width:76px;height:36px;left:30px;transform:rotateY(90deg) translateZ(68px);border:3px solid #d99b1e;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#8c491d,#5f2d0f)}' +
+    '.yw-c3d-lid .ll{width:76px;height:36px;left:30px;transform:rotateY(-90deg) translateZ(68px);border:3px solid #d99b1e;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#995122,#6b3412)}' +
+    // cột sáng vàng phóng lên từ lòng rương khi mở nắp
+    '.yw-c3d-beam{position:absolute;left:50%;bottom:44px;width:150px;height:145px;margin-left:-75px;pointer-events:none;opacity:0;transform:scaleY(.2);transform-origin:50% 100%;transition:opacity .35s,transform .55s cubic-bezier(.2,1.2,.4,1);' +
+      'background:linear-gradient(180deg,transparent 0%,rgba(255,235,130,.35) 40%,rgba(255,248,196,.92) 100%);clip-path:polygon(12% 0,88% 0,68% 100%,32% 100%)}' +
+    '.yw-c3d-stage.st-open .yw-c3d-beam,.yw-c3d-stage.st-reveal .yw-c3d-beam{opacity:1;transform:scaleY(1)}' +
+    '.yw-c3d-fx{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);pointer-events:none;z-index:4}' +
+    // vật phẩm nổi lên từ rương + 2 nút Mặc luôn / Cất đi
+    '.yw-reveal{position:relative;z-index:3;margin:4px auto 6px;max-width:240px;padding:10px 10px 12px;border-radius:18px;background:rgba(255,255,255,.12);border:2px solid #ffd54f;box-shadow:0 8px 26px rgba(255,213,79,.28);animation:yw-rise .55s cubic-bezier(.18,1.4,.35,1)}' +
+    '.yw-light .yw-reveal{background:rgba(255,250,235,.95)}' +
+    '@keyframes yw-rise{from{transform:translateY(34px) scale(.35);opacity:0}}' +
+    '.yw-reveal .yw-th{width:118px;height:118px;margin:0 auto;display:flex;align-items:center;justify-content:center}' +
+    '.yw-reveal .yw-th img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.28))}' +
+    '.yw-reveal b{display:block;font-size:15px;margin-top:4px}' +
+    '.yw-reveal .yw-rar-tag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;margin:3px 0 2px;background:linear-gradient(135deg,#ffcf3f,#ff9f1c);color:#4a2900}' +
     '.yw-chest .yw-note{font-size:12px}' +
     '.yw-chest .yw-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}' +
-    '.yw-chest .yw-btns button{border:0;border-radius:14px;padding:10px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--ya-acc,#ff2e88),var(--ya-acc2,#8f6cf6))}' +
-    '.yw-chest .yw-btns button[disabled]{opacity:.45;cursor:default}' +
+    '.yw-chest .yw-btns button{border:0;border-radius:14px;padding:10px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--ya-acc,#ff2e88),var(--ya-acc2,#8f6cf6));box-shadow:0 4px 12px rgba(0,0,0,.22)}' +
+    '.yw-chest .yw-btns button.yw-keep{background:rgba(140,130,185,.25);color:inherit;box-shadow:none}' +
+    '.yw-chest .yw-btns button[disabled]{opacity:.45;cursor:default;box-shadow:none}' +
+    // thông báo nhận được rương khi vào web
+    '.yw-cpop{position:fixed;inset:0;z-index:2147483002;background:rgba(10,8,28,.7);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;font-family:var(--ya-font,system-ui)}' +
+    '.yw-cpop *{box-sizing:border-box}' +
+    '.yw-cpop-card{position:relative;max-width:360px;width:100%;border-radius:26px;padding:20px 20px 18px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 18%,#4b2f94,#1d1442 75%);border:2px solid #ffd54f;box-shadow:0 20px 56px rgba(0,0,0,.55),0 0 40px rgba(255,213,79,.28);animation:yw-pop .32s cubic-bezier(.2,1.45,.45,1)}' +
+    '.yw-cpop-card h3{margin:2px 0 6px;font-size:21px;font-weight:900;color:#ffe680;text-shadow:0 2px 10px rgba(255,190,40,.45)}' +
+    '.yw-cpop-card p{margin:0 0 14px;font-size:14.5px;line-height:1.45;opacity:.95}' +
+    '.yw-cpop-card .yw-vi{display:block;font-size:13px;opacity:.82;margin-top:4px;font-style:normal;color:#e5d9ff}' +
+    '.yw-cpop-card .yw-cpop-acts{display:flex;gap:10px;justify-content:center}' +
+    '.yw-cpop-card button{border:0;border-radius:16px;padding:12px 16px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}' +
+    '.yw-cpop-card .yw-copen{flex:1.4;color:#4a2400;background:linear-gradient(180deg,#fff2a6,#ffc933 55%,#f59e0b);box-shadow:0 5px 16px rgba(255,195,35,.45)}' +
+    '.yw-cpop-card .yw-clater{flex:.8;background:rgba(255,255,255,.14);color:#fff}' +
+    '.yw-cbadge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#ffd54f;color:#4a2400;font-size:11px;font-weight:900;margin-left:2px;box-shadow:0 2px 6px rgba(0,0,0,.25);animation:yw-pulse 1.4s ease-in-out infinite}' +
     '.yw-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:2147483002;font-weight:700;max-width:90vw;text-align:center}' +
     '.yw-cfm{position:fixed;inset:0;z-index:2147483003;background:rgba(10,8,28,.65);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px}' +
     '.yw-cfmb{background:#fff;color:#2b2440;border-radius:20px;max-width:340px;width:100%;padding:20px 18px 16px;text-align:center;box-shadow:0 16px 44px rgba(0,0,0,.38);animation:yw-pop .22s cubic-bezier(.2,1.4,.5,1)}' +
@@ -303,6 +368,65 @@
     try { var a = JSON.parse(localStorage.getItem('yumi-auth')); var p = parse(str);
     if (a && a.me) { a.me.avatar = str; if (p) { a.me.outfits = a.me.outfits || {}; a.me.outfits[p.style] = str; } localStorage.setItem('yumi-auth', JSON.stringify(a)); } } catch (_) {} }
 
+  function chestHtml(state, mini) {
+    return '<div class="yw-c3d-stage st-' + (state || 'idle') + '"' + (mini ? ' style="transform:scale(.82);margin:-8px auto -12px"' : '') + '>' +
+      '<div class="yw-c3d-rays"></div><div class="yw-c3d-beam"></div><div class="yw-c3d-shadow"></div>' +
+      '<div class="yw-c3d">' +
+        '<div class="yw-c3d-base"><i class="in"></i><i class="b"></i><i class="l"></i><i class="r"></i><i class="f"><span class="yw-c3d-lock"></span></i></div>' +
+        '<div class="yw-c3d-lid"><i class="lb"></i><i class="ll"></i><i class="lr"></i><i class="lt"></i><i class="lf"></i></div>' +
+      '</div>' + (mini ? '' : '<canvas class="yw-c3d-fx"></canvas>') + '</div>';
+  }
+  function chestChime() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+      var c = new Ctx(), t = c.currentTime;
+      [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.5].forEach(function (hz, i) {
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = i % 2 ? 'triangle' : 'sine'; o.frequency.setValueAtTime(hz, t + i * 0.065);
+        g.gain.setValueAtTime(0.001, t + i * 0.065);
+        g.gain.exponentialRampToValueAtTime(0.11, t + i * 0.065 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.065 + 0.42);
+        o.connect(g); g.connect(c.destination); o.start(t + i * 0.065); o.stop(t + i * 0.065 + 0.44);
+      });
+      setTimeout(function () { try { c.close(); } catch (_) {} }, 1200);
+    } catch (_) {}
+  }
+  function burstParticles(cv) {
+    if (!cv || !cv.getContext) return;
+    var w = cv.width = cv.offsetWidth || 258, h = cv.height = cv.offsetHeight || 214;
+    var ctx = cv.getContext('2d'), cols = ['#fff6a1', '#ffd54f', '#ff6fa5', '#7ef9ff', '#b388ff', '#ffffff'];
+    var ps = [];
+    for (var i = 0; i < 64; i++) {
+      var ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.1, spd = 2.6 + Math.random() * 5.8;
+      ps.push({ x: w / 2 + (Math.random() - 0.5) * 34, y: h * 0.56, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2,
+        sz: 3 + Math.random() * 5, c: cols[i % cols.length], rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.25, life: 1, star: i % 3 === 0 });
+    }
+    var n = 0;
+    function step() {
+      ctx.clearRect(0, 0, w, h);
+      var alive = false;
+      ps.forEach(function (p) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.vx *= 0.985; p.rot += p.vr; p.life -= 0.017;
+        if (p.life <= 0) return;
+        alive = true; ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+        if (p.star) {
+          ctx.beginPath();
+          for (var j = 0; j < 8; j++) { var r = j % 2 ? p.sz * 0.42 : p.sz; ctx.lineTo(Math.cos(j * Math.PI / 4) * r, Math.sin(j * Math.PI / 4) * r); }
+          ctx.closePath(); ctx.fill();
+        } else ctx.fillRect(-p.sz / 2, -p.sz / 2, p.sz, p.sz * 0.72);
+        ctx.restore();
+      });
+      if (alive && ++n < 75 && document.body.contains(cv)) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function paintChestBadge(n) {
+    [].forEach.call(document.querySelectorAll('[data-yw-btn]'), function (b) {
+      var old = b.querySelector('.yw-cbadge'); if (old) old.remove();
+      if (n > 0) { var sp = document.createElement('span'); sp.className = 'yw-cbadge'; sp.textContent = '🎁' + (n > 1 ? n : ''); b.appendChild(sp); }
+    });
+  }
+
   /* ---------------- Tủ đồ / Shop / Rương ---------------- */
   function open(opts) {
     opts = opts || {};
@@ -316,7 +440,7 @@
         ov.classList.add(th.bg && !th.dark ? 'yw-light' : 'yw-dark'); // trang nền sáng / tối
         document.body.appendChild(ov);
         try { document.documentElement.style.overflow = 'hidden'; } catch (_) {}
-        var W = null, tab = creating ? 'wardrobe' : (opts.tab || 'wardrobe'), slot = creating ? 'body' : 'hair', busy = false, got = null, shopCat = '', loadErr = false, reqId = 0;
+        var W = null, tab = creating ? 'wardrobe' : (opts.tab || 'wardrobe'), slot = creating ? 'body' : 'hair', busy = false, got = null, chestSt = 'idle', beforeOpen = null, shopCat = '', loadErr = false, reqId = 0;
         var saved = myOutfit(style) || {}, cur = withDefaults(cat, saved);
         var G = function () { return genderOf(cat, cur); };
         W = creating ? null : wcached(style, G()); // hiện ngay bản lần trước
@@ -439,15 +563,23 @@
               }
             }
           } else {
-            var left = items(function (it, id) { return it.src === 'chest' && vis(it) && !(it.rel && it.rel > todayStr()) && !(it.end && it.end < todayStr()) && !(W && W.owned.indexOf(id) >= 0); }).length;
+            var okSlot = function (it) { return CHEST_SKIP.indexOf(it.slot) < 0 && vis(it) && !(it.rel && it.rel > todayStr()) && !(it.end && it.end < todayStr()); };
+            var exqLeft = items(function (it, id) { return it.src === 'chest' && okSlot(it) && !(W && W.owned.indexOf(id) >= 0); }).length;
+            var freeLeft = items(function (it, id) { return (it.src === 'chest' || it.src === 'shop') && okSlot(it) && !(W && W.owned.indexOf(id) >= 0); }).length;
             if (W && hasEv(W.event)) body += '<div class="yw-ev">🎄 Christmas items inside!<small>Snow Queen, Ice Prince, snowflake wings… until ' + dm(W.event.end) + '</small></div>';
             var gotIt = got && cat.items[got];
-            body += '<div class="yw-chest">' + (gotIt ? '<div class="yw-got">' + thumb(gotIt) + '<b>👑 ' + esc(gotIt.name) + '</b></div>' : '<div class="yw-box' + (busy ? ' shake' : '') + '">💎</div>') +
-              (!W && loadErr ? '<p class="yw-note">Couldn’t load your wallet 😢<br><button type="button" class="yw-retry" data-retry>🔄 Try again</button></p>' : '') +
-              '<p class="yw-note">The Exquisite Chest holds <b>exclusive</b> items you can’t buy in the shop, and it never gives you something you already have. ' + left + ' item' + (left === 1 ? '' : 's') + ' left to find.<span class="yw-vi">Rương Exquisite chứa đồ độc quyền không bán ở shop, và luôn ra món em chưa có.</span></p>' +
-              '<div class="yw-btns"><button data-chest="free" ' + (busy || !W || !W.freeChests || !left ? 'disabled' : '') + '>🎁 Open free chest (' + (W ? W.freeChests : 0) + ')</button>' +
-              '<button data-chest="coins" ' + (busy || !W || W.coins < W.chestPrice || !left ? 'disabled' : '') + '>🪙 ' + (W ? W.chestPrice : 600) + ' coins</button></div>' +
-              '<p class="yw-note">Free chests: 1 for every 5 lessons, and 1 for every 3 lessons that are 100% right on the first try.<span class="yw-vi">Rương tặng: cứ 5 bài tập → 1 rương, cứ 3 bài đúng hết ngay lần 1 → 1 rương.</span></p></div>';
+            var st3d = gotIt && chestSt === 'reveal' ? 'reveal' : chestSt;
+            body += '<div class="yw-chest">' + chestHtml(st3d) +
+              (gotIt && chestSt === 'reveal'
+                ? '<div class="yw-reveal">' + thumb(gotIt) + '<span class="yw-rar-tag">' + esc(RAR[gotIt.rar] || 'Reward') + '</span>' + stars(gotIt) + '<b>👑 ' + esc(gotIt.name) + '</b>' +
+                  '<div class="yw-btns"><button type="button" data-wear>✨ Wear now<span class="yw-vi" style="color:#fff;opacity:.92;margin:0">Mặc luôn</span></button>' +
+                  '<button type="button" class="yw-keep" data-keep>🎒 Keep<span class="yw-vi" style="margin:0">Cất đi</span></button></div></div>'
+                : (!W && loadErr ? '<p class="yw-note">Couldn’t load your wallet 😢<br><button type="button" class="yw-retry" data-retry>🔄 Try again</button></p>' : '') +
+                  '<p class="yw-note">Open a Reward Chest to win a random outfit item you don’t own yet! ' + freeLeft + ' item' + (freeLeft === 1 ? '' : 's') + ' available.<span class="yw-vi">Mở rương để nhận ngẫu nhiên 1 món đồ em chưa có (trang phục, tóc, giày, cánh…).</span></p>' +
+                  '<div class="yw-btns"><button data-chest="free" ' + (busy || !W || !W.freeChests || !freeLeft ? 'disabled' : '') + '>🎁 Open free chest (' + (W ? W.freeChests : 0) + ')</button>' +
+                  '<button data-chest="coins" ' + (busy || !W || W.coins < W.chestPrice || !exqLeft ? 'disabled' : '') + '>💎 ' + (W ? W.chestPrice : 600) + ' coins</button></div>' +
+                  '<p class="yw-note">Free chests: 1 for every 5 lessons, and 1 for every 3 lessons that are 100% right on the first try.<span class="yw-vi">Rương tặng: cứ 5 bài tập → 1 rương, cứ 3 bài đúng hết ngay lần 1 → 1 rương.</span></p>') +
+              '</div>';
           }
           var tabs = [['wardrobe', '👕', 'Wardrobe'], ['shop', '🛍️', 'Shop'], ['chest', '💎', 'Chest']].map(function (t) {
             return '<button data-t="' + t[0] + '"' + (tab === t[0] ? ' class="on"' : '') + '>' + t[1] + '<span class="tl"> ' + t[2] + '</span></button>'; }).join('');
@@ -472,7 +604,7 @@
             if (JSON.stringify(cur) !== JSON.stringify(base())) { askConfirm('You haven’t saved your character. Leave anyway?', 'Leave').then(function (ok) { if (ok) close(); }); return; }
             close();
           }; });
-          q('[data-t]').forEach(function (b) { b.onclick = function () { if (busy) return; tab = b.dataset.t; got = null; draw(); }; });
+          q('[data-t]').forEach(function (b) { b.onclick = function () { if (busy) return; if (chestSt === 'reveal' && beforeOpen) { cur = beforeOpen; beforeOpen = null; } tab = b.dataset.t; got = null; chestSt = 'idle'; draw(); }; });
           q('[data-s]').forEach(function (b) { b.onclick = function () { if (busy) return; slot = b.dataset.s; draw(); }; });
           q('[data-c]').forEach(function (b) { b.onclick = function () { if (busy) return; shopCat = b.dataset.c; draw(); }; });
           q('[data-eq]').forEach(function (b) { b.onclick = function () { if (busy) return; var id = b.dataset.eq; if (id) { cur[slot] = id; cur = normalize(cur, slot); } else delete cur[slot];
@@ -504,22 +636,52 @@
             var pay = b.dataset.chest, reqG = G();
             var go = function () {
               if (busy) return;
-              busy = true; got = null; draw();
+              busy = true; got = null; chestSt = 'shake'; beforeOpen = Object.assign({}, cur); draw();
               var t0 = Date.now();
               api({ action: 'chest', style: style, pay: pay, g: reqG }).then(function (j) {
-                if (j.auth) return A().authFailed({}).then(function () { busy = false; draw(); });
+                if (j.auth) return A().authFailed({}).then(function () { busy = false; chestSt = 'idle'; draw(); });
                 if (!j.ok) throw new Error(j.error);
-                return new Promise(function (r) { setTimeout(r, Math.max(0, 1400 - (Date.now() - t0))); }).then(function () {
-                  W = wkeep(style, reqG, j); got = j.got;
-                  var it = cat.items[j.got];
-                  if (it) { cur[it.slot] = j.got; cur = normalize(cur, it.slot); toast('👑 You got ' + it.name + '! Don’t forget to tap Save'); }
-                  else toast('👑 You won a new item! Reload the page to wear it.');
+                // Pha 1: rung nạp năng lượng tối thiểu 0.9s → Pha 2: bật nắp 3D + cột sáng + pháo sao + nhạc → Pha 3: hiện vật phẩm + Mặc luôn / Cất đi
+                return new Promise(function (r) { setTimeout(r, Math.max(0, 900 - (Date.now() - t0))); }).then(function () {
+                  W = wkeep(style, reqG, j); got = j.got; paintChestBadge(W.freeChests || 0);
                   if (A() && A().clearCache) A().clearCache();
+                  chestSt = 'open';
+                  var stEl = ov.querySelector('.yw-c3d-stage');
+                  if (stEl) { stEl.classList.remove('st-idle', 'st-shake'); stEl.classList.add('st-open'); }
+                  burstParticles(ov.querySelector('.yw-c3d-fx'));
+                  chestChime();
+                  return new Promise(function (r) { setTimeout(r, 720); });
+                }).then(function () {
+                  var it = cat.items[j.got];
+                  if (it) { cur[it.slot] = j.got; cur = normalize(cur, it.slot); chestSt = 'reveal'; }
+                  else { chestSt = 'idle'; toast('👑 You won a new item! Reload the page to wear it.'); }
                 });
-              }).catch(function (e) { toast(errMsg(e)); }).then(function () { busy = false; draw(); });
+              }).catch(function (e) { chestSt = 'idle'; beforeOpen = null; toast(errMsg(e)); }).then(function () { busy = false; draw(); if (chestSt === 'reveal') burstParticles(ov.querySelector('.yw-c3d-fx')); });
             };
-            if (pay === 'coins') askConfirm('Open a chest for ' + W.chestPrice + ' coins?', '💎 Open').then(function (ok) { if (ok) go(); });
+            if (pay === 'coins') askConfirm('Open an Exquisite Chest for ' + W.chestPrice + ' coins?', '💎 Open').then(function (ok) { if (ok) go(); });
             else go();
+          }; });
+          q('[data-wear]').forEach(function (b) { b.onclick = function () {
+            if (busy || !got) return;
+            var it = cat.items[got];
+            if (it) { cur[it.slot] = got; cur = normalize(cur, it.slot); }
+            busy = true; b.disabled = true; b.textContent = '…';
+            api({ action: 'outfit', style: style, outfit: Object.assign({}, cur) }).then(function (j) {
+              if (j.auth) return A().authFailed({}).then(function () { busy = false; draw(); });
+              if (!j.ok) throw new Error(j.error);
+              saved = parse(j.outfit).o; cur = withDefaults(cat, saved); setMyOutfit(j.outfit);
+              if (A() && A().clearCache) A().clearCache();
+              toast('✨ Now wearing ' + (it ? it.name : 'your new item') + '!');
+              got = null; chestSt = 'idle'; beforeOpen = null; busy = false; draw();
+              if (opts.onSave) opts.onSave(j.outfit);
+            }).catch(function (e) { busy = false; toast(errMsg(e, 'Couldn’t save, please try again')); draw(); });
+          }; });
+          q('[data-keep]').forEach(function (b) { b.onclick = function () {
+            if (busy) return;
+            if (beforeOpen) { cur = beforeOpen; beforeOpen = null; }
+            got = null; chestSt = 'idle';
+            toast('🎒 Saved to your Wardrobe! (Đã cất vào tủ đồ)');
+            draw();
           }; });
           q('[data-save]').forEach(function (b) { b.onclick = function () {
             if (busy) return;
@@ -550,17 +712,58 @@
       });
     });
   }
-  /** Lần đầu: chưa có nhân vật bộ này → bắt tạo (chỉ đồ miễn phí). */
+  /** Kiểm tra rương miễn phí khi học sinh vào web → hiện thông báo & bấm Open nhảy thẳng sang tab Chest. */
+  function checkChestNotice(opts) {
+    opts = opts || {};
+    var style = opts.style || 'teen', me = A() && A().me();
+    if (!me || !A().token() || window.IN_ZALO) return Promise.resolve(false);
+    injectCss();
+    return load(style).then(function (cat) {
+      var o = myOutfit(style) || {}, g = genderOf(cat, o);
+      return wallet(style, g).then(function (j) {
+        if (!j || !j.ok) return false;
+        paintChestBadge(j.freeChests || 0);
+        if (!j.freeChests) return false;
+        var hasPool = Object.keys(cat.items).some(function (id) {
+          var it = cat.items[id];
+          return !it.hide && (it.src === 'chest' || it.src === 'shop') && CHEST_SKIP.indexOf(it.slot) < 0 && fitG(it, g) &&
+            !(it.rel && it.rel > todayStr()) && !(it.end && it.end < todayStr()) && j.owned.indexOf(id) < 0;
+        });
+        if (!hasPool) return false;
+        var sk = 'yw-cnotice-' + me.user;
+        try { if (!opts.force && sessionStorage.getItem(sk) === String(j.freeChests)) return false; } catch (_) {}
+        if (document.querySelector('.yw-cpop, .yw-ov')) return false;
+        return new Promise(function (res) {
+          var pop = document.createElement('div'); pop.className = 'yw-cpop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true');
+          var cnt = j.freeChests > 1 ? ' ×' + j.freeChests : '';
+          pop.innerHTML = '<div class="yw-cpop-card">' + chestHtml('idle', true) +
+            '<h3>🎉 You got a Reward Chest!' + cnt + '</h3>' +
+            '<p>You earned a free chest after completing 5 lessons!<span class="yw-vi">Bạn đã nhận được rương quà sau 5 bài tập!</span></p>' +
+            '<div class="yw-cpop-acts"><button type="button" class="yw-clater">Later</button><button type="button" class="yw-copen">🎁 Open</button></div></div>';
+          var mark = function () { try { sessionStorage.setItem(sk, String(j.freeChests)); } catch (_) {} };
+          pop.querySelector('.yw-clater').onclick = function () { mark(); pop.remove(); res(false); };
+          pop.onclick = function (e) { if (e.target === pop) { mark(); pop.remove(); res(false); } };
+          pop.querySelector('.yw-copen').onclick = function () {
+            mark(); pop.remove();
+            open(Object.assign({}, opts, { tab: 'chest' })).then(function () { res(true); }, function () { res(false); });
+          };
+          document.body.appendChild(pop);
+        });
+      });
+    }).catch(function () { return false; });
+  }
+  /** Lần đầu: chưa có nhân vật bộ này → bắt tạo (chỉ đồ miễn phí). Đã có → kiểm tra rương quà 5 bài tập. */
   function ensure(opts) {
     opts = opts || {};
     var style = opts.style || 'teen';
     if (!A() || !A().me()) return Promise.resolve(null);
     var o = myOutfit(style);
-    if (!o) return open(Object.assign({}, opts, { create: true }));
+    if (!o) return open(Object.assign({}, opts, { create: true })).then(function (v) { if (v) checkChestNotice(opts); return v; });
     return load(style).then(function (cat) {
       var b = cat.items[o.body];
-      if (!b || b.hide) return open(Object.assign({}, opts, { create: true }));
-      return null; // đã có nhân vật → vào thẳng (bỏ hướng dẫn tân thủ 26/11)
+      if (!b || b.hide) return open(Object.assign({}, opts, { create: true })).then(function (v) { if (v) checkChestNotice(opts); return v; });
+      checkChestNotice(opts);
+      return null;
     });
   }
   function button(opts) {
@@ -581,5 +784,5 @@
     return load(style).then(function (cat) { var it = cat.items[id]; if (!it || it.slot === 'body') return null; it = variant(it, g);
       return { url: BASE + cat.dir + '/' + (it.thumb || it.img), name: it.name, rar: it.rar || 'c' }; }).catch(function () { return null; });
   }
-  window.YumiAvatar = { itemThumb: itemThumb, register: register, load: load, html: html, render: render, open: open, ensure: ensure, button: button, gamePlayed: gamePlayed, parse: parse, SLOTS: SLOTS };
+  window.YumiAvatar = { itemThumb: itemThumb, register: register, load: load, html: html, render: render, open: open, ensure: ensure, checkChest: checkChestNotice, button: button, gamePlayed: gamePlayed, parse: parse, SLOTS: SLOTS };
 })();

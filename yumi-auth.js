@@ -287,8 +287,8 @@
     '.ya-who{position:absolute;left:50%;bottom:20px;width:178px;margin-left:-89px}' +
     '.ya-who.emo{width:auto;margin:0;transform:translateX(-50%);font-size:110px;line-height:1;bottom:40px}' +
     '.ya-nameplate{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#fff;color:#2b2440;border-radius:99px;padding:4px 14px;font-weight:800;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.12);white-space:nowrap}' +
-    '.ya-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}' +
-    '.ya-stat{background:var(--ya-field);border-radius:14px;padding:8px 6px;text-align:center}.ya-stat b{display:block;font-family:var(--ya-head);font-size:20px}.ya-stat span{font-size:12px;opacity:.75}' +
+    '.ya-stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}' +
+    '.ya-stat{flex:1 1 30%;min-width:96px;background:var(--ya-field);border-radius:14px;padding:8px 6px;text-align:center}.ya-stat b{display:block;font-family:var(--ya-head);font-size:20px}.ya-stat span{font-size:12px;opacity:.75}' +
     '.ya-col{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}' +
     '.ya-col div{background:var(--ya-field);border-radius:12px;padding:6px;text-align:center;font-size:11px;line-height:1.2}' +
     '.ya-col img{width:100%;aspect-ratio:1;object-fit:contain;display:block;margin-bottom:3px}' +
@@ -496,7 +496,7 @@
   }
 
   /* ---------------- BẢNG XẾP HẠNG ---------------- */
-  var TABS = [['week', 'This week'], ['month', 'This month'], ['all', 'All time']];
+  var TABS = [['month', 'This month'], ['all', 'All time']];
   // 1 lần tải dùng chung: tải sẵn lúc mở trang (nếu hôm nay bảng sẽ tự bật), mở lại trong 1 phút thì không hỏi lại máy chủ
   var boardReq = null, boardReqAt = 0;
   function fetchBoard() {
@@ -510,7 +510,7 @@
     opts = opts || {};
     if (!me()) return requireLogin(opts).then(function () { return board(opts); });
     var ov = overlay('ya-dim', opts.theme);
-    var tab = 'week', data = (LS.get(BOARD_CACHE) || {}).data || null;
+    var tab = 'month', data = (LS.get(BOARD_CACHE) || {}).data || null;
     ov.innerHTML = '<div class="ya-card ya-board" role="dialog" aria-label="Leaderboard">' +
       '<div class="ya-top"><h2 class="ya-h">🏆 Leaderboard</h2><button class="ya-x" aria-label="Close">✕</button></div>' +
       '<div class="ya-tabs">' + TABS.map(function (t) { return '<button data-t="' + t[0] + '"' + (t[0] === tab ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div>' +
@@ -551,7 +551,7 @@
       }
       html += list.slice(top.length).map(row).join('');
       html = '<p class="ya-hint2">👆 Tap a player to visit their home 🏠</p>' + html;
-      if (tab === 'week') html += '<p class="ya-foot">XP per lesson: first-try score + fixes on try 2 + staying focused + 🎯 all correct</p>';
+      if (tab === 'month') html += '<p class="ya-foot">XP per lesson: first-try score + fixes on try 2 + staying focused + 🎯 all correct</p>';
       sc.innerHTML = html;
       var mine = list.filter(function (o) { return o.me; })[0];
       pin.innerHTML = mine ? row(mine) : data.pending ? '<p class="ya-msg" style="padding:10px 4px">⏳ Your teacher is checking your name. You’ll join the board soon!</p>' : '';
@@ -601,7 +601,7 @@
         ov.querySelector('.ya-home').innerHTML = '<div class="ya-top"><h2 class="ya-h">🏠 ' + esc(p.me ? 'My home' : p.name + '’s home') + '</h2><button class="ya-x" aria-label="Close">✕</button></div>' + (p.cls ? '<p class="ya-sub" style="margin:-6px 0 4px">Class ' + esc(p.cls) + '</p>' : '') +
           '<div class="ya-room"><div class="ya-win"></div><div class="ya-lamp">🌙</div><div class="ya-plant">🪴</div><div class="ya-rug"></div>' + who + '</div>' +
           socialTop(p) +
-          '<div class="ya-stats">' + st(rk(p.week), 'This week') + st(rk(p.month), 'This month') + st(rk(p.all), 'All time') +
+          '<div class="ya-stats">' + st(rk(p.month), 'This month') + st(rk(p.all), 'All time') +
           st((p.all && p.all.xp) || 0, 'Total XP') + st(p.lessons || 0, 'Lessons') + st('🔥 ' + (p.streak || 0), 'Week streak') + '</div>' +
           '<h3 class="ya-h3">🎒 Collection' + (p.owned && p.owned.length ? ' (' + p.owned.length + ')' : '') + '</h3><div class="ya-col" id="ya-col"><span style="opacity:.7;font-size:13px">' + (p.owned && p.owned.length ? 'Loading…' : (p.me ? 'Nothing yet. Earn coins and visit the shop! 🛍️' : 'Nothing yet.')) + '</span></div>' + guestbook(p);
         bindSocial(ov, p, pid, opts);
