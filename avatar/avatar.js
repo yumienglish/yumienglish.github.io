@@ -564,8 +564,9 @@
             }
           } else {
             var okSlot = function (it) { return CHEST_SKIP.indexOf(it.slot) < 0 && vis(it) && !(it.rel && it.rel > todayStr()) && !(it.end && it.end < todayStr()); };
-            var exqLeft = items(function (it, id) { return it.src === 'chest' && okSlot(it) && !(W && W.owned.indexOf(id) >= 0); }).length;
-            var freeLeft = items(function (it, id) { return (it.src === 'chest' || it.src === 'shop') && okSlot(it) && !(W && W.owned.indexOf(id) >= 0); }).length;
+            var canDrop = function (id) { return (W && W.tester) || !(W && W.owned.indexOf(id) >= 0); };
+            var exqLeft = items(function (it, id) { return it.src === 'chest' && okSlot(it) && canDrop(id); }).length;
+            var freeLeft = items(function (it, id) { return (it.src === 'chest' || it.src === 'shop') && okSlot(it) && canDrop(id); }).length;
             if (W && hasEv(W.event)) body += '<div class="yw-ev">🎄 Christmas items inside!<small>Snow Queen, Ice Prince, snowflake wings… until ' + dm(W.event.end) + '</small></div>';
             var gotIt = got && cat.items[got];
             var st3d = gotIt && chestSt === 'reveal' ? 'reveal' : chestSt;
@@ -727,7 +728,7 @@
         var hasPool = Object.keys(cat.items).some(function (id) {
           var it = cat.items[id];
           return !it.hide && (it.src === 'chest' || it.src === 'shop') && CHEST_SKIP.indexOf(it.slot) < 0 && fitG(it, g) &&
-            !(it.rel && it.rel > todayStr()) && !(it.end && it.end < todayStr()) && j.owned.indexOf(id) < 0;
+            !(it.rel && it.rel > todayStr()) && !(it.end && it.end < todayStr()) && (j.tester || j.owned.indexOf(id) < 0);
         });
         if (!hasPool) return false;
         var sk = 'yw-cnotice-' + me.user;
