@@ -49,7 +49,7 @@
     if (LOADING[style]) return LOADING[style];
     LOADING[style] = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = BASE + style + '/catalog.js?v=' + (window.YUMI_AV_V || 1);
+      s.src = BASE + style + '/catalog.js?v=' + (window.YUMI_AV_V || 3);
       s.onload = function () { if (CATS[style]) res(CATS[style]); else { delete LOADING[style]; rej(new Error('catalog')); } };
       s.onerror = function () { delete LOADING[style]; rej(new Error('catalog')); };
       document.head.appendChild(s);
@@ -257,6 +257,14 @@
     '.yw-chest .yw-btns button{border:0;border-radius:14px;padding:10px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--ya-acc,#ff2e88),var(--ya-acc2,#8f6cf6))}' +
     '.yw-chest .yw-btns button[disabled]{opacity:.45;cursor:default}' +
     '.yw-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:2147483002;font-weight:700;max-width:90vw;text-align:center}' +
+    '.yw-cfm{position:fixed;inset:0;z-index:2147483003;background:rgba(10,8,28,.65);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px}' +
+    '.yw-cfmb{background:#fff;color:#2b2440;border-radius:20px;max-width:340px;width:100%;padding:20px 18px 16px;text-align:center;box-shadow:0 16px 44px rgba(0,0,0,.38);animation:yw-pop .22s cubic-bezier(.2,1.4,.5,1)}' +
+    '.yw-dark .yw-cfmb{background:#241c4a;color:#fff;border:1.5px solid rgba(255,255,255,.18)}' +
+    '.yw-cfmb p{margin:0 0 16px;font-size:15.5px;font-weight:700;line-height:1.45}' +
+    '.yw-cfmb .yw-cfma{display:flex;gap:10px;justify-content:center}' +
+    '.yw-cfmb button{flex:1;border:0;border-radius:14px;padding:11px 12px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}' +
+    '.yw-cfmb .yw-no{background:rgba(120,110,160,.18);color:inherit}' +
+    '.yw-cfmb .yw-yes{color:#fff;background:linear-gradient(135deg,var(--ya-acc,#ff2e88),var(--ya-acc2,#8f6cf6));box-shadow:0 4px 12px rgba(0,0,0,.22)}' +
     '.yav-head{border-radius:50%}' +
     // điện thoại: tab = biểu tượng trên, chữ nhỏ dưới (trước đây chữ bị cắt thành 'Wardro…'); tab Chest rộng → hạ cửa sổ xuống dưới nút Save để không đè nhau
     '@media(max-width:720px){.yw.wide .yw-win{top:56px;right:10px;width:44%}.yw.wide .yw-dec.a{top:26%}}' +
@@ -355,7 +363,26 @@
           var z = ov.querySelector('.yw-figwrap'), f = ov.querySelector('.yw-fig'); if (!z || !f) return;
           var b = figBox(cat), w = Math.min(z.clientWidth, z.clientHeight * b.w / b.h); f.style.width = Math.max(80, Math.floor(w)) + 'px';
         }
-        function onKey(e) { if (e.key === 'Escape' && !creating && !busy) { var x = ov.querySelector('[data-x]'); if (x) x.click(); } }
+        function askConfirm(msg, okText) {
+          return new Promise(function (res) {
+            var old = ov.querySelector('.yw-cfm'); if (old) old.remove();
+            var d = document.createElement('div'); d.className = 'yw-cfm'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+            d.innerHTML = '<div class="yw-cfmb"><p>' + esc(msg) + '</p><div class="yw-cfma">' +
+              '<button type="button" class="yw-no">Cancel</button>' +
+              '<button type="button" class="yw-yes">' + esc(okText || 'OK') + '</button></div></div>';
+            var done = function (v) { d.remove(); res(v); };
+            d.onclick = function (e) { if (e.target === d) done(false); };
+            d.querySelector('.yw-no').onclick = function () { done(false); };
+            d.querySelector('.yw-yes').onclick = function () { done(true); };
+            ov.appendChild(d);
+            d.querySelector('.yw-yes').focus();
+          });
+        }
+        function onKey(e) {
+          if (e.key !== 'Escape') return;
+          var c = ov.querySelector('.yw-cfm .yw-no'); if (c) { c.click(); return; }
+          if (!creating && !busy) { var x = ov.querySelector('[data-x]'); if (x) x.click(); }
+        }
         window.addEventListener('resize', fit);
         document.addEventListener('keydown', onKey);
         function close(v) { window.removeEventListener('resize', fit); document.removeEventListener('keydown', onKey); ov.remove(); try { document.documentElement.style.overflow = ''; } catch (_) {} resolve(v); }
@@ -440,7 +467,11 @@
         function bind() {
           var q = function (s) { return [].slice.call(ov.querySelectorAll(s)); };
           q('[data-retry]').forEach(function (b) { b.onclick = function () { if (busy) return; loadErr = false; draw(); refetch(); }; });
-          q('[data-x]').forEach(function (b) { b.onclick = function () { if (busy) return; if (JSON.stringify(cur) !== JSON.stringify(base()) && !confirm('You haven’t saved your character. Leave anyway?')) return; close(); }; });
+          q('[data-x]').forEach(function (b) { b.onclick = function () {
+            if (busy) return;
+            if (JSON.stringify(cur) !== JSON.stringify(base())) { askConfirm('You haven’t saved your character. Leave anyway?', 'Leave').then(function (ok) { if (ok) close(); }); return; }
+            close();
+          }; });
           q('[data-t]').forEach(function (b) { b.onclick = function () { if (busy) return; tab = b.dataset.t; got = null; draw(); }; });
           q('[data-s]').forEach(function (b) { b.onclick = function () { if (busy) return; slot = b.dataset.s; draw(); }; });
           q('[data-c]').forEach(function (b) { b.onclick = function () { if (busy) return; shopCat = b.dataset.c; draw(); }; });
@@ -457,32 +488,38 @@
           q('[data-buy]').forEach(function (b) { b.onclick = function (e) {
             e.stopPropagation(); if (busy) return;
             var id = b.dataset.buy, it = cat.items[id], reqG = G();
-            if (!confirm('Buy "' + it.name + '" for ' + it.price + ' coins?')) return;
-            busy = true; draw();
-            api({ action: 'buy', style: style, item: id, g: reqG }).then(function (j) {
-              if (j.auth) return A().authFailed({}).then(function () { busy = false; draw(); });
-              if (!j.ok) throw new Error(j.error); W = wkeep(style, reqG, j); cur[it.slot] = id; cur = normalize(cur, it.slot);
-              if (A() && A().clearCache) A().clearCache();
-              toast('🎉 You got ' + it.name + '! Don’t forget to tap Save');
-            }).catch(function (e) { toast(errMsg(e)); }).then(function () { busy = false; draw(); });
+            askConfirm('Buy "' + it.name + '" for ' + it.price + ' coins?', '🪙 Buy ' + it.price).then(function (ok) {
+              if (!ok || busy) return;
+              busy = true; draw();
+              api({ action: 'buy', style: style, item: id, g: reqG }).then(function (j) {
+                if (j.auth) return A().authFailed({}).then(function () { busy = false; draw(); });
+                if (!j.ok) throw new Error(j.error); W = wkeep(style, reqG, j); cur[it.slot] = id; cur = normalize(cur, it.slot);
+                if (A() && A().clearCache) A().clearCache();
+                toast('🎉 You got ' + it.name + '! Don’t forget to tap Save');
+              }).catch(function (e) { toast(errMsg(e)); }).then(function () { busy = false; draw(); });
+            });
           }; });
           q('[data-chest]').forEach(function (b) { b.onclick = function () {
             if (busy) return;
             var pay = b.dataset.chest, reqG = G();
-            if (pay === 'coins' && !confirm('Open a chest for ' + W.chestPrice + ' coins?')) return;
-            busy = true; got = null; draw();
-            var t0 = Date.now();
-            api({ action: 'chest', style: style, pay: pay, g: reqG }).then(function (j) {
-              if (j.auth) return A().authFailed({}).then(function () { busy = false; draw(); });
-              if (!j.ok) throw new Error(j.error);
-              return new Promise(function (r) { setTimeout(r, Math.max(0, 1400 - (Date.now() - t0))); }).then(function () {
-                W = wkeep(style, reqG, j); got = j.got;
-                var it = cat.items[j.got];
-                if (it) { cur[it.slot] = j.got; cur = normalize(cur, it.slot); toast('👑 You got ' + it.name + '! Don’t forget to tap Save'); }
-                else toast('👑 You won a new item! Reload the page to wear it.');
-                if (A() && A().clearCache) A().clearCache();
-              });
-            }).catch(function (e) { toast(errMsg(e)); }).then(function () { busy = false; draw(); });
+            var go = function () {
+              if (busy) return;
+              busy = true; got = null; draw();
+              var t0 = Date.now();
+              api({ action: 'chest', style: style, pay: pay, g: reqG }).then(function (j) {
+                if (j.auth) return A().authFailed({}).then(function () { busy = false; draw(); });
+                if (!j.ok) throw new Error(j.error);
+                return new Promise(function (r) { setTimeout(r, Math.max(0, 1400 - (Date.now() - t0))); }).then(function () {
+                  W = wkeep(style, reqG, j); got = j.got;
+                  var it = cat.items[j.got];
+                  if (it) { cur[it.slot] = j.got; cur = normalize(cur, it.slot); toast('👑 You got ' + it.name + '! Don’t forget to tap Save'); }
+                  else toast('👑 You won a new item! Reload the page to wear it.');
+                  if (A() && A().clearCache) A().clearCache();
+                });
+              }).catch(function (e) { toast(errMsg(e)); }).then(function () { busy = false; draw(); });
+            };
+            if (pay === 'coins') askConfirm('Open a chest for ' + W.chestPrice + ' coins?', '💎 Open').then(function (ok) { if (ok) go(); });
+            else go();
           }; });
           q('[data-save]').forEach(function (b) { b.onclick = function () {
             if (busy) return;

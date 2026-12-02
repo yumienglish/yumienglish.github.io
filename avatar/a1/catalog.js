@@ -553,21 +553,24 @@ YumiAvatar.register('a1', {"w":1024,"h":1536,"dir":"a1","head":{"x":152,"y":0,"w
     "x": 302,
     "y": 300,
     "w": 421,
-    "h": 331
+    "h": 331,
+    "thumb": "th-af1-m.webp"
    },
    "f": {
     "img": "af1-f.webp",
     "x": 302,
     "y": 300,
     "w": 421,
-    "h": 331
+    "h": 331,
+    "thumb": "th-af1-f.webp"
    }
   },
   "img": "af1-m.webp",
   "x": 302,
   "y": 300,
   "w": 421,
-  "h": 331
+  "h": 331,
+  "thumb": "th-af1-m.webp"
  },
  "af2": {
   "slot": "face",
@@ -581,21 +584,24 @@ YumiAvatar.register('a1', {"w":1024,"h":1536,"dir":"a1","head":{"x":152,"y":0,"w
     "x": 302,
     "y": 300,
     "w": 421,
-    "h": 331
+    "h": 331,
+    "thumb": "th-af2-m.webp"
    },
    "f": {
     "img": "af2-f.webp",
     "x": 302,
     "y": 300,
     "w": 421,
-    "h": 331
+    "h": 331,
+    "thumb": "th-af2-f.webp"
    }
   },
   "img": "af2-m.webp",
   "x": 302,
   "y": 300,
   "w": 421,
-  "h": 331
+  "h": 331,
+  "thumb": "th-af2-m.webp"
  },
  "af3": {
   "slot": "face",
@@ -609,21 +615,24 @@ YumiAvatar.register('a1', {"w":1024,"h":1536,"dir":"a1","head":{"x":152,"y":0,"w
     "x": 302,
     "y": 300,
     "w": 421,
-    "h": 331
+    "h": 331,
+    "thumb": "th-af3-m.webp"
    },
    "f": {
     "img": "af3-f.webp",
     "x": 302,
     "y": 300,
     "w": 421,
-    "h": 331
+    "h": 331,
+    "thumb": "th-af3-f.webp"
    }
   },
   "img": "af3-m.webp",
   "x": 302,
   "y": 300,
   "w": 421,
-  "h": 331
+  "h": 331,
+  "thumb": "th-af3-m.webp"
  },
  "amh4": {
   "slot": "hair",
@@ -758,20 +767,23 @@ YumiAvatar.register('a1', {"w":1024,"h":1536,"dir":"a1","head":{"x":152,"y":0,"w
     "x": 302,
     "y": 300,
     "w": 421,
-    "h": 331
+    "h": 331,
+    "thumb": "th-af4-m.webp"
    },
    "f": {
     "img": "af4-f.webp",
     "x": 302,
     "y": 300,
     "w": 421,
-    "h": 331
+    "h": 331,
+    "thumb": "th-af4-f.webp"
    }
   },
   "img": "af4-m.webp",
   "x": 302,
   "y": 300,
   "w": 421,
-  "h": 331
+  "h": 331,
+  "thumb": "th-af4-m.webp"
  }
-} });
+}});

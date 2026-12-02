@@ -751,16 +751,19 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
     "x": 430,
     "y": 168,
     "w": 165,
-    "h": 129
+    "h": 129,
+    "thumb": "th-f1-m.webp"
    },
    "f": {
     "img": "f1-f.webp",
     "x": 430,
     "y": 168,
     "w": 165,
-    "h": 129
+    "h": 129,
+    "thumb": "th-f1-f.webp"
    }
-  }
+  },
+  "thumb": "th-f1-m.webp"
  },
  "f2": {
   "slot": "face",
@@ -779,16 +782,19 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
     "x": 430,
     "y": 168,
     "w": 165,
-    "h": 129
+    "h": 129,
+    "thumb": "th-f2-m.webp"
    },
    "f": {
     "img": "f2-f.webp",
     "x": 430,
     "y": 168,
     "w": 165,
-    "h": 129
+    "h": 129,
+    "thumb": "th-f2-f.webp"
    }
-  }
+  },
+  "thumb": "th-f2-m.webp"
  },
  "f3": {
   "slot": "face",
@@ -807,16 +813,19 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
     "x": 430,
     "y": 168,
     "w": 165,
-    "h": 129
+    "h": 129,
+    "thumb": "th-f3-m.webp"
    },
    "f": {
     "img": "f3-f.webp",
     "x": 430,
     "y": 168,
     "w": 165,
-    "h": 129
+    "h": 129,
+    "thumb": "th-f3-f.webp"
    }
-  }
+  },
+  "thumb": "th-f3-m.webp"
  },
  "h1": {
   "slot": "hair",
@@ -1290,20 +1299,23 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
     "x": 430,
     "y": 168,
     "w": 165,
-    "h": 129
+    "h": 129,
+    "thumb": "th-f4-m.webp"
    },
    "f": {
     "img": "f4-f.webp",
     "x": 430,
     "y": 168,
     "w": 165,
-    "h": 129
+    "h": 129,
+    "thumb": "th-f4-f.webp"
    }
   },
   "img": "f4-m.webp",
   "x": 430,
   "y": 168,
   "w": 165,
-  "h": 129
+  "h": 129,
+  "thumb": "th-f4-m.webp"
  }
-} });
+}});
