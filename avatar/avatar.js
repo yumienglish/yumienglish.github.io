@@ -284,12 +284,12 @@
     '.yw-c3d-stage.st-idle .yw-c3d{animation:yw-cfloat 3s ease-in-out infinite}' +
     '@keyframes yw-cfloat{0%,100%{transform:translateY(0) rotateX(-14deg) rotateY(-21deg)}50%{transform:translateY(-10px) rotateX(-10deg) rotateY(-12deg)}}' +
     '.yw-c3d-stage.st-keyin .yw-c3d{transform:translateY(-4px) rotateX(-15deg) rotateY(-30deg)}' +
-    '.yw-c3d-stage.st-keyturn .yw-c3d{transform:translateY(-5px) rotateX(-15deg) rotateY(-30deg);animation:yw-ctremble .22s ease-in-out .16s infinite}' +
-    '@keyframes yw-ctremble{0%,100%{transform:translateY(-5px) scale(1.02,.98) rotateX(-15deg) rotateY(-30deg) rotateZ(0)}33%{transform:translateY(-8px) scale(.98,1.03) rotateX(-13deg) rotateY(-33deg) rotateZ(-3.2deg)}66%{transform:translateY(-4px) scale(1.03,.97) rotateX(-16deg) rotateY(-26deg) rotateZ(3.2deg)}}' +
-    '.yw-c3d-stage.st-shake .yw-c3d{animation:yw-ccharge .26s ease-in-out infinite}' +
+    '.yw-c3d-stage.st-keyturn .yw-c3d{transform:translateY(-5px) rotateX(-15deg) rotateY(-30deg);animation:yw-ctremble .14s ease-in-out .56s infinite}' +
+    '@keyframes yw-ctremble{0%,100%{transform:translateY(-5px) scale(1.02,.98) rotateX(-15deg) rotateY(-30deg) rotateZ(0)}33%{transform:translateY(-7px) scale(.98,1.03) rotateX(-14deg) rotateY(-32deg) rotateZ(-2.8deg)}66%{transform:translateY(-4px) scale(1.03,.97) rotateX(-16deg) rotateY(-27deg) rotateZ(2.8deg)}}' +
+    '.yw-c3d-stage.st-shake .yw-c3d{animation:yw-ccharge .16s ease-in-out infinite}' +
     '@keyframes yw-ccharge{0%,100%{transform:translateY(-6px) scale(1.04,.95) rotateX(-13deg) rotateY(-19deg) rotateZ(0)}25%{transform:translateY(-11px) scale(.97,1.06) rotateX(-10deg) rotateY(-27deg) rotateZ(-5deg)}55%{transform:translateY(-4px) scale(1.06,.93) rotateX(-16deg) rotateY(-11deg) rotateZ(5deg)}80%{transform:translateY(-12px) scale(.96,1.07) rotateX(-10deg) rotateY(-24deg) rotateZ(-4deg)}}' +
-    '.yw-c3d-stage.st-inhale .yw-c3d{transform:translateY(6px) scale(1.12,.85) rotateX(-18deg) rotateY(-19deg);transition:transform .08s cubic-bezier(.5,0,.85,.4)}' +
-    '.yw-c3d-stage.st-open .yw-c3d,.yw-c3d-stage.st-reveal .yw-c3d{transform:translateY(14px) scale(.92) rotateX(-16deg) rotateY(-18deg);transition:transform .36s cubic-bezier(.16,1.35,.32,1)}' +
+    '.yw-c3d-stage.st-inhale .yw-c3d{transform:translateY(6px) scale(1.12,.85) rotateX(-18deg) rotateY(-19deg);transition:transform .06s cubic-bezier(.5,0,.85,.4)}' +
+    '.yw-c3d-stage.st-open .yw-c3d,.yw-c3d-stage.st-reveal .yw-c3d{transform:translateY(14px) scale(.92) rotateX(-16deg) rotateY(-18deg);transition:transform .3s cubic-bezier(.16,1.35,.32,1)}' +
     // thân rương 3D hoàng gia khảm vàng + đinh tán + khe sáng phép thuật
     '.yw-c3d-base{position:absolute;left:0;bottom:0;width:142px;height:58px;transform-style:preserve-3d}' +
     '.yw-c3d-base>i,.yw-c3d-lid>i{position:absolute;display:block;font-style:normal;backface-visibility:visible}' +
@@ -312,7 +312,7 @@
     '.yw-c3d-lock{position:absolute;left:50%;top:-14px;width:32px;height:32px;margin-left:-16px;border-radius:10px;background:linear-gradient(145deg,#fff7c7,#f7b731 52%,#a85e00);border:2px solid #fffbe0;box-shadow:0 4px 10px rgba(0,0,0,.4),0 0 16px rgba(255,213,79,.7);display:flex;align-items:center;justify-content:center;transition:box-shadow .18s}' +
     '.yw-c3d-lock:before{content:"";width:16px;height:16px;transform:rotate(45deg);border-radius:3px;background:linear-gradient(135deg,#ffffff 8%,#7ef9ff 42%,#38bdf8 72%,#7c3aed 100%);box-shadow:0 0 12px #7ef9ff,0 0 22px rgba(126,249,255,.7);animation:yw-gem 1.9s ease-in-out infinite}' +
     '.yw-c3d-lock:after{content:"";position:absolute;top:-5px;right:-4px;width:16px;height:16px;background:#fff;clip-path:polygon(50% 0%,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0% 50%,40% 40%);filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px #7ef9ff);animation:yw-blink 2.1s ease-in-out infinite}' +
-    '.yw-c3d-kh{position:absolute;left:50%;top:50%;width:10px;height:14px;margin:-7px 0 0 -5px;z-index:2;transition:transform .28s cubic-bezier(.34,.1,.22,1.25)}' +
+    '.yw-c3d-kh{position:absolute;left:50%;top:50%;width:10px;height:14px;margin:-7px 0 0 -5px;z-index:2;transition:transform .58s cubic-bezier(.34,.1,.22,1.2)}' +
     '.yw-c3d-kh:before{content:"";position:absolute;left:2px;top:1px;width:6px;height:6px;border-radius:50%;background:#1b0a3d;box-shadow:0 0 0 1.2px #fff6b8,inset 0 1px 2px #000}' +
     '.yw-c3d-kh:after{content:"";position:absolute;left:3px;top:6px;width:4px;height:7px;background:#1b0a3d;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);filter:drop-shadow(0 0 1px #fff6b8)}' +
     '.yw-c3d-stage.st-keyturn .yw-c3d-kh,.yw-c3d-stage.st-inhale .yw-c3d-kh{transform:rotate(120deg)}' +
@@ -332,24 +332,24 @@
     '.yw-key-side.c{transform:translateZ(2px)}' +
     '.yw-key-rib{position:absolute;left:5px;top:19px;width:47px;height:6px;border-radius:3px;background:linear-gradient(90deg,#c97a08,#fff6c2 45%,#f5b82e 80%,#a85e00);transform:rotateX(90deg);backface-visibility:visible}' +
     '.yw-key-rim{position:absolute;left:54px;top:18px;width:30px;height:8px;border-radius:4px;background:linear-gradient(90deg,#f5b82e,#fff8cc 50%,#d97706);transform:rotateX(90deg);backface-visibility:visible}' +
-    '.yw-c3d-stage.st-keyin .yw-c3d-key{animation:yw-keyin .36s cubic-bezier(.22,.82,.26,1) forwards}' +
-    '.yw-c3d-stage.st-keyin .yw-key-side,.yw-c3d-stage.st-keyin .yw-key-rib,.yw-c3d-stage.st-keyin .yw-key-rim{animation:yw-keypop .14s ease-out both}' +
-    '.yw-c3d-stage.st-keyturn .yw-c3d-key{animation:yw-keyturn .32s cubic-bezier(.38,.08,.22,1.22) forwards}' +
-    '.yw-c3d-stage.st-inhale .yw-c3d-key{transform:translateZ(-20px) rotateZ(120deg) scale(1.15);transition:transform .09s ease-out}' +
-    '.yw-c3d-stage.st-inhale .yw-key-side,.yw-c3d-stage.st-inhale .yw-key-rib,.yw-c3d-stage.st-inhale .yw-key-rim{opacity:0;transition:opacity .09s ease-out}' +
+    '.yw-c3d-stage.st-keyin .yw-c3d-key{animation:yw-keyin .72s cubic-bezier(.22,.78,.28,1) forwards}' +
+    '.yw-c3d-stage.st-keyin .yw-key-side,.yw-c3d-stage.st-keyin .yw-key-rib,.yw-c3d-stage.st-keyin .yw-key-rim{animation:yw-keypop .22s ease-out both}' +
+    '.yw-c3d-stage.st-keyturn .yw-c3d-key{animation:yw-keyturn .68s cubic-bezier(.36,.08,.24,1.16) forwards}' +
+    '.yw-c3d-stage.st-inhale .yw-c3d-key{transform:translateZ(-20px) rotateZ(120deg) scale(1.15);transition:transform .07s ease-out}' +
+    '.yw-c3d-stage.st-inhale .yw-key-side,.yw-c3d-stage.st-inhale .yw-key-rib,.yw-c3d-stage.st-inhale .yw-key-rim{opacity:0;transition:opacity .07s ease-out}' +
     '@keyframes yw-keypop{from{opacity:0}to{opacity:1}}' +
-    '@keyframes yw-keyin{0%{transform:translateZ(78px) rotateZ(-14deg) scale(.62)}34%{transform:translateZ(50px) rotateZ(-2deg) scale(1.04)}50%{transform:translateZ(46px) rotateZ(0deg) scale(1)}90%{transform:translateZ(-23px) rotateZ(0deg) scale(1)}100%{transform:translateZ(-20px) rotateZ(0deg) scale(1)}}' +
-    '@keyframes yw-keyturn{0%{transform:translateZ(-20px) rotateZ(0deg)}20%{transform:translateZ(-20px) rotateZ(16deg)}74%{transform:translateZ(-20px) rotateZ(132deg)}89%{transform:translateZ(-20px) rotateZ(116deg)}100%{transform:translateZ(-20px) rotateZ(120deg)}}' +
+    '@keyframes yw-keyin{0%{transform:translateZ(82px) rotateZ(-14deg) scale(.62)}26%{transform:translateZ(52px) rotateZ(-2deg) scale(1.04)}48%{transform:translateZ(48px) rotateZ(0deg) scale(1)}91%{transform:translateZ(-23px) rotateZ(0deg) scale(1)}100%{transform:translateZ(-20px) rotateZ(0deg) scale(1)}}' +
+    '@keyframes yw-keyturn{0%{transform:translateZ(-20px) rotateZ(0deg)}20%{transform:translateZ(-20px) rotateZ(16deg)}76%{transform:translateZ(-20px) rotateZ(132deg)}90%{transform:translateZ(-20px) rotateZ(116deg)}100%{transform:translateZ(-20px) rotateZ(120deg)}}' +
     // vòng sáng phép thuật xoay theo nhịp vặn chìa khóa ngay trên ổ khóa
     '.yw-c3d-turnfx{position:absolute;left:-32px;top:-32px;width:64px;height:64px;border-radius:50%;transform:translateZ(2px) scale(.3);opacity:0;pointer-events:none}' +
     '.yw-c3d-turnfx:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 175deg,rgba(126,249,255,.55) 235deg,#fff5a8 320deg,#ffffff 360deg);-webkit-mask-image:radial-gradient(circle,transparent 56%,#000 62%,#000 84%,transparent 90%);mask-image:radial-gradient(circle,transparent 56%,#000 62%,#000 84%,transparent 90%)}' +
     '.yw-c3d-turnfx:after{content:"";position:absolute;inset:12px;border-radius:50%;border:2px solid #fff7c2;box-shadow:0 0 18px #ffd54f,0 0 28px #7ef9ff}' +
-    '.yw-c3d-stage.st-keyin .yw-c3d-turnfx{animation:yw-kseat .18s ease-out .24s forwards}' +
-    '.yw-c3d-stage.st-keyturn .yw-c3d-turnfx{animation:yw-kturnfx .34s ease-out forwards}' +
+    '.yw-c3d-stage.st-keyin .yw-c3d-turnfx{animation:yw-kseat .26s ease-out .54s forwards}' +
+    '.yw-c3d-stage.st-keyturn .yw-c3d-turnfx{animation:yw-kturnfx .68s ease-out forwards}' +
     '@keyframes yw-kseat{0%{opacity:0;transform:translateZ(2px) scale(.35)}45%{opacity:.95;transform:translateZ(2px) scale(.92)}100%{opacity:0;transform:translateZ(2px) scale(1.25)}}' +
-    '@keyframes yw-kturnfx{0%{opacity:0;transform:translateZ(2px) scale(.55) rotate(0deg)}25%{opacity:1;transform:translateZ(2px) scale(1.05) rotate(40deg)}75%{opacity:1;transform:translateZ(2px) scale(1.18) rotate(135deg)}100%{opacity:.25;transform:translateZ(2px) scale(1.45) rotate(165deg)}}' +
+    '@keyframes yw-kturnfx{0%{opacity:0;transform:translateZ(2px) scale(.55) rotate(0deg)}25%{opacity:1;transform:translateZ(2px) scale(1.05) rotate(40deg)}78%{opacity:1;transform:translateZ(2px) scale(1.18) rotate(135deg)}100%{opacity:.25;transform:translateZ(2px) scale(1.45) rotate(165deg)}}' +
     // nắp rương 3D có bản lề thật phía sau
-    '.yw-c3d-lid{position:absolute;left:0;top:0;width:142px;height:38px;transform-style:preserve-3d;transform-origin:50% 38px -40px;transition:transform .4s cubic-bezier(.16,1.38,.32,1)}' +
+    '.yw-c3d-lid{position:absolute;left:0;top:0;width:142px;height:38px;transform-style:preserve-3d;transform-origin:50% 38px -40px;transition:transform .34s cubic-bezier(.16,1.38,.32,1)}' +
     '.yw-c3d-stage.st-open .yw-c3d-lid,.yw-c3d-stage.st-reveal .yw-c3d-lid{transform:rotateX(118deg)}' +
     '.yw-c3d-lid .lf{width:142px;height:38px;transform:translateZ(40px);border-radius:16px 16px 0 0;border:3px solid #f9d45c;border-bottom:3px solid #fff3b8;box-sizing:border-box;' +
       'background:linear-gradient(90deg,transparent 16px,#d48a0c 16px,#fff3b8 21px,#f5b82e 26px,#9e5b04 28px,transparent 28px,transparent 108px,#d48a0c 108px,#fff3b8 113px,#f5b82e 118px,#9e5b04 120px,transparent 120px),' +
@@ -534,31 +534,31 @@
       var c = chestAc(); if (!c) return;
       var t = c.currentTime;
       if (phase === 'keyin') {
-        // tiếng chìa khóa lướt nhẹ + cạch kim loại khi đút vào ổ khóa
+        // tiếng chìa khóa lướt nhẹ + cạch kim loại khi đút sâu vào ổ khóa (khớp nhịp 0.72s)
         var w = c.createOscillator(), wg = c.createGain();
-        w.type = 'sine'; w.frequency.setValueAtTime(520, t); w.frequency.exponentialRampToValueAtTime(1040, t + 0.24);
-        wg.gain.setValueAtTime(0.001, t); wg.gain.exponentialRampToValueAtTime(0.038, t + 0.08); wg.gain.exponentialRampToValueAtTime(0.001, t + 0.27);
-        w.connect(wg); wg.connect(c.destination); w.start(t); w.stop(t + 0.29);
+        w.type = 'sine'; w.frequency.setValueAtTime(480, t + 0.04); w.frequency.exponentialRampToValueAtTime(1020, t + 0.56);
+        wg.gain.setValueAtTime(0.001, t + 0.04); wg.gain.exponentialRampToValueAtTime(0.036, t + 0.24); wg.gain.exponentialRampToValueAtTime(0.001, t + 0.58);
+        w.connect(wg); wg.connect(c.destination); w.start(t + 0.04); w.stop(t + 0.6);
         [1480, 2217.46].forEach(function (hz, i) {
-          var o = c.createOscillator(), g = c.createGain(), st = t + 0.24 + i * 0.028;
+          var o = c.createOscillator(), g = c.createGain(), st = t + 0.57 + i * 0.034;
           o.type = 'triangle'; o.frequency.setValueAtTime(hz, st);
-          g.gain.setValueAtTime(0.001, st); g.gain.exponentialRampToValueAtTime(0.07, st + 0.008); g.gain.exponentialRampToValueAtTime(0.001, st + 0.075);
-          o.connect(g); g.connect(c.destination); o.start(st); o.stop(st + 0.09);
+          g.gain.setValueAtTime(0.001, st); g.gain.exponentialRampToValueAtTime(0.072, st + 0.008); g.gain.exponentialRampToValueAtTime(0.001, st + 0.085);
+          o.connect(g); g.connect(c.destination); o.start(st); o.stop(st + 0.1);
         });
         return;
       }
       if (phase === 'keyturn') {
-        // tiếng xoay chìa & bật lẫy ổ khóa (tick → clack!) + âm thanh tụ phép nhanh
-        [680, 1020, 1568].forEach(function (hz, i) {
-          var o = c.createOscillator(), g = c.createGain(), st = t + (i === 0 ? 0.05 : i === 1 ? 0.16 : 0.19);
-          o.type = i < 2 ? 'square' : 'triangle'; o.frequency.setValueAtTime(hz, st);
-          g.gain.setValueAtTime(0.001, st); g.gain.exponentialRampToValueAtTime(i < 2 ? 0.045 : 0.085, st + 0.007); g.gain.exponentialRampToValueAtTime(0.001, st + (i < 2 ? 0.045 : 0.19));
-          o.connect(g); g.connect(c.destination); o.start(st); o.stop(st + 0.21);
+        // tiếng xoay chìa chậm rõ & bật lẫy ổ khóa (tick → tick → clack!) khớp nhịp 0.68s
+        [[0.15, 640, 'square', 0.042, 0.045], [0.33, 880, 'square', 0.046, 0.045], [0.47, 1174.66, 'triangle', 0.08, 0.16], [0.51, 1568, 'triangle', 0.088, 0.2]].forEach(function (p) {
+          var o = c.createOscillator(), g = c.createGain(), st = t + p[0];
+          o.type = p[2]; o.frequency.setValueAtTime(p[1], st);
+          g.gain.setValueAtTime(0.001, st); g.gain.exponentialRampToValueAtTime(p[3], st + 0.008); g.gain.exponentialRampToValueAtTime(0.001, st + p[4]);
+          o.connect(g); g.connect(c.destination); o.start(st); o.stop(st + p[4] + 0.02);
         });
         var r = c.createOscillator(), rg = c.createGain();
-        r.type = 'sine'; r.frequency.setValueAtTime(360, t + 0.04); r.frequency.exponentialRampToValueAtTime(880, t + 0.32);
-        rg.gain.setValueAtTime(0.001, t + 0.04); rg.gain.exponentialRampToValueAtTime(0.05, t + 0.22); rg.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
-        r.connect(rg); rg.connect(c.destination); r.start(t + 0.04); r.stop(t + 0.37);
+        r.type = 'sine'; r.frequency.setValueAtTime(340, t + 0.14); r.frequency.exponentialRampToValueAtTime(920, t + 0.64);
+        rg.gain.setValueAtTime(0.001, t + 0.14); rg.gain.exponentialRampToValueAtTime(0.048, t + 0.48); rg.gain.exponentialRampToValueAtTime(0.001, t + 0.68);
+        r.connect(rg); rg.connect(c.destination); r.start(t + 0.14); r.stop(t + 0.7);
         return;
       }
       // fanfare mở rương nhanh, rộn ràng + tiếng chuông sao lấp lánh (fairy-bell twinkle pings)
@@ -972,7 +972,7 @@
               cineFx.setMode('charge');
               chestSound('keyin');
               var t0 = Date.now();
-              // Hồi 1: đút chìa khóa vào ổ (0–360ms) → Hồi 2: xoay chìa khóa bật lẫy (360–700ms) chạy ngay song song với API
+              // Hồi 1: đút chìa khóa vào ổ chậm rõ (0–720ms) → Hồi 2: xoay chìa khóa chậm rõ (720–1400ms) chạy song song với API
               cineTimer = setTimeout(function () {
                 cineTimer = 0;
                 if (!cineEl) return;
@@ -980,19 +980,19 @@
                 if (stEl) { stEl.classList.remove('st-keyin'); stEl.classList.add('st-keyturn'); }
                 if (cap) cap.textContent = '✨ Turning the key…';
                 chestSound('keyturn');
-              }, 360);
+              }, 720);
               api({ action: 'chest', style: style, pay: pay, g: reqG }).then(function (j) {
                 if (!cineEl) return;
                 if (j.auth) { closeCine(); busy = false; return A().authFailed({}).then(function () { draw(); }); }
                 if (!j.ok) throw new Error(j.error);
                 var it = cat.items[j.got], rt = RAR_THEME[it && it.rar || 'c'] || RAR_THEME.c;
-                // Đợi hoàn tất đút + xoay chìa (700ms) → nín thở ngắn 75ms → bật nắp 3D + chớp sáng + mưa sao 430ms → hiện vật phẩm
-                return new Promise(function (r) { setTimeout(r, Math.max(0, 700 - (Date.now() - t0))); }).then(function () {
+                // Đợi hoàn tất đút + xoay chìa (1400ms) → rung/nín thở cực ngắn 55ms → bật nắp 3D + chớp sáng + mưa sao 350ms → hiện vật phẩm
+                return new Promise(function (r) { setTimeout(r, Math.max(0, 1400 - (Date.now() - t0))); }).then(function () {
                   if (!cineEl) return;
                   var stEl = cineEl.querySelector('.yw-c3d-stage'), cap = cineEl.querySelector('.yw-cine-cap');
                   if (stEl) { stEl.classList.remove('st-keyin', 'st-keyturn', 'st-shake'); stEl.classList.add('st-inhale'); }
                   if (cap) cap.textContent = '✨ Opening…';
-                  return new Promise(function (r) { setTimeout(r, 75); });
+                  return new Promise(function (r) { setTimeout(r, 55); });
                 }).then(function () {
                   if (!cineEl) return;
                   W = wkeep(style, reqG, j); got = j.got; paintChestBadge(W.freeChests || 0);
@@ -1007,7 +1007,7 @@
                   if (cap) cap.style.display = 'none';
                   if (cineFx) cineFx.burst(rt.cols);
                   chestSound('burst');
-                  return new Promise(function (r) { setTimeout(r, 430); });
+                  return new Promise(function (r) { setTimeout(r, 350); });
                 }).then(function () {
                   if (!cineEl) return;
                   if (!it) { closeCine(); busy = false; toast('👑 You won a new item! Reload the page to wear it.'); draw(); return; }
