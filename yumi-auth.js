@@ -703,10 +703,26 @@
     if (a) LS.set(KEY, { token: '', me: null, last: a.me && (a.me.name || a.me.user) });
     return loginScreen(Object.assign({}, opts || {}, { sub: 'Please log in again to send your work 📨' }));
   }
-  function logout() { // gửi nốt tiến độ rồi mới đăng xuất
-    var bye = function () { var a = auth(), old = LS.get(LEGACY_KEY); if (old && old.me && a && old.me.user === a.me.user) LS.del(LEGACY_KEY);
-      LS.del(KEY); LS.del(BOARD_CACHE); location.reload(); };
-    var t = setTimeout(bye, 4000); pushNow(false).then(function () { clearTimeout(t); bye(); }, function () { clearTimeout(t); bye(); });
+  function logout(skipConfirm) { // hỏi xác nhận tránh bấm nhầm trên điện thoại, rồi gửi nốt tiến độ mới đăng xuất
+    var go = function () {
+      var bye = function () { var a = auth(), old = LS.get(LEGACY_KEY); if (old && old.me && a && old.me.user === a.me.user) LS.del(LEGACY_KEY);
+        LS.del(KEY); LS.del(BOARD_CACHE); location.reload(); };
+      var t = setTimeout(bye, 4000); pushNow(false).then(function () { clearTimeout(t); bye(); }, function () { clearTimeout(t); bye(); });
+    };
+    if (skipConfirm === true) { go(); return; }
+    var m = me(), nm = (m && (m.name || m.user)) || 'this account';
+    var old = document.getElementById('ya-logout-cfm'); if (old) old.remove();
+    var ov = document.createElement('div'); ov.id = 'ya-logout-cfm'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483005;background:rgba(15,12,32,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,sans-serif';
+    ov.innerHTML = '<div style="background:#fff;color:#2b2440;border-radius:22px;max-width:340px;width:100%;padding:22px 18px 18px;text-align:center;box-shadow:0 18px 46px rgba(0,0,0,.35)">' +
+      '<div style="font-size:18px;font-weight:800;margin-bottom:6px">Log out of ' + esc(nm) + '?</div>' +
+      '<div style="font-size:13.5px;color:#6b6480;margin-bottom:16px">Đăng xuất khỏi tài khoản? Lần sau em cần nhập lại nickname và mã PIN.</div>' +
+      '<div style="display:flex;gap:10px"><button type="button" data-no style="flex:1;border:0;border-radius:14px;padding:11px 12px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;background:#eeeaf7;color:#3d3556">Stay</button>' +
+      '<button type="button" data-yes style="flex:1;border:0;border-radius:14px;padding:11px 12px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;background:linear-gradient(135deg,#ff4d8d,#f97316);color:#fff">Log out</button></div></div>';
+    ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
+    ov.querySelector('[data-no]').onclick = function () { ov.remove(); };
+    ov.querySelector('[data-yes]').onclick = function () { ov.remove(); go(); };
+    document.body.appendChild(ov);
   }
   if (ready()) syncOnLoad();
 
