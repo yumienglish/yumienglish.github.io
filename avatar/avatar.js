@@ -263,7 +263,7 @@
       '-webkit-mask-image:radial-gradient(circle,#000 12%,transparent 68%);mask-image:radial-gradient(circle,#000 12%,transparent 68%);animation:yw-spin 22s linear infinite}' +
     '.yw-c3d-rays:after{content:"";position:absolute;inset:14px;border-radius:50%;background:repeating-conic-gradient(from 15deg,rgba(126,249,255,.32) 0 6deg,transparent 6deg 30deg);' +
       '-webkit-mask-image:radial-gradient(circle,#000 15%,transparent 66%);mask-image:radial-gradient(circle,#000 15%,transparent 66%);animation:yw-spinr 16s linear infinite}' +
-    '.yw-c3d-stage.st-shake .yw-c3d-rays,.yw-c3d-stage.st-keyin .yw-c3d-rays,.yw-c3d-stage.st-keyturn .yw-c3d-rays{opacity:.82;animation-duration:5s}' +
+    '.yw-c3d-stage.st-shake .yw-c3d-rays,.yw-c3d-stage.st-keyin .yw-c3d-rays,.yw-c3d-stage.st-keyhold .yw-c3d-rays,.yw-c3d-stage.st-keyturn .yw-c3d-rays{opacity:.82;animation-duration:5s}' +
     '.yw-c3d-stage.st-open .yw-c3d-rays,.yw-c3d-stage.st-reveal .yw-c3d-rays{opacity:1;transform:scale(1.22);animation-duration:7s}' +
     '@keyframes yw-spin{to{transform:rotate(360deg)}}' +
     '@keyframes yw-spinr{to{transform:rotate(-360deg)}}' +
@@ -273,8 +273,8 @@
     '.yw-c3d-rune:before,.yw-c3d-rune:after{content:"";position:absolute;inset:0;border-radius:50%}' +
     '.yw-c3d-rune:before{border:2px dashed rgba(255,226,130,.78);box-shadow:0 0 18px rgba(255,213,79,.45),inset 0 0 24px rgba(179,136,255,.38);background:radial-gradient(circle,rgba(255,230,140,.34) 0%,rgba(168,85,247,.2) 44%,transparent 72%);animation:yw-spin 16s linear infinite}' +
     '.yw-c3d-rune:after{inset:18px;border:1.5px solid rgba(126,249,255,.68);box-shadow:0 0 14px rgba(126,249,255,.45),inset 0 0 14px rgba(255,224,130,.3);animation:yw-spinr 11s linear infinite}' +
-    '.yw-c3d-stage.st-shake .yw-c3d-rune,.yw-c3d-stage.st-keyin .yw-c3d-rune,.yw-c3d-stage.st-keyturn .yw-c3d-rune{transform:rotateX(73deg) scale(1.22)}' +
-    '.yw-c3d-stage.st-shake .yw-c3d-rune:before,.yw-c3d-stage.st-keyturn .yw-c3d-rune:before{animation-duration:3.2s;border-color:#fff2a6;box-shadow:0 0 32px rgba(255,226,115,.9),inset 0 0 34px rgba(126,249,255,.7)}' +
+    '.yw-c3d-stage.st-shake .yw-c3d-rune,.yw-c3d-stage.st-keyin .yw-c3d-rune,.yw-c3d-stage.st-keyhold .yw-c3d-rune,.yw-c3d-stage.st-keyturn .yw-c3d-rune{transform:rotateX(73deg) scale(1.22)}' +
+    '.yw-c3d-stage.st-shake .yw-c3d-rune:before,.yw-c3d-stage.st-keyhold .yw-c3d-rune:before,.yw-c3d-stage.st-keyturn .yw-c3d-rune:before{animation-duration:3.2s;border-color:#fff2a6;box-shadow:0 0 32px rgba(255,226,115,.9),inset 0 0 34px rgba(126,249,255,.7)}' +
     '.yw-c3d-stage.st-open .yw-c3d-rune,.yw-c3d-stage.st-reveal .yw-c3d-rune{transform:rotateX(73deg) scale(1.42)}' +
     '.yw-c3d-shadow{position:absolute;left:50%;bottom:14px;width:138px;height:26px;margin-left:-69px;border-radius:50%;background:radial-gradient(rgba(16,8,44,.52),transparent 70%);transition:transform .25s}' +
     '.yw-c3d-stage.st-idle .yw-c3d-shadow{animation:yw-csh 3s ease-in-out infinite}' +
@@ -283,8 +283,8 @@
     '.yw-c3d{position:absolute;left:50%;top:55%;width:142px;height:96px;margin:-48px 0 0 -71px;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-21deg);transition:transform .28s cubic-bezier(.22,1.15,.36,1)}' +
     '.yw-c3d-stage.st-idle .yw-c3d{animation:yw-cfloat 3s ease-in-out infinite}' +
     '@keyframes yw-cfloat{0%,100%{transform:translateY(0) rotateX(-14deg) rotateY(-21deg)}50%{transform:translateY(-10px) rotateX(-10deg) rotateY(-12deg)}}' +
-    '.yw-c3d-stage.st-keyin .yw-c3d{transform:translateY(-4px) rotateX(-15deg) rotateY(-30deg)}' +
-    '.yw-c3d-stage.st-keyturn .yw-c3d{transform:translateY(-5px) rotateX(-15deg) rotateY(-30deg);animation:yw-ctremble .14s ease-in-out .56s infinite}' +
+    '.yw-c3d-stage.st-keyin .yw-c3d,.yw-c3d-stage.st-keyhold .yw-c3d{transform:translateY(-4px) rotateX(-15deg) rotateY(-30deg)}' +
+    '.yw-c3d-stage.st-keyturn .yw-c3d{transform:translateY(-5px) rotateX(-15deg) rotateY(-30deg);animation:yw-ctremble .12s ease-in-out .46s infinite}' +
     '@keyframes yw-ctremble{0%,100%{transform:translateY(-5px) scale(1.02,.98) rotateX(-15deg) rotateY(-30deg) rotateZ(0)}33%{transform:translateY(-7px) scale(.98,1.03) rotateX(-14deg) rotateY(-32deg) rotateZ(-2.8deg)}66%{transform:translateY(-4px) scale(1.03,.97) rotateX(-16deg) rotateY(-27deg) rotateZ(2.8deg)}}' +
     '.yw-c3d-stage.st-shake .yw-c3d{animation:yw-ccharge .16s ease-in-out infinite}' +
     '@keyframes yw-ccharge{0%,100%{transform:translateY(-6px) scale(1.04,.95) rotateX(-13deg) rotateY(-19deg) rotateZ(0)}25%{transform:translateY(-11px) scale(.97,1.06) rotateX(-10deg) rotateY(-27deg) rotateZ(-5deg)}55%{transform:translateY(-4px) scale(1.06,.93) rotateX(-16deg) rotateY(-11deg) rotateZ(5deg)}80%{transform:translateY(-12px) scale(.96,1.07) rotateX(-10deg) rotateY(-24deg) rotateZ(-4deg)}}' +
@@ -318,11 +318,11 @@
     '.yw-c3d-stage.st-keyturn .yw-c3d-kh,.yw-c3d-stage.st-inhale .yw-c3d-kh{transform:rotate(120deg)}' +
     '@keyframes yw-gem{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45) drop-shadow(0 0 8px #fff)}}' +
     '@keyframes yw-blink{0%,100%{opacity:.12;transform:scale(.35) rotate(0deg)}42%{opacity:.22;transform:scale(.45) rotate(12deg)}50%{opacity:1;transform:scale(1.18) rotate(32deg)}58%{opacity:.3;transform:scale(.5) rotate(45deg)}66%{opacity:.92;transform:scale(.95) rotate(58deg)}76%{opacity:.15;transform:scale(.35) rotate(72deg)}}' +
-    '.yw-c3d-stage.st-keyin .yw-c3d-lock{box-shadow:0 0 18px #fff7c2,0 0 32px #7ef9ff}' +
+    '.yw-c3d-stage.st-keyin .yw-c3d-lock,.yw-c3d-stage.st-keyhold .yw-c3d-lock{box-shadow:0 0 20px #fff7c2,0 0 36px #7ef9ff}' +
     '.yw-c3d-stage.st-shake .yw-c3d-lock,.yw-c3d-stage.st-keyturn .yw-c3d-lock,.yw-c3d-stage.st-inhale .yw-c3d-lock{box-shadow:0 0 26px #ffffff,0 0 46px #ffd54f,0 0 66px #7ef9ff}' +
     // chìa khóa vàng 3D cắm thẳng vào ổ khóa & xoay mở khóa
     '.yw-c3d-key-wrap{position:absolute;left:50%;top:40px;width:0;height:0;transform-style:preserve-3d;pointer-events:none;transform:translateZ(42px);visibility:hidden}' +
-    '.yw-c3d-stage.st-keyin .yw-c3d-key-wrap,.yw-c3d-stage.st-keyturn .yw-c3d-key-wrap,.yw-c3d-stage.st-inhale .yw-c3d-key-wrap{visibility:visible}' +
+    '.yw-c3d-stage.st-keyin .yw-c3d-key-wrap,.yw-c3d-stage.st-keyhold .yw-c3d-key-wrap,.yw-c3d-stage.st-keyturn .yw-c3d-key-wrap,.yw-c3d-stage.st-inhale .yw-c3d-key-wrap{visibility:visible}' +
     '.yw-c3d-key{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform:translateZ(68px)}' +
     '.yw-c3d-key3d{position:absolute;left:0;top:-22px;width:90px;height:44px;transform-style:preserve-3d;transform-origin:0 22px;transform:rotateY(-90deg)}' +
     '.yw-key-side{position:absolute;inset:0;display:block;backface-visibility:visible}' +
@@ -334,7 +334,8 @@
     '.yw-key-rim{position:absolute;left:54px;top:18px;width:30px;height:8px;border-radius:4px;background:linear-gradient(90deg,#f5b82e,#fff8cc 50%,#d97706);transform:rotateX(90deg);backface-visibility:visible}' +
     '.yw-c3d-stage.st-keyin .yw-c3d-key{animation:yw-keyin .72s cubic-bezier(.22,.78,.28,1) forwards}' +
     '.yw-c3d-stage.st-keyin .yw-key-side,.yw-c3d-stage.st-keyin .yw-key-rib,.yw-c3d-stage.st-keyin .yw-key-rim{animation:yw-keypop .22s ease-out both}' +
-    '.yw-c3d-stage.st-keyturn .yw-c3d-key{animation:yw-keyturn .68s cubic-bezier(.36,.08,.24,1.16) forwards}' +
+    '.yw-c3d-stage.st-keyhold .yw-c3d-key{transform:translateZ(-20px) rotateZ(0deg)}' +
+    '.yw-c3d-stage.st-keyturn .yw-c3d-key{animation:yw-keyturn .64s cubic-bezier(.36,.08,.24,1.16) forwards}' +
     '.yw-c3d-stage.st-inhale .yw-c3d-key{transform:translateZ(-20px) rotateZ(120deg) scale(1.15);transition:transform .07s ease-out}' +
     '.yw-c3d-stage.st-inhale .yw-key-side,.yw-c3d-stage.st-inhale .yw-key-rib,.yw-c3d-stage.st-inhale .yw-key-rim{opacity:0;transition:opacity .07s ease-out}' +
     '@keyframes yw-keypop{from{opacity:0}to{opacity:1}}' +
@@ -345,7 +346,7 @@
     '.yw-c3d-turnfx:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 175deg,rgba(126,249,255,.55) 235deg,#fff5a8 320deg,#ffffff 360deg);-webkit-mask-image:radial-gradient(circle,transparent 56%,#000 62%,#000 84%,transparent 90%);mask-image:radial-gradient(circle,transparent 56%,#000 62%,#000 84%,transparent 90%)}' +
     '.yw-c3d-turnfx:after{content:"";position:absolute;inset:12px;border-radius:50%;border:2px solid #fff7c2;box-shadow:0 0 18px #ffd54f,0 0 28px #7ef9ff}' +
     '.yw-c3d-stage.st-keyin .yw-c3d-turnfx{animation:yw-kseat .26s ease-out .54s forwards}' +
-    '.yw-c3d-stage.st-keyturn .yw-c3d-turnfx{animation:yw-kturnfx .68s ease-out forwards}' +
+    '.yw-c3d-stage.st-keyturn .yw-c3d-turnfx{animation:yw-kturnfx .64s ease-out forwards}' +
     '@keyframes yw-kseat{0%{opacity:0;transform:translateZ(2px) scale(.35)}45%{opacity:.95;transform:translateZ(2px) scale(.92)}100%{opacity:0;transform:translateZ(2px) scale(1.25)}}' +
     '@keyframes yw-kturnfx{0%{opacity:0;transform:translateZ(2px) scale(.55) rotate(0deg)}25%{opacity:1;transform:translateZ(2px) scale(1.05) rotate(40deg)}78%{opacity:1;transform:translateZ(2px) scale(1.18) rotate(135deg)}100%{opacity:.25;transform:translateZ(2px) scale(1.45) rotate(165deg)}}' +
     // nắp rương 3D có bản lề thật phía sau
@@ -548,17 +549,17 @@
         return;
       }
       if (phase === 'keyturn') {
-        // tiếng xoay chìa chậm rõ & bật lẫy ổ khóa (tick → tick → clack!) khớp nhịp 0.68s
-        [[0.15, 640, 'square', 0.042, 0.045], [0.33, 880, 'square', 0.046, 0.045], [0.47, 1174.66, 'triangle', 0.08, 0.16], [0.51, 1568, 'triangle', 0.088, 0.2]].forEach(function (p) {
+        // tiếng xoay chìa chậm rõ & bật lẫy ổ khóa (tick → tick → clack!) khớp nhịp 0.64s
+        [[0.14, 640, 'square', 0.042, 0.045], [0.3, 880, 'square', 0.046, 0.045], [0.44, 1174.66, 'triangle', 0.08, 0.14], [0.47, 1568, 'triangle', 0.088, 0.17]].forEach(function (p) {
           var o = c.createOscillator(), g = c.createGain(), st = t + p[0];
           o.type = p[2]; o.frequency.setValueAtTime(p[1], st);
           g.gain.setValueAtTime(0.001, st); g.gain.exponentialRampToValueAtTime(p[3], st + 0.008); g.gain.exponentialRampToValueAtTime(0.001, st + p[4]);
           o.connect(g); g.connect(c.destination); o.start(st); o.stop(st + p[4] + 0.02);
         });
         var r = c.createOscillator(), rg = c.createGain();
-        r.type = 'sine'; r.frequency.setValueAtTime(340, t + 0.14); r.frequency.exponentialRampToValueAtTime(920, t + 0.64);
-        rg.gain.setValueAtTime(0.001, t + 0.14); rg.gain.exponentialRampToValueAtTime(0.048, t + 0.48); rg.gain.exponentialRampToValueAtTime(0.001, t + 0.68);
-        r.connect(rg); rg.connect(c.destination); r.start(t + 0.14); r.stop(t + 0.7);
+        r.type = 'sine'; r.frequency.setValueAtTime(340, t + 0.12); r.frequency.exponentialRampToValueAtTime(920, t + 0.58);
+        rg.gain.setValueAtTime(0.001, t + 0.12); rg.gain.exponentialRampToValueAtTime(0.048, t + 0.44); rg.gain.exponentialRampToValueAtTime(0.001, t + 0.62);
+        r.connect(rg); rg.connect(c.destination); r.start(t + 0.12); r.stop(t + 0.64);
         return;
       }
       // fanfare mở rương nhanh, rộn ràng + tiếng chuông sao lấp lánh (fairy-bell twinkle pings)
@@ -972,27 +973,45 @@
               cineFx.setMode('charge');
               chestSound('keyin');
               var t0 = Date.now();
-              // Hồi 1: đút chìa khóa vào ổ chậm rõ (0–720ms) → Hồi 2: xoay chìa khóa chậm rõ (720–1400ms) chạy song song với API
-              cineTimer = setTimeout(function () {
-                cineTimer = 0;
-                if (!cineEl) return;
+              // Hồi 1: đút chìa khóa vào ổ (0–720ms) → chờ máy chủ phản hồi (tối đa 950ms khi chìa đã cắm phát sáng) rồi mới xoay chìa (600ms) để ngay sau tiếng clack là bật nắp luôn, không phải rung chờ lâu
+              var keySeated = false, turnStarted = false, turnDoneAt = 0, onKeySeated = null;
+              function beginTurn() {
+                if (turnStarted || !cineEl) return;
+                turnStarted = true;
+                if (cineTimer) { clearTimeout(cineTimer); cineTimer = 0; }
+                turnDoneAt = Date.now() + 600;
                 var stEl = cineEl.querySelector('.yw-c3d-stage'), cap = cineEl.querySelector('.yw-cine-cap');
-                if (stEl) { stEl.classList.remove('st-keyin'); stEl.classList.add('st-keyturn'); }
+                if (stEl) { stEl.classList.remove('st-keyin', 'st-keyhold'); stEl.classList.add('st-keyturn'); }
                 if (cap) cap.textContent = '✨ Turning the key…';
                 chestSound('keyturn');
+              }
+              cineTimer = setTimeout(function () {
+                cineTimer = 0; keySeated = true;
+                if (!cineEl) return;
+                if (onKeySeated) { beginTurn(); onKeySeated(); return; }
+                var stEl = cineEl.querySelector('.yw-c3d-stage');
+                if (stEl) { stEl.classList.remove('st-keyin'); stEl.classList.add('st-keyhold'); }
+                cineTimer = setTimeout(beginTurn, 950);
               }, 720);
               api({ action: 'chest', style: style, pay: pay, g: reqG }).then(function (j) {
                 if (!cineEl) return;
                 if (j.auth) { closeCine(); busy = false; return A().authFailed({}).then(function () { draw(); }); }
                 if (!j.ok) throw new Error(j.error);
                 var it = cat.items[j.got], rt = RAR_THEME[it && it.rar || 'c'] || RAR_THEME.c;
-                // Đợi hoàn tất đút + xoay chìa (1400ms) → rung/nín thở cực ngắn 55ms → bật nắp 3D + chớp sáng + mưa sao 350ms → hiện vật phẩm
-                return new Promise(function (r) { setTimeout(r, Math.max(0, 1400 - (Date.now() - t0))); }).then(function () {
+                // Máy chủ trả về xong → xoay chìa (nếu chưa xoay) rồi mở nắp ngay ~150ms sau tiếng clack
+                var waitTurn = function () {
+                  if (!keySeated) return new Promise(function (r) { onKeySeated = r; }).then(function () {
+                    return new Promise(function (r) { setTimeout(r, Math.max(0, turnDoneAt - Date.now())); });
+                  });
+                  if (!turnStarted) beginTurn();
+                  return new Promise(function (r) { setTimeout(r, Math.max(0, turnDoneAt - Date.now())); });
+                };
+                return waitTurn().then(function () {
                   if (!cineEl) return;
                   var stEl = cineEl.querySelector('.yw-c3d-stage'), cap = cineEl.querySelector('.yw-cine-cap');
-                  if (stEl) { stEl.classList.remove('st-keyin', 'st-keyturn', 'st-shake'); stEl.classList.add('st-inhale'); }
+                  if (stEl) { stEl.classList.remove('st-keyin', 'st-keyhold', 'st-keyturn', 'st-shake'); stEl.classList.add('st-inhale'); }
                   if (cap) cap.textContent = '✨ Opening…';
-                  return new Promise(function (r) { setTimeout(r, 55); });
+                  return new Promise(function (r) { setTimeout(r, 50); });
                 }).then(function () {
                   if (!cineEl) return;
                   W = wkeep(style, reqG, j); got = j.got; paintChestBadge(W.freeChests || 0);
@@ -1002,12 +1021,12 @@
                   cineEl.style.setProperty('--yw-rg', rt.glow);
                   cineEl.style.setProperty('--yw-beam', rt.beam);
                   var stEl = cineEl.querySelector('.yw-c3d-stage'), fl = cineEl.querySelector('.yw-cine-flash'), cap = cineEl.querySelector('.yw-cine-cap');
-                  if (stEl) { stEl.classList.remove('st-idle', 'st-keyin', 'st-keyturn', 'st-shake', 'st-inhale'); stEl.classList.add('st-open'); }
+                  if (stEl) { stEl.classList.remove('st-idle', 'st-keyin', 'st-keyhold', 'st-keyturn', 'st-shake', 'st-inhale'); stEl.classList.add('st-open'); }
                   if (fl) fl.classList.add('boom');
                   if (cap) cap.style.display = 'none';
                   if (cineFx) cineFx.burst(rt.cols);
                   chestSound('burst');
-                  return new Promise(function (r) { setTimeout(r, 350); });
+                  return new Promise(function (r) { setTimeout(r, 340); });
                 }).then(function () {
                   if (!cineEl) return;
                   if (!it) { closeCine(); busy = false; toast('👑 You won a new item! Reload the page to wear it.'); draw(); return; }
