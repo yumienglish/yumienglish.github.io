@@ -1,5 +1,5 @@
 /* Bộ nhân vật TEEN v2 (PET + B2 First): thân nam/nữ, đồ riêng từng giới (g), đồ dùng chung, đồ cũ (hide). Sinh bằng build2.mjs – khớp AV_CATALOG trong Code.gs. */
-YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":20,"w":380,"h":380},"defaults":{"bm":{"hair":"mh1","top":"mt1","bottom":"mb1","shoes":"ms1"},"bf":{"hair":"fh1","top":"ft1","bottom":"fb1","shoes":"fs1"}}, "items": {
+YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":20,"w":380,"h":380},"defaults":{"bm":{"hair":"mh1","top":"mt1","bottom":"mb1","shoes":"ms1"},"bf":{"hair":"fh1","top":"ft1","bottom":"fb1","shoes":"fs1"}}, "items": {
  "bm": {
   "slot": "body",
   "name": "Boy",
@@ -119,10 +119,10 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
   "g": "m",
   "rel": "",
   "img": "mt2.webp",
-  "x": 243,
-  "y": 280,
-  "w": 535,
-  "h": 491,
+  "x": 222,
+  "y": 259,
+  "w": 577.1,
+  "h": 533,
   "thumb": "th-mt2.webp"
  },
  "mt3": {
@@ -172,6 +172,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "ms1": {
   "slot": "shoes",
+  "feet": 1341,
   "name": "White sneakers",
   "src": "free",
   "rar": "c",
@@ -187,6 +188,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "ms2": {
   "slot": "shoes",
+  "feet": 1287,
   "name": "Neon high-tops",
   "src": "shop",
   "rar": "r",
@@ -249,6 +251,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "fh1": {
   "slot": "hair",
+  "back": {"img":"fh1-back.webp","x":338,"y":349.5,"w":345,"h":265.5},
   "name": "Long hair with bangs",
   "src": "free",
   "rar": "c",
@@ -259,11 +262,12 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
   "x": 338,
   "y": 75,
   "w": 345,
-  "h": 540,
+  "h": 274.5,
   "thumb": "th-fh1.webp"
  },
  "fh2": {
   "slot": "hair",
+  "back": {"img":"fh2-back.webp","x":400,"y":350,"w":291,"h":105},
   "name": "High ponytail",
   "src": "free",
   "rar": "c",
@@ -274,7 +278,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
   "x": 400,
   "y": 35,
   "w": 291,
-  "h": 420,
+  "h": 315,
   "thumb": "th-fh2.webp"
  },
  "fh3": {
@@ -370,6 +374,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "fs1": {
   "slot": "shoes",
+  "feet": 1341,
   "name": "White sneakers",
   "src": "free",
   "rar": "c",
@@ -385,6 +390,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "fs2": {
   "slot": "shoes",
+  "feet": 1327,
   "name": "Pastel platform sneakers",
   "src": "shop",
   "rar": "r",
@@ -400,6 +406,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "fhat1": {
   "slot": "hair",
+  "back": {"img":"fhat1-back.webp","x":338,"y":349.3,"w":345,"h":265.7},
   "name": "Red beret",
   "src": "shop",
   "rar": "c",
@@ -410,7 +417,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
   "x": 338,
   "y": 43,
   "w": 345,
-  "h": 572,
+  "h": 306.3,
   "thumb": "th-fhat1.webp"
  },
  "fbag1": {
@@ -430,6 +437,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "fhat2": {
   "slot": "hair",
+  "back": {"img":"fhat2-back.webp","x":338,"y":349.5,"w":345,"h":265.5},
   "name": "Royal crown",
   "src": "chest",
   "rar": "x",
@@ -440,7 +448,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
   "x": 338,
   "y": 18,
   "w": 345,
-  "h": 597,
+  "h": 331.5,
   "thumb": "th-fhat2.webp"
  },
  "fset2": {
@@ -512,6 +520,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "xms": {
   "slot": "shoes",
+  "feet": 1300,
   "name": "Snow boots",
   "src": "shop",
   "rar": "c",
@@ -547,6 +556,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "xfh": {
   "slot": "hair",
+  "back": {"img":"xfh-back.webp","x":338,"y":350.3,"w":352,"h":264.7},
   "name": "Santa hat",
   "src": "shop",
   "rar": "r",
@@ -559,7 +569,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
   "x": 338,
   "y": 30,
   "w": 352,
-  "h": 585,
+  "h": 320.3,
   "thumb": "th-xfh.webp"
  },
  "xft": {
@@ -598,6 +608,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "xfs": {
   "slot": "shoes",
+  "feet": 1269,
   "name": "Fluffy snow boots",
   "src": "shop",
   "rar": "c",
@@ -667,6 +678,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "xw": {
   "slot": "wings",
+  "imgs": {"f":{"img":"xw-f.webp","x":55.5,"y":98,"w":912,"h":667}},
   "name": "Snowflake wings",
   "src": "chest",
   "rar": "x",
@@ -684,6 +696,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "xh1": {
   "slot": "hand",
+  "nohand": 1,
   "name": "Candy cane",
   "src": "shop",
   "rar": "c",
@@ -702,6 +715,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "xh2": {
   "slot": "hand",
+  "nohand": 1,
   "name": "Hot cocoa",
   "src": "shop",
   "rar": "c",
@@ -719,6 +733,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "xpa": {
   "slot": "petacc",
+  "seat": 1,
   "name": "Gift box pile",
   "src": "shop",
   "rar": "c",
@@ -1050,6 +1065,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "hd1": {
   "slot": "hand",
+  "nohand": 1,
   "name": "Bubble tea",
   "src": "shop",
   "rar": "c",
@@ -1142,6 +1158,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "hd2": {
   "slot": "hand",
+  "nohand": 1,
   "name": "Neon guitar",
   "src": "chest",
   "rar": "x",
@@ -1190,10 +1207,10 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
   "g": "m",
   "rel": "2026-11-30",
   "img": "mt4.webp",
-  "x": 261,
-  "y": 290,
-  "w": 498,
-  "h": 504,
+  "x": 240,
+  "y": 269,
+  "w": 540,
+  "h": 546,
   "thumb": "th-mt4.webp"
  },
  "mb3": {
@@ -1213,6 +1230,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "ms3": {
   "slot": "shoes",
+  "feet": 1267,
   "name": "Hiking boots",
   "src": "shop",
   "rar": "r",
@@ -1228,6 +1246,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "fh4": {
   "slot": "hair",
+  "back": {"img":"fh4-back.webp","x":327,"y":350.3,"w":362,"h":193.7},
   "name": "Pom-pom beanie",
   "src": "shop",
   "rar": "r",
@@ -1238,7 +1257,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
   "x": 327,
   "y": 8,
   "w": 362,
-  "h": 536,
+  "h": 342.3,
   "thumb": "th-fh4.webp"
  },
  "ft3": {
@@ -1273,6 +1292,7 @@ YumiAvatar.register('teen', {"w":1024,"h":1536,"dir":"teen","head":{"x":322,"y":
  },
  "fs3": {
   "slot": "shoes",
+  "feet": 1270,
   "name": "Fluffy winter boots",
   "src": "shop",
   "rar": "r",

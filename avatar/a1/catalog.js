@@ -131,6 +131,7 @@ YumiAvatar.register('a1', {"w":1024,"h":1536,"dir":"a1","head":{"x":152,"y":0,"w
  },
  "ams1": {
   "slot": "shoes",
+  "feet": 1329,
   "name": "Blue sneakers",
   "src": "free",
   "rar": "c",
@@ -146,6 +147,7 @@ YumiAvatar.register('a1', {"w":1024,"h":1536,"dir":"a1","head":{"x":152,"y":0,"w
  },
  "ams2": {
   "slot": "shoes",
+  "feet": 1281,
   "name": "Frog rain boots",
   "src": "shop",
   "rar": "r",
@@ -328,6 +330,7 @@ YumiAvatar.register('a1', {"w":1024,"h":1536,"dir":"a1","head":{"x":152,"y":0,"w
  },
  "afs1": {
   "slot": "shoes",
+  "feet": 1336,
   "name": "Pink sneakers",
   "src": "free",
   "rar": "c",
@@ -343,6 +346,7 @@ YumiAvatar.register('a1', {"w":1024,"h":1536,"dir":"a1","head":{"x":152,"y":0,"w
  },
  "afs2": {
   "slot": "shoes",
+  "feet": 1265,
   "name": "Ladybug boots",
   "src": "shop",
   "rar": "r",
@@ -681,6 +685,7 @@ YumiAvatar.register('a1', {"w":1024,"h":1536,"dir":"a1","head":{"x":152,"y":0,"w
  },
  "ams3": {
   "slot": "shoes",
+  "feet": 1284,
   "name": "Lace-up boots",
   "src": "shop",
   "rar": "r",
@@ -741,6 +746,7 @@ YumiAvatar.register('a1', {"w":1024,"h":1536,"dir":"a1","head":{"x":152,"y":0,"w
  },
  "afs3": {
   "slot": "shoes",
+  "feet": 1280,
   "name": "Pom-pom boots",
   "src": "shop",
   "rar": "r",

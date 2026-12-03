@@ -97,11 +97,20 @@
     var g = genderOf(cat, o);
     var held = o.hand && cat.items[o.hand]; // món cầm tay vẽ cả bàn tay mới → thân dùng ảnh không có bàn tay phải (tránh 2 bàn tay)
     // đồ bộ: ownShoes = có sẵn giày/ủng → không vẽ giày đang mặc; shoesOver = bộ chân trần → vẽ giày đè lên bộ
-    var setIt = o.set && cat.items[o.set], order = Z;
-    if (setIt && setIt.shoesOver) { order = Z.filter(function (s) { return s !== 'shoes'; }); order.splice(order.indexOf('set') + 1, 0, 'shoes'); }
-    return order.map(function (slot) { var it = o[slot] && cat.items[o[slot]];
+    var setIt = o.set && cat.items[o.set], order = Z.slice();
+    // tóc dài: phần sau lưng (back) vẽ ngay trên thân, dưới áo/quần → áo che tóc phía sau (Linh 01/12)
+    order.splice(order.indexOf('body') + 1, 0, 'hairback');
+    // cat.shoesUnder (teen): giày vẽ dưới quần → ống quần phủ cổ giày
+    if (cat.shoesUnder) { order = order.filter(function (s) { return s !== 'shoes'; }); order.splice(order.indexOf('bottom'), 0, 'shoes'); }
+    if (setIt && setIt.shoesOver) { order = order.filter(function (s) { return s !== 'shoes'; }); order.splice(order.indexOf('set') + 1, 0, 'shoes'); }
+    // giày có feet = dòng y (khung gốc) mà từ đó trở xuống giày phủ kín cổ chân → ẩn bàn chân trần của thân dưới dòng này (hết lòi ngón / mép bàn chân)
+    var shoeIt = o.shoes && cat.items[o.shoes] && !(setIt && setIt.ownShoes) ? cat.items[o.shoes] : null;
+    return order.map(function (slot) {
+      if (slot === 'hairback') { var hb = o.hair && cat.items[o.hair]; return hb && hb.back ? Object.assign({ slot: 'hairback' }, hb.back) : null; }
+      var it = o[slot] && cat.items[o[slot]];
       if (slot === 'shoes' && setIt && setIt.ownShoes) return null;
       if (it && slot === 'body' && held && held.nohand && it.nohand) it = Object.assign({}, it, { img: it.nohand });
+      if (it && slot === 'body' && shoeIt && shoeIt.feet) it = Object.assign({}, it, { cutY: shoeIt.feet });
       // đệm / bệ ngồi (seat) → nâng thú cưng lên để chân đặt trên mặt đệm (~45% chiều cao đệm tính từ trên)
       var acc = o.petacc && cat.items[o.petacc];
       if (it && slot === 'pet' && acc && acc.seat) { var lift = (it.y + it.h) - (acc.y + acc.h * 0.45); if (lift > 0) it = Object.assign({}, it, { y: it.y - lift }); }
@@ -111,14 +120,16 @@
     opts = opts || {};
     var W = cat.w, H = cat.h, box = opts.box || (opts.crop === 'head' ? headBox(cat) : { x: 0, y: 0, w: W, h: H });
     var layers = layersOf(cat, o).map(function (it) {
+      // cutY: chỉ giữ phần ảnh phía trên dòng cutY (bàn chân trần nằm dưới giày)
+      var mk = it.cutY ? (function (p) { var g = 'linear-gradient(to bottom,#000 ' + p + '%,transparent ' + p + '%)'; return ';-webkit-mask-image:' + g + ';mask-image:' + g; })(((it.cutY - it.y) / it.h * 100).toFixed(2)) : '';
       return '<img alt="" draggable="false" src="' + esc(BASE + cat.dir + '/' + it.img) + '" style="position:absolute;left:' + ((it.x - box.x) / box.w * 100) + '%;top:' +
-        ((it.y - box.y) / box.h * 100) + '%;width:' + (it.w / box.w * 100) + '%;height:' + (it.h / box.h * 100) + '%">';
+        ((it.y - box.y) / box.h * 100) + '%;width:' + (it.w / box.w * 100) + '%;height:' + (it.h / box.h * 100) + '%' + mk + '">';
     }).join('');
     return '<div class="yav' + (opts.crop === 'head' ? ' yav-head' : '') + '" style="position:relative;overflow:' + (opts.box ? 'visible' : 'hidden') + ';aspect-ratio:' + box.w + '/' + box.h + ';' + (opts.size ? 'width:' + opts.size + 'px;' : 'width:100%;') + '">' + layers + '</div>';
   }
   /** HTML nhân vật từ chuỗi outfit (bảng xếp hạng). Danh mục chưa nạp → chỗ trống, nạp xong tự vẽ lại. */
   /* Đầu nhân vật (bảng xếp hạng, trang chủ): ghép các lớp thành 1 ảnh nhỏ 128px rồi nhớ lại → mỗi bạn 1 ảnh nhỏ thay vì 5–8 lớp ảnh lớn. */
-  var HEAD_PX = 128, HEAD_VER = 'h5', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
+  var HEAD_PX = 128, HEAD_VER = 'h6', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
   var canHead = (function () { try { var c = document.createElement('canvas'); return !!(c.getContext && c.getContext('2d')); } catch (_) { return false; } })();
   function headStore() { try { return JSON.parse(localStorage.getItem(HKEY)) || {}; } catch (_) { return {}; } }
   function headGet(k) {
