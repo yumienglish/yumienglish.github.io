@@ -1,12 +1,13 @@
-/* 🌾 YumiFarm – giao diện chung KET + A1 KID */
+/* 🌾 YumiFarm – giao diện chung KET + A1 KID (v2) */
 .yf,.yfq{--yfg:#3e9b4f;--yfd:#2b6b37;--yfo:#ff8a3d;--yfy:#ffd84d;--yft:#3b2f22;font-family:'Baloo 2','Nunito',system-ui,sans-serif;color:var(--yft)}
 html.yf-open,html.yf-open body{overflow:hidden}
 .yf{position:fixed;inset:0;z-index:9000;background:rgba(30,50,25,.55);display:flex;align-items:stretch;justify-content:center}
 .yfwin{position:relative;width:100%;max-width:980px;display:flex;flex-direction:column;background:#bfe6a4 url(img/bg.webp?v=1) center top/cover no-repeat;box-shadow:0 10px 40px rgba(0,0,0,.35);overflow:hidden}
 @media (min-width:760px){.yf{align-items:center;padding:18px}.yfwin{height:min(92vh,860px);border-radius:26px;border:5px solid #fff}}
-.yftop{display:flex;align-items:center;gap:10px;padding:10px 14px 6px;background:linear-gradient(#fff9,#fff0)}
+.yftop{display:flex;align-items:center;gap:8px;padding:10px 14px 6px;background:linear-gradient(#fff9,#fff0)}
 .yfttl{font-size:23px;font-weight:900;color:var(--yfd);flex:1;text-shadow:0 2px 0 #fff}
-.yfcorn{display:flex;align-items:center;gap:4px;background:#fff;border-radius:30px;padding:3px 12px 3px 6px;font-size:20px;font-weight:900;box-shadow:0 2px 0 #e2c770}
+.yfcorn,.yfboost{display:flex;align-items:center;gap:4px;background:#fff;border-radius:30px;padding:3px 12px 3px 8px;font-size:18px;font-weight:900;box-shadow:0 2px 0 #e2c770}
+.yfboost{background:#e8f6ff;color:#1468b3;box-shadow:0 2px 0 #8cc7f7;font-size:16px}
 .yfx{width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 2px 0 #0002}
 .yftabs{display:flex;gap:6px;padding:4px 10px 8px}
 .yftab{flex:1;position:relative;border:0;border-radius:16px;background:#ffffffb8;padding:6px 2px;font:inherit;font-weight:800;font-size:15px;color:var(--yft);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.1;box-shadow:0 3px 0 #0001}
@@ -16,6 +17,7 @@ html.yf-open,html.yf-open body{overflow:hidden}
 .yfbody{flex:1;overflow:auto;padding:4px 12px 30px;-webkit-overflow-scrolling:touch}
 .yfhint{background:#fffffff0;border-radius:16px;padding:8px 12px;margin:4px 0 10px;font-weight:800;font-size:16px;box-shadow:0 2px 0 #0001}
 .yfhint.yfsm{font-size:14px;background:#fff9}
+.yfhint.yfboostbar{background:linear-gradient(135deg,#e6f5ff,#fff);border:2px solid #9bd0fb;color:#145b96;font-size:14.5px}
 .yfvn{display:block;font-size:13px;font-weight:600;color:#7a6c5c;margin-top:2px}
 .yfnote{text-align:center;font-weight:800;background:#fff9;border-radius:12px;padding:6px;margin-top:10px}
 /* hình */
@@ -29,20 +31,37 @@ html.yf-open,html.yf-open body{overflow:hidden}
 .yfi.spr{width:100%;aspect-ratio:1;font-size:58px}
 .yfi.yfpop{animation:yfpop .6s ease}
 @keyframes yfpop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+/* cảnh quan sân vườn (đồ trang trí + thú cưng A1) */
+.yfscene{position:relative;height:112px;margin:0 0 10px;border-radius:20px;background:linear-gradient(180deg,rgba(210,242,255,.55) 0 46%,rgba(130,206,102,.52) 46% 100%);border:2px solid rgba(255,255,255,.65);overflow:hidden}
+@media (min-width:640px){.yfscene{height:132px}}
+.yfsc-slot{position:absolute;transform:translateX(-50%);pointer-events:none;transition:transform .25s ease}
+.yfsc-slot .yfi.dec{width:76px;height:76px;font-size:52px;filter:drop-shadow(0 3px 3px rgba(30,60,20,.22))}
+@media (min-width:640px){.yfsc-slot .yfi.dec{width:92px;height:92px;font-size:60px}}
+.yfsc-barn{left:14%;bottom:18px;z-index:2}
+.yfsc-mill{left:84%;bottom:24px;z-index:1}
+.yfsc-tree{left:30%;bottom:22px;z-index:2}
+.yfsc-hive{left:40%;bottom:16px;z-index:3}
+.yfsc-scare{left:67%;bottom:16px;z-index:3}
+.yfsc-pond{left:54%;bottom:6px;z-index:2}
+.yfsc-flower{left:22%;bottom:4px;z-index:4}
+.yfsc-fence{left:77%;bottom:4px;z-index:4}
+.yfsc-pet{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.88);border-radius:999px;padding:3px 10px 3px 6px;box-shadow:0 2px 6px rgba(0,0,0,.15);font-size:13px;font-weight:800;color:var(--yfd)}
+.yfsc-pet img{width:38px;height:38px;object-fit:contain}
+.yfsc-pet .pemo{font-size:28px;line-height:1}
 /* vườn */
-.yfyard{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:-4px 0 6px}
-.yfi.dec{width:68px;height:68px;font-size:48px}
 .yfplots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media (min-width:640px){.yfplots{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:860px){.yfplots{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.yfplot{position:relative;border:0;background:#ffffff55;border-radius:20px;padding:4px 4px 30px;cursor:pointer;font:inherit;transition:transform .15s}
+.yfplot{position:relative;border:0;background:#ffffff55;border-radius:20px;padding:4px 4px 32px;cursor:pointer;font:inherit;transition:transform .15s}
 .yfplot:active{transform:scale(.95)}
-.yfplot .yftag{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-weight:900;font-size:14px;border-radius:20px;padding:1px 10px;background:#fff;box-shadow:0 2px 0 #0002}
-.yfplot .yftag.due{background:#3aa0ff;color:#fff;animation:yfbob 1.2s ease-in-out infinite}
-.yfplot .yftag.ripe{background:var(--yfo);color:#fff;animation:yfbob 1s ease-in-out infinite}
-.yfplot .yftag.plant{background:var(--yfg);color:#fff}
-.yfplot .yftag.wait{color:#6b5b48}
+.yfplot .yftag{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-weight:900;font-size:14px;border-radius:20px;padding:2px 10px;background:#fff;box-shadow:0 2px 0 #0002}
+.yfplot .yftag.yfdue{background:#2d96ff;color:#fff;box-shadow:0 2px 0 #1567bd;animation:yfbob 1.2s ease-in-out infinite}
+.yfplot .yftag.yfripe{background:var(--yfo);color:#fff;box-shadow:0 2px 0 #c75b17;animation:yfbob 1s ease-in-out infinite}
+.yfplot .yftag.yfplant{background:var(--yfg);color:#fff;box-shadow:0 2px 0 var(--yfd)}
+.yfplot .yftag.yfwait{color:#6b5b48;background:#fffef8}
 .yfplot.s-ripe .yfi{animation:yfwob 2s ease-in-out infinite}
+.yfplot.s-due,.yfplot.s-thirsty{background:#e7f4ffaa;box-shadow:0 0 0 2px #5bb2ff}
+.yfplot.s-ripe{background:#fff3d6cc;box-shadow:0 0 0 2px var(--yfo)}
 .yfplot.more{border:3px dashed #ffffffaa;background:#ffffff33}
 .yfplot.more .yfi{aspect-ratio:1;width:100%;font-size:40px;color:#fff}
 .yfst{position:absolute;top:6px;left:8px;display:flex;gap:3px}
@@ -65,6 +84,10 @@ html.yf-open,html.yf-open body{overflow:hidden}
 .yfegg .yfi{width:100%;height:100%;font-size:34px}
 .yfegg b{position:absolute;bottom:-4px;right:-4px;background:var(--yfo);color:#fff;border-radius:10px;font-size:12px;padding:0 6px}
 .yfempty{text-align:center;background:#fffd;border-radius:20px;padding:20px;font-weight:800}
+.yfmorehens{margin-top:12px;background:#ffffffd6;border-radius:18px;padding:8px 10px}
+.yfmorehens summary{cursor:pointer;font-weight:900;color:var(--yfd);padding:4px 2px;list-style:none}
+.yfmorehens summary::-webkit-details-marker{display:none}
+.yfmorehens .yfhens{margin-top:8px}
 /* chợ */
 .yfstall{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:4px}
 .yfi.stall{width:min(70%,340px);aspect-ratio:1.2;font-size:120px}
@@ -83,9 +106,14 @@ html.yf-open,html.yf-open body{overflow:hidden}
 /* nút */
 .yfbtn{border:0;border-radius:30px;padding:8px 18px;font:inherit;font-weight:900;font-size:16px;cursor:pointer;background:#eee;color:#555;box-shadow:0 3px 0 #0002;min-height:40px}
 .yfbtn.yfgo{background:var(--yfo);color:#fff;box-shadow:0 3px 0 #c9621f}
-.yfbtn.yflite{background:#f1ede6;color:#8a7a66;box-shadow:none;cursor:default;display:inline-flex;align-items:center}
+.yfbtn.yfblue{background:#2d96ff;color:#fff;box-shadow:0 3px 0 #1567bd}
+.yfbtn.yflite{background:#f1ede6;color:#8a7a66;box-shadow:none;cursor:default;display:inline-flex;align-items:center;justify-content:center}
 .yfbtn.yfbig{display:block;margin:6px auto 8px;font-size:20px;padding:12px 26px}
 .yfbtn:disabled{opacity:.55;cursor:default}
+.yflink{border:0;background:transparent;color:#1468b3;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:underline;margin-top:4px;padding:4px 8px}
+.yfexopts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.yfexopts .yfbtn{width:100%}
+.yfbtns-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
 /* bảng câu hỏi trượt từ dưới lên */
 .yfq{position:fixed;inset:0;z-index:9100;background:rgba(20,30,15,.45);display:flex;align-items:flex-end;justify-content:center}
 .yfqc{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#fffdf6;border-radius:26px 26px 0 0;padding:16px 16px 22px;box-shadow:0 -6px 30px #0004;animation:yfup .25s ease}
@@ -153,10 +181,11 @@ html.yf-open,html.yf-open body{overflow:hidden}
 .yfbonus{margin-top:12px;border-top:2px dashed #eadfcb;padding-top:10px}
 .yfbonus .yfph{text-align:center;font-size:17px;margin-bottom:8px;color:var(--yft)}
 .tipx{background:var(--yfy);border-radius:10px;padding:0 6px;font-size:14px}
-.yftoast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:9200;background:#2b2b2b;color:#fff;border-radius:20px;padding:10px 18px;font-weight:800;transition:.3s;pointer-events:none;font-family:'Baloo 2',system-ui,sans-serif}
+.yftoast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:9200;background:#2b2b2b;color:#fff;border-radius:20px;padding:10px 18px;font-weight:800;transition:.3s;pointer-events:none;font-family:'Baloo 2',system-ui,sans-serif;max-width:90vw;text-align:center}
 .yftoast.show{opacity:1;transform:translate(-50%,0)}
 /* thẻ trang chủ */
 .yfcard{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#e7f8d8,#fff6d8)!important}
+.yfcard.yflocked{background:linear-gradient(135deg,#f3f7ee,#fff8e8)!important;border:2px dashed #c8d9b8}
 .yfcpic{position:relative;width:110px;height:90px;flex:none}
 .yfcpic .yfi{position:absolute}
 .yfcpic .cp{width:90px;height:80px;left:0;top:0;font-size:60px}
@@ -165,5 +194,6 @@ html.yf-open,html.yf-open body{overflow:hidden}
 .yfct{flex:1;min-width:180px;display:flex;flex-direction:column}
 .yfct b{font-size:22px;color:#2b6b37}
 .yfct span{font-weight:800}
-.yfct small{display:flex;align-items:center;gap:4px;color:#7a6c5c;font-weight:700}
+.yfct small{display:flex;align-items:center;gap:4px;color:#7a6c5c;font-weight:700;flex-wrap:wrap}
 .yfct .yfi.ico{width:20px;height:20px;font-size:18px}
+.yfct .yfhw{color:#2b6b37;margin-top:2px}
