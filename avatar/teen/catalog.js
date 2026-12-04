@@ -251,7 +251,13 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fh1": {
   "slot": "hair",
-  "back": {"img":"fh1-back.webp","x":338,"y":349.5,"w":345,"h":265.5},
+  "back": {
+   "img": "fh1-back.webp",
+   "x": 338,
+   "y": 349.5,
+   "w": 345,
+   "h": 265.5
+  },
   "name": "Long hair with bangs",
   "src": "free",
   "rar": "c",
@@ -267,7 +273,13 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fh2": {
   "slot": "hair",
-  "back": {"img":"fh2-back.webp","x":400,"y":350,"w":291,"h":105},
+  "back": {
+   "img": "fh2-back.webp",
+   "x": 400,
+   "y": 350,
+   "w": 291,
+   "h": 105
+  },
   "name": "High ponytail",
   "src": "free",
   "rar": "c",
@@ -406,7 +418,13 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fhat1": {
   "slot": "hair",
-  "back": {"img":"fhat1-back.webp","x":338,"y":349.3,"w":345,"h":265.7},
+  "back": {
+   "img": "fhat1-back.webp",
+   "x": 338,
+   "y": 349.3,
+   "w": 345,
+   "h": 265.7
+  },
   "name": "Red beret",
   "src": "shop",
   "rar": "c",
@@ -437,7 +455,13 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fhat2": {
   "slot": "hair",
-  "back": {"img":"fhat2-back.webp","x":338,"y":349.5,"w":345,"h":265.5},
+  "back": {
+   "img": "fhat2-back.webp",
+   "x": 338,
+   "y": 349.5,
+   "w": 345,
+   "h": 265.5
+  },
   "name": "Royal crown",
   "src": "chest",
   "rar": "x",
@@ -556,7 +580,13 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "xfh": {
   "slot": "hair",
-  "back": {"img":"xfh-back.webp","x":338,"y":350.3,"w":352,"h":264.7},
+  "back": {
+   "img": "xfh-back.webp",
+   "x": 338,
+   "y": 350.3,
+   "w": 352,
+   "h": 264.7
+  },
   "name": "Santa hat",
   "src": "shop",
   "rar": "r",
@@ -678,7 +708,15 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "xw": {
   "slot": "wings",
-  "imgs": {"f":{"img":"xw-f.webp","x":55.5,"y":98,"w":912,"h":667}},
+  "imgs": {
+   "f": {
+    "img": "xw-f.webp",
+    "x": 55.5,
+    "y": 98,
+    "w": 912,
+    "h": 667
+   }
+  },
   "name": "Snowflake wings",
   "src": "chest",
   "rar": "x",
@@ -710,8 +748,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "y": 385,
   "w": 253,
   "h": 641,
-  "thumb": "th-xh1.webp",
-  "nohand": 1
+  "thumb": "th-xh1.webp"
  },
  "xh2": {
   "slot": "hand",
@@ -1246,7 +1283,13 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fh4": {
   "slot": "hair",
-  "back": {"img":"fh4-back.webp","x":327,"y":350.3,"w":362,"h":193.7},
+  "back": {
+   "img": "fh4-back.webp",
+   "x": 327,
+   "y": 350.3,
+   "w": 362,
+   "h": 193.7
+  },
   "name": "Pom-pom beanie",
   "src": "shop",
   "rar": "r",
@@ -1337,5 +1380,189 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "w": 165,
   "h": 129,
   "thumb": "th-f4-m.webp"
+ },
+ "mh6": {
+  "slot": "hair",
+  "name": "K-pop curtain hair",
+  "src": "shop",
+  "rar": "r",
+  "price": 200,
+  "g": "m",
+  "rel": "2026-12-07",
+  "img": "mh6.webp",
+  "x": 395,
+  "y": 72,
+  "w": 233,
+  "h": 248,
+  "thumb": "th-mh6.webp"
+ },
+ "mt5": {
+  "slot": "top",
+  "name": "Oversized flannel shirt",
+  "src": "shop",
+  "rar": "r",
+  "price": 240,
+  "g": "m",
+  "rel": "2026-12-07",
+  "img": "mt5.webp",
+  "x": 272,
+  "y": 300,
+  "w": 480,
+  "h": 588,
+  "thumb": "th-mt5.webp"
+ },
+ "mb4": {
+  "slot": "bottom",
+  "name": "Baggy cargo pants",
+  "src": "shop",
+  "rar": "c",
+  "price": 220,
+  "g": "m",
+  "rel": "2026-12-07",
+  "img": "mb4.webp",
+  "x": 274,
+  "y": 560,
+  "w": 469,
+  "h": 889,
+  "thumb": "th-mb4.webp"
+ },
+ "ms4": {
+  "slot": "shoes",
+  "name": "Chunky dad sneakers",
+  "src": "shop",
+  "rar": "r",
+  "price": 220,
+  "g": "m",
+  "rel": "2026-12-07",
+  "img": "ms4.webp",
+  "x": 309,
+  "y": 1220,
+  "w": 405,
+  "h": 229,
+  "thumb": "th-ms4.webp",
+  "feet": 1330
+ },
+ "fh5": {
+  "slot": "hair",
+  "name": "Half-up claw clip",
+  "src": "shop",
+  "rar": "r",
+  "price": 220,
+  "g": "f",
+  "rel": "2026-12-07",
+  "img": "fh5.webp",
+  "x": 237,
+  "y": 34,
+  "w": 495,
+  "h": 316.5,
+  "thumb": "th-fh5.webp",
+  "back": {
+   "img": "fh5-back.webp",
+   "x": 237,
+   "y": 350.5,
+   "w": 495,
+   "h": 469.5
+  }
+ },
+ "ft4": {
+  "slot": "top",
+  "name": "Cropped cardigan",
+  "src": "shop",
+  "rar": "r",
+  "price": 240,
+  "g": "f",
+  "rel": "2026-12-07",
+  "img": "ft4.webp",
+  "x": 276,
+  "y": 331,
+  "w": 467,
+  "h": 415,
+  "thumb": "th-ft4.webp"
+ },
+ "fb3": {
+  "slot": "bottom",
+  "name": "Pleated tennis skirt",
+  "src": "shop",
+  "rar": "c",
+  "price": 200,
+  "g": "f",
+  "rel": "2026-12-07",
+  "img": "fb3.webp",
+  "x": 345,
+  "y": 560,
+  "w": 334,
+  "h": 278,
+  "thumb": "th-fb3.webp"
+ },
+ "fs4": {
+  "slot": "shoes",
+  "name": "Platform Mary Janes",
+  "src": "shop",
+  "rar": "r",
+  "price": 220,
+  "g": "f",
+  "rel": "2026-12-07",
+  "img": "fs4.webp",
+  "x": 328,
+  "y": 1266,
+  "w": 366,
+  "h": 219,
+  "thumb": "th-fs4.webp",
+  "feet": 1279
+ },
+ "g2": {
+  "slot": "glasses",
+  "name": "Y2K tinted shades",
+  "src": "shop",
+  "rar": "c",
+  "price": 160,
+  "g": "",
+  "rel": "2026-12-07",
+  "img": "g2.webp",
+  "x": 423,
+  "y": 207,
+  "w": 176,
+  "h": 42,
+  "thumb": "th-g2.webp"
+ },
+ "hd3": {
+  "slot": "hand",
+  "name": "Phone with charms",
+  "src": "shop",
+  "rar": "c",
+  "price": 150,
+  "g": "",
+  "rel": "2026-12-07",
+  "img": "hd3.webp",
+  "x": 626,
+  "y": 569,
+  "w": 210,
+  "h": 581,
+  "thumb": "th-hd3.webp",
+  "nohand": 1
+ },
+ "bag2": {
+  "slot": "bag",
+  "name": "Crossbody mini bag",
+  "src": "shop",
+  "rar": "r",
+  "price": 200,
+  "g": "",
+  "rel": "2026-12-07",
+  "imgs": {
+   "f": {
+    "img": "bag2-f.webp",
+    "x": 275,
+    "y": 343,
+    "w": 389,
+    "h": 418
+   }
+  },
+  "img": "bag2-m.webp",
+  "x": 419,
+  "y": 334,
+  "w": 254,
+  "h": 439,
+  "thumb": "th-bag2.webp"
  }
-}});
+} });
