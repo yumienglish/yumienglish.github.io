@@ -56,7 +56,7 @@
     if (LOADING[style]) return LOADING[style];
     LOADING[style] = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = BASE + style + '/catalog.js?v=' + (window.YUMI_AV_V || 3);
+      s.src = BASE + style + '/catalog.js?v=' + (window.YUMI_AV_V || 4);
       s.onload = function () { if (CATS[style]) res(CATS[style]); else { delete LOADING[style]; rej(new Error('catalog')); } };
       s.onerror = function () { delete LOADING[style]; rej(new Error('catalog')); };
       document.head.appendChild(s);
@@ -129,7 +129,7 @@
   }
   /** HTML nhân vật từ chuỗi outfit (bảng xếp hạng). Danh mục chưa nạp → chỗ trống, nạp xong tự vẽ lại. */
   /* Đầu nhân vật (bảng xếp hạng, trang chủ): ghép các lớp thành 1 ảnh nhỏ 128px rồi nhớ lại → mỗi bạn 1 ảnh nhỏ thay vì 5–8 lớp ảnh lớn. */
-  var HEAD_PX = 128, HEAD_VER = 'h9', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
+  var HEAD_PX = 128, HEAD_VER = 'h10', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
   var canHead = (function () { try { var c = document.createElement('canvas'); return !!(c.getContext && c.getContext('2d')); } catch (_) { return false; } })();
   function headStore() { try { return JSON.parse(localStorage.getItem(HKEY)) || {}; } catch (_) { return {}; } }
   function headGet(k) {
