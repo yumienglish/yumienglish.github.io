@@ -570,17 +570,26 @@ YumiAvatar.register('a1', {
   },
   "abag1": {
    "slot": "bag",
-   "name": "Owl backpack",
+   "name": "Owl crossbody bag",
    "src": "shop",
    "rar": "c",
    "price": 160,
    "g": "",
    "rel": "",
-   "img": "abag1.webp",
-   "x": 316,
-   "y": 672,
-   "w": 378,
-   "h": 309,
+   "img": "abag1-m.webp",
+   "x": 397,
+   "y": 674,
+   "w": 346,
+   "h": 446,
+   "imgs": {
+    "f": {
+     "img": "abag1-f.webp",
+     "x": 415,
+     "y": 677,
+     "w": 332,
+     "h": 426
+    }
+   },
    "thumb": "th-abag1.webp"
   },
   "af1": {
