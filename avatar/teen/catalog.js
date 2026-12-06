@@ -347,10 +347,10 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "g": "f",
   "rel": "",
   "img": "fb1.webp",
-  "x": 328,
-  "y": 660,
-  "w": 444,
-  "h": 435,
+  "x": 354,
+  "y": 544,
+  "w": 317,
+  "h": 294,
   "thumb": "th-fb1.webp"
  },
  "fd1": {
@@ -630,10 +630,10 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "end": "2026-12-31",
   "ev": "xmas",
   "img": "xfb.webp",
-  "x": 251,
-  "y": 597,
-  "w": 527,
-  "h": 853,
+  "x": 326,
+  "y": 538,
+  "w": 369,
+  "h": 329,
   "thumb": "th-xfb.webp"
  },
  "xfs": {
