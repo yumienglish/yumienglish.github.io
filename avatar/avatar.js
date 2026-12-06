@@ -42,7 +42,10 @@
   };
   var CHEST_SKIP = ['pet', 'petacc', 'hand']; // rương không rơi thú cưng, đệm ngồi, đồ cầm tay
   // Sự kiện (khớp AV_EVENTS trong Code.gs): đồ giới hạn thời gian
-  var EVENTS = [{ id: 'xmas', icon: '🎄', name: 'Christmas Event', start: '2026-12-01', end: '2026-12-31' }];
+  // ltd = biểu tượng nhãn 'Limited' trên món; chest = dòng giới thiệu đồ sự kiện trong rương
+  var EVENTS = [{ id: 'xmas', icon: '🎄', ltd: '❄️', name: 'Christmas Event', start: '2026-12-01', end: '2026-12-31', chest: 'Christmas items inside!', chestSub: 'Snow Queen, Ice Prince, snowflake wings…' },
+    { id: 'tet', icon: '🧧', ltd: '🧧', name: 'Tết Event', start: '2027-01-02', end: '2027-02-28', chest: 'Tết items inside!', chestSub: 'Golden Dragon & Phoenix áo dài, firework wings, lion dancer…' }];
+  var evById = function (id) { return EVENTS.filter(function (e) { return e.id === id; })[0] || null; };
   var todayStr = function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
   var eventNow = function () { var t = todayStr(); return EVENTS.filter(function (e) { return e.start <= t && e.end >= t; })[0] || null; };
   var eventSoon = function () { var t = new Date(), lim = new Date(t.getTime() + 10 * 86400000); return EVENTS.filter(function (e) { return new Date(e.start + 'T00:00:00') > t && new Date(e.start + 'T00:00:00') <= lim; })[0] || null; };
@@ -888,7 +891,7 @@
                 var n = all.filter(function (id) { return inCat(c, id); }).length, nn = all.filter(function (id) { return inCat(c, id) && fresh.indexOf(id) >= 0; }).length;
                 return '<button data-c="' + c[0] + '" title="' + c[2] + '" aria-label="' + c[2] + '"' + (c[0] === shopCat ? ' class="on"' : '') + '><i>' + c[1] + '</i>' +
                   (c[0] === 'new' ? '<span class="yw-cn">' + n + '</span>' : nn ? '<span class="yw-cn">NEW</span>' : '') + '</button>'; }).join('');
-              if (ev) body += '<div class="yw-ev">🎄 ' + esc(ev.name) + '<small>Limited items · ends in ' + daysLeft(ev) + ' day' + (daysLeft(ev) === 1 ? '' : 's') + '!</small></div>';
+              if (ev) body += '<div class="yw-ev">' + ev.icon + ' ' + esc(ev.name) + '<small>Limited items · ends in ' + daysLeft(ev) + ' day' + (daysLeft(ev) === 1 ? '' : 's') + '!</small></div>';
               else if (soon) body += '<div class="yw-ev">' + soon.icon + ' ' + esc(soon.name) + ' in ' + daysTo(soon) + ' day' + (daysTo(soon) === 1 ? '' : 's') + '!<small>Save your coins! 🪙</small></div>';
               // chạm thẻ = mặc thử ngay (mọi món, kể cả chưa đủ xu); chạm lần nữa = cởi ra
               body += '<div class="yw-grid">' + list.map(function (id) {
@@ -897,7 +900,7 @@
                   : can ? '<button class="yw-buy" data-buy="' + id + '" ' + (busy ? 'disabled' : '') + '>🪙 Buy ' + it.price + '</button>'
                   : '<button class="yw-buy" disabled>🔒 ' + it.price + '</button>';
                 return '<div class="yw-it yw-r-' + (it.rar || 'c') + (cur[it.slot] === id ? ' on' : '') + '" data-try="' + id + '">' + (fresh.indexOf(id) >= 0 ? '<span class="yw-new">NEW</span>' : '') + chk(id) +
-                  thumb(it) + '<b>' + esc(it.name) + '</b>' + stars(it) + (it.ev ? '<small class="yw-ltdt">❄️ Limited</small>' : '') + foot + '</div>';
+                  thumb(it) + '<b>' + esc(it.name) + '</b>' + stars(it) + (it.ev ? '<small class="yw-ltdt">' + ((evById(it.ev) || {}).ltd || '✨') + ' Limited</small>' : '') + foot + '</div>';
               }).join('') + '</div>' + (list.length ? '' : '<p class="yw-note">Nothing here yet. New items arrive every Monday!</p>');
               if (soon) { // đồ sự kiện sắp mở: xếp cuối danh sách, theo nhóm đang chọn (nhóm New thì không hiện)
                 var peek = shopCat === 'new' ? [] : items(function (it) { return it.ev === soon.id && vis(it) && curCat[3].indexOf(it.slot) >= 0; });
@@ -910,7 +913,8 @@
             var canDrop = function (id) { return (W && W.tester) || !(W && W.owned.indexOf(id) >= 0); };
             var exqLeft = items(function (it, id) { return it.src === 'chest' && okSlot(it) && canDrop(id); }).length;
             var freeLeft = items(function (it, id) { return (it.src === 'chest' || it.src === 'shop') && okSlot(it) && canDrop(id); }).length;
-            if (W && hasEv(W.event)) body += '<div class="yw-ev">🎄 Christmas items inside!<small>Snow Queen, Ice Prince, snowflake wings… until ' + dm(W.event.end) + '</small></div>';
+            if (W && hasEv(W.event)) { var EV = evById(W.event.id) || { icon: '✨', chest: 'Limited items inside!', chestSub: '' };
+              body += '<div class="yw-ev">' + EV.icon + ' ' + esc(EV.chest) + '<small>' + esc(EV.chestSub ? EV.chestSub + ' ' : '') + 'until ' + dm(W.event.end) + '</small></div>'; }
             body += '<div class="yw-chest">' + chestHtml('idle') +
               (!W && loadErr ? '<p class="yw-note">Couldn’t load your wallet 😢<br><button type="button" class="yw-retry" data-retry>🔄 Try again</button></p>' : '') +
               '<p class="yw-note">Open a Reward Chest to win a random outfit item you don’t own yet! ' + freeLeft + ' item' + (freeLeft === 1 ? '' : 's') + ' available.<span class="yw-vi">Mở rương để nhận ngẫu nhiên 1 món đồ em chưa có (trang phục, tóc, giày, cánh…).</span></p>' +
