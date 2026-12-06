@@ -50,6 +50,9 @@
   var daysLeft = function (e) { return Math.max(0, Math.round((new Date(e.end + 'T23:59:59') - new Date()) / 86400000)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
+  // 🔁 Daily review (ôn câu sai mỗi ngày): nạp /review/review.js – nút Review tự gắn cạnh nút Wardrobe
+  (function () { if (window.YumiReview || document.getElementById('yr-js')) return; var s = document.createElement('script'); s.id = 'yr-js';
+    s.src = BASE + '../review/review.js?v=' + (window.YUMI_RV_V || 1); document.head.appendChild(s); })();
   function register(style, cat) { CATS[style] = cat; }
   function load(style) {
     if (CATS[style]) return Promise.resolve(CATS[style]);
@@ -1178,6 +1181,8 @@
     var ev = opts && opts.style === 'a1' ? null : eventNow(); b.setAttribute('data-yw-btn', '1'); b._ywOpts = opts || {};
     b.innerHTML = (ev ? ev.icon : '👕') + ' <span>' + esc((opts && opts.label) || 'Wardrobe') + '</span>';
     b.onclick = function () { open(opts).catch(function () { toast('Couldn’t open Wardrobe 😢 Check your connection'); }); };
+    var rv = function (n) { if (window.YumiReview) window.YumiReview.attachNear(b, opts); else if (n < 40) setTimeout(function () { rv(n + 1); }, 150); };
+    rv(0);
     return b;
   }
   /** Mini game xong 1 lượt → +5 xu (máy chủ giới hạn 3 lượt/ngày). */
