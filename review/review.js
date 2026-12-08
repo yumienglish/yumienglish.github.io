@@ -22,6 +22,8 @@
     '.yr-bl{display:flex;justify-content:space-between;font-size:.85rem;opacity:.8;margin:4px 2px 14px}' +
     '.yr-n{font-size:.85rem;opacity:.7;margin-bottom:6px}' +
     '.yr-q{font-size:1.15rem;font-weight:700;line-height:1.45;margin:0 0 14px;white-space:pre-wrap}' +
+    '.yr-tag{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:99px;background:var(--yr-acc,#8a5cff);color:#fff;font-weight:800;opacity:1}' +
+    '.yr-cur{color:var(--yr-acc,#8a5cff);background:rgba(138,92,255,.13);border-radius:8px;padding:0 5px}' +
     '.yr-opts{display:grid;gap:10px}' +
     '.yr-opt{font:inherit;font-size:1.05rem;font-weight:700;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid rgba(0,0,0,.12);background:rgba(255,255,255,.7);color:inherit;cursor:pointer}' +
     '.yr-opt:hover{border-color:var(--yr-acc,#8a5cff)}' +
@@ -87,7 +89,10 @@
     }
     function ask(i) {
       var it = data.items[i];
-      card.innerHTML = head(data) + '<div class="yr-n">' + (i + 1) + ' / ' + data.items.length + '</div><p class="yr-q">' + esc(it.q) + '</p><div class="yr-opts">' +
+      // câu nhiều chỗ trống em cùng sai: máy chủ đánh số (1) ___ (2) ___, it.blank = chỗ đang hỏi → nhãn "Câu n" + tô chỗ đó
+      var qh = esc(it.q), tag = '';
+      if (it.blank) { tag = ' <span class="yr-tag">Câu ' + it.blank + '</span>'; qh = qh.replace(new RegExp('\\(' + it.blank + '\\) (_{3,}|\\[[^\\]]*\\])'), '<b class="yr-cur">$&</b>'); }
+      card.innerHTML = head(data) + '<div class="yr-n">' + (i + 1) + ' / ' + data.items.length + tag + '</div><p class="yr-q">' + qh + '</p><div class="yr-opts">' +
         it.opts.map(function (o, k) { return '<button class="yr-opt" type="button" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div>';
       bindX();
       var bs = card.querySelectorAll('.yr-opt');
