@@ -304,3 +304,19 @@ html.yf-open,html.yf-open body{overflow:hidden}
 @media (min-width:900px) and (min-aspect-ratio:1/1){
   .yfbody>.yfworld.land{height:auto;width:min(calc(100vw - 440px),calc((100vh - 150px) * 1.5))}
 }
+/* chợ: chạm khách, chỉ nghe, sai → khách bực bỏ đi */
+button.yfcq{border:0;background:none;padding:0;margin:0;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+button.yfcq.first::before{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:14%;border-radius:50%;background:radial-gradient(closest-side,#ffd84d 0,#ffd84d99 55%,#ffd84d00);animation:yfring 1.2s ease-in-out infinite;z-index:-1}
+@keyframes yfring{50%{transform:scale(1.25);opacity:.6}}
+.yfbb.yftap{background:#ff8a2b;color:#fff;font-size:max(12px,calc(3.2 * var(--u)));top:-8%;animation:yfbub 1s ease-in-out infinite}
+.yfbub.yfear{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.yfsay.yflisten{font:inherit;font-weight:900;font-size:20px;padding:10px 18px;border-radius:999px;border:0;background:#2d96ff;color:#fff;box-shadow:0 3px 0 #1567bd;cursor:pointer;animation:yfpulse 1.6s ease-in-out infinite}
+@keyframes yfpulse{50%{transform:scale(1.05)}}
+.yfcust.yfmad .yfi{animation:yfshake .45s ease-in-out 2}
+@keyframes yfshake{20%{transform:translateX(-6px) rotate(-3deg)}40%{transform:translateX(6px) rotate(3deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.yfgrr{font-size:20px;color:#d43a2f}
+.yfworld>.yfleave{position:absolute;transform:translate(-50%,-100%);animation:yfleavek 2.2s ease-in forwards;pointer-events:none}
+.yfleave .yfbb{top:-6%}
+@keyframes yfleavek{0%{transform:translate(-50%,-100%)}15%{transform:translate(-50%,-104%) rotate(-4deg)}30%{transform:translate(-50%,-100%) rotate(4deg)}100%{transform:translate(-260%,-100%) scaleX(-1);opacity:0}}
+.yfq .yfsay.yflisten{width:auto;height:auto;min-width:0;line-height:1.2;display:inline-flex;align-items:center;gap:6px;font-size:19px;padding:10px 18px;border-radius:999px;background:#2d96ff;color:#fff;white-space:nowrap}
+.yfbub.yfear small.yfvn{font-size:12px;color:#8a7a66;font-weight:700}

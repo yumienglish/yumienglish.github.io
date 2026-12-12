@@ -18,7 +18,7 @@
   'use strict';
   var SRC = (document.currentScript && document.currentScript.src) || '';
   var BASE = SRC ? SRC.replace(/[^/]*(\?.*)?$/, '') : '/farm/';
-  var VER = '3.2';
+  var VER = '3.3';
   var H = 3600e3, MIN = 60e3;
   var CFG = null;
 
@@ -259,6 +259,13 @@
   }
   function fxPop(i, emo, txt) {
     fxAt(i, '<span class="yfspark">' + pic('fx-spark', '✨', 'spr') + '</span><b class="yffly">' + emo + (txt ? ' <small>' + txt + '</small>' : '') + '</b>', 1600);
+  }
+  function fxLeave(cid) {
+    var w = OV && $('.yfworld', OV); if (!w || TAB !== 'market') return;
+    var Q = LAY().queue[0], el = document.createElement('span');
+    el.className = 'yfleave'; el.style.cssText = at(Q[0], Q[1], 'width:' + LAY().cust[0] + '%;z-index:2000');
+    el.innerHTML = '<span class="yfi spr"><img src="' + BASE + 'img/c-' + cid + '-mad.webp?v=' + VER + '" onerror="this.src=\'' + BASE + 'img/c-' + cid + '.webp\'" alt=""></span><em class="yfbb yfgr">😠</em>';
+    w.appendChild(el); setTimeout(function () { el.remove(); }, 2300);
   }
   function bump() { var c = OV && $('.yfcorn', OV); if (c) { c.classList.remove('yfbump'); void c.offsetWidth; c.classList.add('yfbump'); } }
 
@@ -528,35 +535,36 @@
     var T1 = kids ? ['Hello! Can I have ' + phr + ', please?', 'Hi! I’d like ' + phr + ', please.', phr.charAt(0).toUpperCase() + phr.slice(1) + ', please!']
       : ['Hello! Could I have ' + phr + ', please?', 'Hi there! I’d like ' + phr + ', please.', 'Good morning! I need ' + phr + ' for my picnic.'];
     if (!kids && notG.length) { var ng = pick(notG); T1.push('I don’t need any ' + GOODS[ng].pl + ' today. Just ' + phr + ', please.'); T1.push('Have you got any ' + GOODS[ng].pl + '? Oh, never mind. I’ll take ' + phr + '.'); }
-    var c = pick(kids ? CUSTOMERS_KID : CUSTOMERS_KET);
+    var c = custAt(0);
     return { items: items, text: pick(T1), c: c };
   }
+  function custAt(j) { var L = CFG.site === 'a1' ? CUSTOMERS_KID : CUSTOMERS_KET; return L[(S.stall.served + j + new Date().getDate()) % L.length]; }
   function marketHtml() {
     var st = stock(), left_ = custToday(), list = CFG.site === 'a1' ? CUSTOMERS_KID : CUSTOMERS_KET;
     var inv = Object.keys(GOODS).map(function (g) { return S.barn[g] ? '<span class="yfinv">' + pic(g, GOODS[g].e, 'ico') + '<b>' + S.barn[g] + '</b></span>' : ''; }).join('');
     var Q = LAY().queue, CW = LAY().cust, q = '';
     if (left_ > 0 && st.length) for (var j = 0; j < Math.min(left_, 3); j++) {
-      var c = list[(S.stall.served + j + new Date().getDate()) % list.length];
-      q += '<span class="yfcq' + (j ? '' : ' first') + '" style="' + at(Q[j][0], Q[j][1], 'width:' + CW[j ? 1 : 0] + '%;animation-delay:' + (j * .35) + 's') + '">' + pic('c-' + c[0], c[1], 'spr') + (j ? '' : '<em class="yfbb yfhun">💬</em>') + '</span>';
+      var c = custAt(j);
+      var tg = j ? 'span' : 'button';
+      q += '<' + tg + (j ? '' : ' type="button" id="yfNext" aria-label="Serve this customer"') + ' class="yfcq' + (j ? '' : ' first') + '" style="' + at(Q[j][0], Q[j][1], 'width:' + CW[j ? 1 : 0] + '%;animation-delay:' + (j * .35) + 's') + '">' + pic('c-' + c[0], c[1], 'spr') + (j ? '' : '<em class="yfbb yftap">👆 Tap me!</em>') + '</' + tg + '>';
     }
     return '<div class="yfhint">' + (left_ <= 0 ? '🌙 The market is closed. Come back tomorrow!<small class="yfvn">Hôm nay hết khách rồi. Mai quay lại nha!</small>'
         : !st.length ? '🥕 No goods to sell. Harvest plants 🌱 and collect eggs 🐔 first!<small class="yfvn">Chưa có hàng. Thu hoạch rau và nhặt trứng trước nhé!</small>'
-        : '🏪 Customers are waiting! Read each order carefully.<small class="yfvn">Đọc kỹ khách gọi gì, bao nhiêu.</small>') + '</div>' +
+        : '👆 Tap the customer and LISTEN to the order!<small class="yfvn">Chạm vào khách đứng đầu, nghe khách gọi món (không có chữ) rồi chọn đúng hàng + số lượng. Sai là khách bực mình bỏ đi!</small>') + '</div>' +
       worldOpen('market') + '<span class="yfdec yfstall3" style="' + at(LAY().stall[0], LAY().stall[1], 'width:' + LAY().stallW[S.stall.lvl] + '%') + '">' + pic(['cart1', 'stall-2', 'stall-3'][S.stall.lvl], '🏪', 'spr') + '</span>' + q +
       '<span class="yfsign3">👥 <b>' + Math.max(0, left_) + '</b> / ' + STALL[S.stall.lvl].n + '</span>' + (left_ <= 0 ? '<span class="yfclosed">🌙 Closed</span>' : '') + '</div>' +
-      '<div class="yfbarn"><b>🧺 Your goods:</b> ' + (inv || '<i>nothing yet</i>') + '</div>' +
-      (left_ > 0 && st.length ? '<button type="button" class="yfbtn yfgo yfbig" id="yfNext">Open the shop ▶ next customer</button>' : '');
+      '<div class="yfbarn"><b>🧺 Your goods:</b> ' + (inv || '<i>nothing yet</i>') + '</div>';
   }
   function serveFlow() {
     if (custToday() <= 0 || !stock().length) return;
     var o = makeOrder(), tries = 0, basket = {};
-    var q = sheet('<div class="yfcust">' + pic('c-' + o.c[0], o.c[1], 'cust') + '<div class="yfbub"><small>' + esc(o.c[2]) + '</small><span class="ord">' + esc(o.text) + '</span> <button type="button" class="yfsay">🔊</button></div></div>' +
+    var q = sheet('<div class="yfcust">' + pic('c-' + o.c[0], o.c[1], 'cust') + '<div class="yfbub yfear"><small>' + esc(o.c[2]) + '</small><button type="button" class="yfsay yflisten">🔊 Listen again</button><span class="ord" hidden>' + esc(o.text) + '</span><small class="yfvn">Nghe khách gọi món – không có chữ!</small></div></div>' +
       '<div class="yfbasket" id="yfBk"></div><div class="yfgoods">' + stock().map(function (g) {
         return '<button type="button" class="yfgood" data-g="' + g + '">' + pic(g, GOODS[g].e, 'mid') + '<small>' + GOODS[g].name + ' · ' + S.barn[g] + '</small></button>';
       }).join('') + '</div><div class="yfask"></div>', 'market');
     var box = $('.yfask', q.body);
     $('.yfsay', q.body).onclick = function () { say(o.text); };
-    if (CFG.site === 'a1') say(o.text);
+    setTimeout(function () { say(o.text); }, 350);
     function drawB() {
       var ks = Object.keys(basket).filter(function (g) { return basket[g]; });
       $('#yfBk', q.body).innerHTML = '<b>🧺</b> ' + (ks.length ? ks.map(function (g) { return '<button type="button" class="yfchip" data-g="' + g + '">' + GOODS[g].e + ' × ' + basket[g] + ' <i>✕</i></button>'; }).join('') : '<i class="yfmut">Tap the goods to fill the basket</i>');
@@ -577,16 +585,15 @@
         var pay = o.items.reduce(function (s, it) { return s + GOODS[it.g].price * it.n; }, 0), tip = tries === 1 ? Math.ceil(pay * .2) : 0;
         o.items.forEach(function (it) { S.barn[it.g] -= it.n; });
         earn(pay + tip); S.sold += o.items.reduce(function (s, it) { return s + it.n; }, 0); S.stall.served++; save(); render(); sfx('win'); bump();
-        box.insertAdjacentHTML('beforeend', '<div class="yffb yfok">😄 Thank you! <b>+' + pay + ' 🌽</b>' + (tip ? ' + tip <b>' + tip + ' 🌽</b>' : '') + '</div>');
+        box.insertAdjacentHTML('beforeend', '<div class="yffb yfok">😄 Thank you! <b>+' + pay + ' 🌽</b>' + (tip ? ' + tip <b>' + tip + ' 🌽</b>' : '') + '<small class="yfvn">Khách nói: “' + esc(o.text) + '”</small></div>');
         bonusQ(box, q);
-      } else if (tries < 2) {
-        sfx('bad');
-        $('.ord', q.body).innerHTML = hl(o);
-        box.insertAdjacentHTML('afterbegin', '<div class="yffb yfbad">🤔 Hmm, that’s not what I asked for. Read again!<small class="yfvn">Chưa đúng món hoặc số lượng. Đọc lại (chữ tô màu) rồi thử lần nữa.</small></div>');
-        say(o.text);
       } else {
-        q.done = true; btn.remove(); S.stall.served++; save(); render(); sfx('bad');
-        box.insertAdjacentHTML('beforeend', '<div class="yffb yfbad">😢 The customer left. They wanted: <b>' + o.items.map(function (it) { return GOODS[it.g].e + ' ' + qty(it.n, it.g); }).join(', ') + '</b></div>');
+        q.done = true; btn.remove(); S.stall.served++; save(); sfx('bad');
+        var cu = $('.yfcust', q.body), im = $('.yfcust .yfi img', q.body);
+        if (im) { var ok0 = im.src; im.onerror = function () { im.onerror = null; im.src = ok0; }; im.src = BASE + 'img/c-' + o.c[0] + '-mad.webp?v=' + VER; }
+        cu.classList.add('yfmad'); $('.yfear', q.body).innerHTML = '<small>' + esc(o.c[2]) + '</small><b class="yfgrr">😠 Hmph! That’s wrong!</b>';
+        box.insertAdjacentHTML('beforeend', '<div class="yffb yfbad">😠 The customer left!<br>They said: “' + hl(o) + '”<small class="yfvn">Sai món hoặc số lượng → khách bực mình bỏ đi. Đọc lại câu khách nói (chữ tô màu).</small></div>');
+        sheet.onclose = function () { fxLeave(o.c[0]); };
         nextBtn(box, 'OK', q.close);
       }
     }
