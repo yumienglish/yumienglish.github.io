@@ -1136,7 +1136,7 @@
       return wallet(style, g).then(function (j) {
         if (!j || !j.ok) return false;
         paintChestBadge(j.freeChests || 0);
-        if (!j.freeChests) return false;
+        if (!j.freeChests || j.tester) return false; // tester (cô): không hiện thông báo rương khi vào web
         var hasPool = Object.keys(cat.items).some(function (id) {
           var it = cat.items[id];
           return !it.hide && (it.src === 'chest' || it.src === 'shop') && CHEST_SKIP.indexOf(it.slot) < 0 && fitG(it, g) &&
