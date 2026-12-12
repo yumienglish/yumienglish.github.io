@@ -282,3 +282,17 @@ html.yf-open,html.yf-open body{overflow:hidden}
 .yfworld .yfplot .yfbb.yfdue,.yfworld .yfplot .yfbb.yfripe{animation:yfbub2 1s ease-in-out infinite}
 .yfworld .yfplot.g1 .yfbb,.yfworld .yfplot.g2 .yfbb,.yfworld .yfplot.s-ripe .yfbb{top:72%}
 @keyframes yfbub2{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-75%)}}
+/* v3 máy tính: toàn màn hình, cột trái = hướng dẫn/nút, phải = cảnh to hết chiều cao */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  .yf{padding:0!important}
+  .yfwin{max-width:none!important;width:100vw;height:100vh!important;border-radius:0!important;border:0!important}
+  .yftop{padding:10px 26px 4px}.yftabs{padding:4px 26px 10px;max-width:900px}
+  .yfbody{padding:6px 26px 18px}
+  .yfbody:has(>.yfworld){display:grid;grid-template-columns:minmax(280px,360px) auto;justify-content:center;column-gap:28px;align-content:start;grid-auto-rows:min-content;overflow:hidden}
+  .yfbody:has(>.yfworld)>*{grid-column:1}
+  .yfbody>.yfworld{grid-column:2;grid-row:1/span 30;width:auto;height:calc(100vh - 150px);max-width:calc(100vw - 440px);margin:0}
+  .yfbody:has(>.yfworld)>.yfhint,.yfbody:has(>.yfworld)>.yfnote,.yfbody:has(>.yfworld)>.yfbarn{margin:0 0 12px}
+  .yfbody:has(>.yfworld)>.yfbtn{margin:4px 0 12px;width:100%}
+  .yfbody:has(>.yfworld)>.yfmorehens{max-height:calc(100vh - 380px);overflow:auto}
+  .yfbody.t-shop{max-width:1180px;margin:0 auto;width:100%}
+}

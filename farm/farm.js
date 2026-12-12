@@ -18,7 +18,7 @@
   'use strict';
   var SRC = (document.currentScript && document.currentScript.src) || '';
   var BASE = SRC ? SRC.replace(/[^/]*(\?.*)?$/, '') : '/farm/';
-  var VER = '3';
+  var VER = '3.1';
   var H = 3600e3, MIN = 60e3;
   var CFG = null;
 
