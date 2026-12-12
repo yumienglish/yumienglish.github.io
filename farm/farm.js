@@ -18,7 +18,7 @@
   'use strict';
   var SRC = (document.currentScript && document.currentScript.src) || '';
   var BASE = SRC ? SRC.replace(/[^/]*(\?.*)?$/, '') : '/farm/';
-  var VER = '3.1';
+  var VER = '3.2';
   var H = 3600e3, MIN = 60e3;
   var CFG = null;
 
@@ -200,12 +200,22 @@
   /* ---------- 🎬 v3: cảnh nông trại 2.5D (nền + hình nhìn chéo, đặt theo % của khung 2:3) ---------- */
   function cyc(sec) { return 'animation-delay:-' + ((now() / 1000) % sec).toFixed(1) + 's'; } // vẽ lại không làm mây/bướm nhảy về đầu
   function worldOpen(kind) {
-    return '<div class="yfworld w-' + kind + '"><img class="yfbg" src="' + BASE + 'img/bg-' + kind + '.webp?v=' + VER + '" alt="" draggable="false">' +
+    var wd = wide(); return '<div class="yfworld w-' + kind + (wd ? ' land' : '') + '"><img class="yfbg" src="' + BASE + 'img/bg' + (wd ? 'w' : '') + '-' + kind + '.webp?v=' + VER + '" alt="" draggable="false">' +
       '<i class="yfcl c1" style="' + cyc(70) + '"></i><i class="yfcl c2" style="' + cyc(95) + '"></i><i class="yfcl c3" style="' + cyc(120) + '"></i>';
   }
   function at(x, y, extra) { return 'left:' + x + '%;top:' + y + '%;z-index:' + Math.round(y * 10) + ';' + (extra || ''); }
-  function slotXY(i) { var r = Math.floor(i / 3), c = i % 3; return [50 + (c - r) * 14.8, 67 + (c + r - 2) * 5.4]; }
-  var DPOS = { barn: [50, 27, 34], mill: [15, 30, 22], tree: [86, 31, 26], pond: [12, 50, 24], scare: [89, 47, 17], flower: [13, 92, 22], hive: [91, 80, 14], fence: [84, 99, 30] };
+  /* bố cục: P = khung dọc (điện thoại), W = khung ngang (máy tính); số = % của khung */
+  var LAYP = { grid: [50, 67, 14.8, 5.4, 34], dpos: { barn: [50, 27, 34], mill: [15, 30, 22], tree: [86, 31, 26], pond: [12, 50, 24], scare: [89, 47, 17], flower: [13, 92, 22], hive: [91, 80, 14], fence: [84, 99, 30] },
+    yard: [50, 70, 44, 26, 52], walk: [12, 88, 52, 90], home: [[27, 60], [73, 60], [50, 68], [22, 78], [78, 78], [50, 88]], hen: 20, coop: [50, 44, 38],
+    stall: [56, 66], stallW: [62, 70, 78], queue: [[24, 86], [11, 80], [36, 92]], cust: [26, 17] };
+  var LAYW = { grid: [50, 66, 9.2, 6.2, 21], dpos: { barn: [50, 30, 17], mill: [24, 33, 11], tree: [76, 34, 13], pond: [17, 60, 13], scare: [83, 57, 8], flower: [20, 88, 11], hive: [84, 82, 7], fence: [70, 97, 15] },
+    yard: [50, 56, 46, 34, 44], walk: [10, 90, 44, 88], home: [[30, 52], [50, 50], [70, 52], [20, 66], [40, 65], [60, 65], [80, 66], [36, 80], [64, 80]], hen: 9.5, coop: [50, 40, 15],
+    stall: [52, 72], stallW: [32, 35, 38], queue: [[33, 90], [24, 86], [42, 94]], cust: [11, 8.5] };
+  var MQW = window.matchMedia ? matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)') : null;
+  function wide() { return !!(MQW && MQW.matches); }
+  function LAY() { return wide() ? LAYW : LAYP; }
+  if (MQW) { var onMq = function () { WALK = {}; if (OV && !$('.yfq')) render(); }; if (MQW.addEventListener) MQW.addEventListener('change', onMq); else if (MQW.addListener) MQW.addListener(onMq); }
+  function slotXY(i) { var g = LAY().grid, r = Math.floor(i / 3), c = i % 3; return [g[0] + (c - r) * g[2], g[1] + (c + r - 2) * g[3]]; }
   function plotImg(p) {
     var s = plotState(p);
     if (s === 'empty') return 'pl-dry';
@@ -216,11 +226,11 @@
   }
   function gardenWorld() {
     var h = worldOpen('garden');
-    S.decor.forEach(function (id) { var d = DPOS[id]; if (d) h += '<span class="yfdec" style="' + at(d[0], d[1], 'width:' + d[2] + '%') + '">' + pic('v-' + id, '', 'spr') + '</span>'; });
+    S.decor.forEach(function (id) { var d = LAY().dpos[id]; if (d) h += '<span class="yfdec" style="' + at(d[0], d[1], 'width:' + d[2] + '%') + '">' + pic('v-' + id, '', 'spr') + '</span>'; });
     for (var i = 0; i < 9; i++) {
-      var xy = slotXY(i), p = S.plots[i];
+      var xy = slotXY(i), p = S.plots[i], pw = 'width:' + LAY().grid[4] + '%';
       if (i >= S.plots.length) {
-        if (i === S.plots.length && S.nPlots < 6 + PLOT_PRICES.length) h += '<button type="button" class="yfplot s-sale" data-shop="1" data-i="' + i + '" style="' + at(xy[0], xy[1]) + '">' + pic('pl-sale', '', 'spr') + '<i class="yfhit"></i><em class="yfbb yfsale">🛒 ' + PLOT_PRICES[i - 6] + ' 🌽</em></button>';
+        if (i === S.plots.length && S.nPlots < 6 + PLOT_PRICES.length) h += '<button type="button" class="yfplot s-sale" data-shop="1" data-i="' + i + '" style="' + at(xy[0], xy[1], pw) + '">' + pic('pl-sale', '', 'spr') + '<i class="yfhit"></i><em class="yfbb yfsale">🛒 ' + PLOT_PRICES[i - 6] + ' 🌽</em></button>';
         continue;
       }
       var s = plotState(p), tag;
@@ -229,7 +239,7 @@
       else if (s === 'due' || s === 'thirsty') tag = '<em class="yfbb yfdue">💧</em>';
       else tag = '<em class="yfbb yfwait">⏳ ' + left(p.due - now()) + '</em>';
       var lvl = p ? '<span class="yfst">' + [0, 1, 2].map(function (j) { return '<i class="' + (j < p.st ? 'yfon' : '') + '"></i>'; }).join('') + '</span>' : '';
-      h += '<button type="button" class="yfplot s-' + s + ' g' + (p ? p.st : 0) + '" data-p="' + i + '" data-i="' + i + '" style="' + at(xy[0], xy[1]) + '" aria-label="plot ' + (i + 1) + '">' + pic(plotImg(p), '', 'spr') + '<i class="yfhit"></i>' + tag + lvl + '</button>';
+      h += '<button type="button" class="yfplot s-' + s + ' g' + (p ? p.st : 0) + '" data-p="' + i + '" data-i="' + i + '" style="' + at(xy[0], xy[1], pw) + '" aria-label="plot ' + (i + 1) + '">' + pic(plotImg(p), '', 'spr') + '<i class="yfhit"></i>' + tag + lvl + '</button>';
     }
     if (CFG && CFG.petHtml) h += '<div class="yfsc-pet" style="' + at(83, 90) + '">' + CFG.petHtml + '</div>';
     h += '<i class="yfbf b1" style="' + cyc(17) + '">🦋</i><i class="yfbf b2" style="' + cyc(23) + '">🦋</i>';
@@ -402,9 +412,8 @@
   }
   var WALK = {};
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function inYard(x, y) { return Math.abs(x - 50) / 44 + Math.abs(y - 70) / 26 <= 1 && y >= 52; }
-  var HOME = [[27, 60], [73, 60], [50, 68], [22, 78], [78, 78], [50, 88]];
-  function henPos(pt, idx) { if (WALK[pt]) return WALK[pt]; var h = HOME[(idx || 0) % HOME.length]; return (WALK[pt] = { x: h[0], y: h[1], hx: h[0], hy: h[1], d: Math.random() < .5 ? -1 : 1 }); }
+  function inYard(x, y) { var Y = LAY().yard; return Math.abs(x - Y[0]) / Y[2] + Math.abs(y - Y[1]) / Y[3] <= 1 && y >= Y[4]; }
+  function henPos(pt, idx) { if (WALK[pt]) return WALK[pt]; var H = LAY().home, h = H[(idx || 0) % H.length]; return (WALK[pt] = { x: h[0], y: h[1], hx: h[0], hy: h[1], d: Math.random() < .5 ? -1 : 1 }); }
   function henImg(h, mode) { return (h.gold ? 'hg-' : 'h-') + (mode || 'walk'); }
   function henSprite(x, idx) {
     var h = henOf(x.pt), full = h.fed >= HEN_FEED, cool = !full && h.coolUntil > now(), p = henPos(x.pt, idx);
@@ -412,7 +421,7 @@
     
     var bub = h.egg ? '<button type="button" class="yfbb yfeggb" data-egg="' + x.pt + '">' + pic(h.gold ? 'gegg' : 'egg', '🥚', 'ico') + (h.egg > 1 ? '×' + h.egg : '') + '</button>'
       : full ? '<em class="yfbb yfzz">💤</em>' : cool ? '<em class="yfbb yfwait">⏳ ' + left(h.coolUntil - now()) + '</em>' : '<em class="yfbb yfhun">🌾</em>';
-    return '<div class="yfhen3 ' + st + (p.d < 0 ? ' flip' : '') + (h.gold ? ' gold' : '') + '" data-hen="' + x.pt + '" style="' + at(p.x.toFixed(1), p.y.toFixed(1)) + '">' +
+    return '<div class="yfhen3 ' + st + (p.d < 0 ? ' flip' : '') + (h.gold ? ' gold' : '') + '" data-hen="' + x.pt + '" style="' + at(p.x.toFixed(1), p.y.toFixed(1), 'width:' + LAY().hen + '%') + '">' +
       '<button type="button" class="yfhb"' + (full || cool ? ' data-henmsg="' + x.pt + '"' : ' data-feed="' + x.pt + '"') + ' aria-label="' + esc(x.P.name) + '">' +
       pic(henImg(h, full || cool ? 'sleep' : 'walk'), '🐔', 'spr') + '</button>' + bub +
       '<span class="yfnt">' + esc(x.P.name) + '<span class="yfgrain">' + Array.apply(null, Array(HEN_FEED)).map(function (_, j) { return '<i class="' + (j < h.fed ? 'yfon' : '') + '"></i>'; }).join('') + '</span></span></div>';
@@ -422,7 +431,7 @@
     $$('.yfhen3.walk', OV).forEach(function (el) {
       var p = WALK[el.dataset.hen], im = $('.yfhb img', el), r = Math.random(); if (!p || !im || el._busy) return;
       if (r < .45) {
-        var nx = clamp(p.hx + (Math.random() * 12 - 6), 12, 88), ny = clamp(p.hy + (Math.random() * 5 - 2.5), 52, 90); if (!inYard(nx, ny)) return;
+        var C = LAY().walk, sx = wide() ? 6 : 12, nx = clamp(p.hx + (Math.random() * sx - sx / 2), C[0], C[1]), ny = clamp(p.hy + (Math.random() * 5 - 2.5), C[2], C[3]); if (!inYard(nx, ny)) return;
         var dist = Math.sqrt((nx - p.x) * (nx - p.x) + (ny - p.y) * (ny - p.y) * 2.25), dur = Math.max(.8, dist * .11);
         p.d = nx > p.x ? 1 : -1; p.x = nx; p.y = ny;
         el.classList.toggle('flip', p.d < 0); el.classList.add('moving'); el._busy = 1;
@@ -439,7 +448,7 @@
     var L = henList();
     if (!L.length) return '<div class="yfempty">' + pic('chick', '🐣', 'yfbig') + '<p>Finish your homework to unlock grammar hens!<small class="yfvn">Hoàn thành bài tập tuần để mở khoá các chú gà ngữ pháp nhé.</small></p></div>';
     var hungry = L.filter(function (x) { var h = henOf(x.pt); return h.fed < HEN_FEED && !(h.coolUntil > now()); }).length;
-    var limit = Math.min(CFG.maxHens || 6, 6, L.length);
+    var nh = LAY().home.length, limit = Math.min(CFG.maxHens || nh, nh, L.length);
     var ordered = L.slice().sort(function (a, b) {
       var ha = henOf(a.pt), hb = henOf(b.pt);
       var sa = (ha.egg ? 4 : 0) + (ha.fed < HEN_FEED && !(ha.coolUntil > now()) ? 2 : 0) + (ha.fed > 0 && ha.fed < HEN_FEED ? 1 : 0);
@@ -449,7 +458,7 @@
     var main = ordered.slice(0, limit), rest = ordered.slice(limit);
     return '<div class="yfhint">' + (hungry ? '🌾 <b>' + hungry + '</b> hungry hen' + (hungry > 1 ? 's' : '') + ' — tap a hen to feed it! (' + HEN_FEED + ' right answers)' : '😴 All hens are full or resting. Come back later!') +
       '<small class="yfvn">Mỗi con gà = 1 điểm ngữ pháp. Chạm vào gà, đúng ' + HEN_FEED + ' câu → gà đẻ 1 trứng. 3 ngày không sai → gà vàng! (Sai 2 câu liền gà nghỉ 10 phút.)</small></div>' +
-      worldOpen('hens') + '<span class="yfdec" style="' + at(50, 44, 'width:38%') + '">' + pic('coop', '🏠', 'spr') + '</span>' +
+      worldOpen('hens') + '<span class="yfdec" style="' + at(LAY().coop[0], LAY().coop[1], 'width:' + LAY().coop[2] + '%') + '">' + pic('coop', '🏠', 'spr') + '</span>' +
       main.map(henSprite).join('') + '</div>' +
       (rest.length ? '<details class="yfmorehens"><summary>🐔 More hens (' + rest.length + ') ▸</summary><div class="yfhens">' + rest.map(henCardHtml).join('') + '</div></details>' : '');
   }
@@ -525,15 +534,15 @@
   function marketHtml() {
     var st = stock(), left_ = custToday(), list = CFG.site === 'a1' ? CUSTOMERS_KID : CUSTOMERS_KET;
     var inv = Object.keys(GOODS).map(function (g) { return S.barn[g] ? '<span class="yfinv">' + pic(g, GOODS[g].e, 'ico') + '<b>' + S.barn[g] + '</b></span>' : ''; }).join('');
-    var Q = [[24, 86], [11, 80], [36, 92]], q = '';
+    var Q = LAY().queue, CW = LAY().cust, q = '';
     if (left_ > 0 && st.length) for (var j = 0; j < Math.min(left_, 3); j++) {
       var c = list[(S.stall.served + j + new Date().getDate()) % list.length];
-      q += '<span class="yfcq' + (j ? '' : ' first') + '" style="' + at(Q[j][0], Q[j][1], 'animation-delay:' + (j * .35) + 's') + '">' + pic('c-' + c[0], c[1], 'spr') + (j ? '' : '<em class="yfbb yfhun">💬</em>') + '</span>';
+      q += '<span class="yfcq' + (j ? '' : ' first') + '" style="' + at(Q[j][0], Q[j][1], 'width:' + CW[j ? 1 : 0] + '%;animation-delay:' + (j * .35) + 's') + '">' + pic('c-' + c[0], c[1], 'spr') + (j ? '' : '<em class="yfbb yfhun">💬</em>') + '</span>';
     }
     return '<div class="yfhint">' + (left_ <= 0 ? '🌙 The market is closed. Come back tomorrow!<small class="yfvn">Hôm nay hết khách rồi. Mai quay lại nha!</small>'
         : !st.length ? '🥕 No goods to sell. Harvest plants 🌱 and collect eggs 🐔 first!<small class="yfvn">Chưa có hàng. Thu hoạch rau và nhặt trứng trước nhé!</small>'
         : '🏪 Customers are waiting! Read each order carefully.<small class="yfvn">Đọc kỹ khách gọi gì, bao nhiêu.</small>') + '</div>' +
-      worldOpen('market') + '<span class="yfdec yfstall3" style="' + at(56, 66, 'width:' + [62, 70, 78][S.stall.lvl] + '%') + '">' + pic(['cart1', 'stall-2', 'stall-3'][S.stall.lvl], '🏪', 'spr') + '</span>' + q +
+      worldOpen('market') + '<span class="yfdec yfstall3" style="' + at(LAY().stall[0], LAY().stall[1], 'width:' + LAY().stallW[S.stall.lvl] + '%') + '">' + pic(['cart1', 'stall-2', 'stall-3'][S.stall.lvl], '🏪', 'spr') + '</span>' + q +
       '<span class="yfsign3">👥 <b>' + Math.max(0, left_) + '</b> / ' + STALL[S.stall.lvl].n + '</span>' + (left_ <= 0 ? '<span class="yfclosed">🌙 Closed</span>' : '') + '</div>' +
       '<div class="yfbarn"><b>🧺 Your goods:</b> ' + (inv || '<i>nothing yet</i>') + '</div>' +
       (left_ > 0 && st.length ? '<button type="button" class="yfbtn yfgo yfbig" id="yfNext">Open the shop ▶ next customer</button>' : '');
