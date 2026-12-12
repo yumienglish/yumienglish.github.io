@@ -18,7 +18,7 @@
   'use strict';
   var SRC = (document.currentScript && document.currentScript.src) || '';
   var BASE = SRC ? SRC.replace(/[^/]*(\?.*)?$/, '') : '/farm/';
-  var VER = '2';
+  var VER = '3';
   var H = 3600e3, MIN = 60e3;
   var CFG = null;
 
@@ -197,23 +197,61 @@
     if (t >= p.due) return t - p.due > T(48 * H) || p.wilt ? 'thirsty' : 'due';
     return 'wait';
   }
-  function plotSprite(p) {
+  /* ---------- 🎬 v3: cảnh nông trại 2.5D (nền + hình nhìn chéo, đặt theo % của khung 2:3) ---------- */
+  function cyc(sec) { return 'animation-delay:-' + ((now() / 1000) % sec).toFixed(1) + 's'; } // vẽ lại không làm mây/bướm nhảy về đầu
+  function worldOpen(kind) {
+    return '<div class="yfworld w-' + kind + '"><img class="yfbg" src="' + BASE + 'img/bg-' + kind + '.webp?v=' + VER + '" alt="" draggable="false">' +
+      '<i class="yfcl c1" style="' + cyc(70) + '"></i><i class="yfcl c2" style="' + cyc(95) + '"></i><i class="yfcl c3" style="' + cyc(120) + '"></i>';
+  }
+  function at(x, y, extra) { return 'left:' + x + '%;top:' + y + '%;z-index:' + Math.round(y * 10) + ';' + (extra || ''); }
+  function slotXY(i) { var r = Math.floor(i / 3), c = i % 3; return [50 + (c - r) * 14.8, 67 + (c + r - 2) * 5.4]; }
+  var DPOS = { barn: [50, 27, 34], mill: [15, 30, 22], tree: [86, 31, 26], pond: [12, 50, 24], scare: [89, 47, 17], flower: [13, 92, 22], hive: [91, 80, 14], fence: [84, 99, 30] };
+  function plotImg(p) {
     var s = plotState(p);
-    if (s === 'empty') return pic('soil', '🟫', 'spr');
-    if (s === 'ripe') return pic('p-' + p.crop, CROPS[p.crop].e, 'spr');
-    if (s === 'thirsty') return pic('wilt', '🥀', 'spr');
-    return pic(p.st === 0 ? (s === 'due' ? 'soil' : 'soilw') : p.st === 1 ? 'sprout' : 'young', p.st === 0 ? '🟫' : p.st === 1 ? '🌱' : '🌿', 'spr');
+    if (s === 'empty') return 'pl-dry';
+    if (s === 'ripe') return 'pl-' + p.crop;
+    if (s === 'thirsty') return 'pl-wilt';
+    if (p.st === 0) return s === 'due' ? 'pl-dry' : 'pl-wet';
+    return p.st === 1 ? 'pl-seed' : 'pl-young';
   }
-  function sceneHtml() {
-    var hasDecor = S.decor.length > 0, hasPet = !!(CFG && CFG.petHtml);
-    if (!hasDecor && !hasPet) return '';
-    var items = S.decor.map(function (id) {
-      var d = DECOR.filter(function (x) { return x.id === id; })[0];
-      return d ? '<span class="yfsc-slot yfsc-' + id + '">' + pic('d-' + id, d.e, 'dec') + '</span>' : '';
-    }).join('');
-    var pet = hasPet ? '<div class="yfsc-pet">' + CFG.petHtml + '</div>' : '';
-    return '<div class="yfscene">' + items + pet + '</div>';
+  function gardenWorld() {
+    var h = worldOpen('garden');
+    S.decor.forEach(function (id) { var d = DPOS[id]; if (d) h += '<span class="yfdec" style="' + at(d[0], d[1], 'width:' + d[2] + '%') + '">' + pic('v-' + id, '', 'spr') + '</span>'; });
+    for (var i = 0; i < 9; i++) {
+      var xy = slotXY(i), p = S.plots[i];
+      if (i >= S.plots.length) {
+        if (i === S.plots.length && S.nPlots < 6 + PLOT_PRICES.length) h += '<button type="button" class="yfplot s-sale" data-shop="1" data-i="' + i + '" style="' + at(xy[0], xy[1]) + '">' + pic('pl-sale', '', 'spr') + '<i class="yfhit"></i><em class="yfbb yfsale">🛒 ' + PLOT_PRICES[i - 6] + ' 🌽</em></button>';
+        continue;
+      }
+      var s = plotState(p), tag;
+      if (s === 'empty') tag = '<em class="yfbb yfplant">＋</em>';
+      else if (s === 'ripe') tag = '<em class="yfbb yfripe">🧺</em>';
+      else if (s === 'due' || s === 'thirsty') tag = '<em class="yfbb yfdue">💧</em>';
+      else tag = '<em class="yfbb yfwait">⏳ ' + left(p.due - now()) + '</em>';
+      var lvl = p ? '<span class="yfst">' + [0, 1, 2].map(function (j) { return '<i class="' + (j < p.st ? 'yfon' : '') + '"></i>'; }).join('') + '</span>' : '';
+      h += '<button type="button" class="yfplot s-' + s + ' g' + (p ? p.st : 0) + '" data-p="' + i + '" data-i="' + i + '" style="' + at(xy[0], xy[1]) + '" aria-label="plot ' + (i + 1) + '">' + pic(plotImg(p), '', 'spr') + '<i class="yfhit"></i>' + tag + lvl + '</button>';
+    }
+    if (CFG && CFG.petHtml) h += '<div class="yfsc-pet" style="' + at(83, 90) + '">' + CFG.petHtml + '</div>';
+    h += '<i class="yfbf b1" style="' + cyc(17) + '">🦋</i><i class="yfbf b2" style="' + cyc(23) + '">🦋</i>';
+    return h + '</div>';
   }
+  /* hiệu ứng sau khi đóng bảng câu hỏi */
+  function fxAt(i, html, ms) {
+    var el = OV && $('.yfworld ' + (typeof i === 'string' ? i : '[data-i="' + i + '"]'), OV); if (!el) return;
+    var w = $('.yfworld', OV), fx = document.createElement('div');
+    fx.className = 'yffx'; fx.style.cssText = el.style.cssText + ';z-index:2000'; fx.innerHTML = html; w.appendChild(fx);
+    setTimeout(function () { fx.remove(); }, ms || 1600);
+    return el;
+  }
+  function fxWater(i) {
+    fxAt(i, '<span class="yfcan">' + pic('fx-can', '🚿', 'spr') + '</span>' + [0, 1, 2, 3, 4, 5].map(function (j) { return '<b class="yfdrop" style="left:' + (38 + j * 5) + '%;animation-delay:' + (0.25 + j * 0.09) + 's"></b>'; }).join(''), 1700);
+    setTimeout(function () { var el = OV && $('.yfworld [data-i="' + i + '"]', OV); if (el) { el.classList.add('yfgrow'); } sfx('pop'); }, 1300);
+  }
+  function fxPop(i, emo, txt) {
+    fxAt(i, '<span class="yfspark">' + pic('fx-spark', '✨', 'spr') + '</span><b class="yffly">' + emo + (txt ? ' <small>' + txt + '</small>' : '') + '</b>', 1600);
+  }
+  function bump() { var c = OV && $('.yfcorn', OV); if (c) { c.classList.remove('yfbump'); void c.offsetWidth; c.classList.add('yfbump'); } }
+
   function gardenHtml() {
     var due = 0, ripe = 0, waiting = 0;
     S.plots.forEach(function (p) { var s = plotState(p); if (s === 'due' || s === 'thirsty') due++; if (s === 'ripe') ripe++; if (s === 'wait') waiting++; });
@@ -222,18 +260,8 @@
       : '';
     return '<div class="yfhint">' + (due ? '💧 <b>' + due + '</b> plant' + (due > 1 ? 's need' : ' needs') + ' water — answer to water!' : ripe ? '🧺 Ready to harvest!' : '🌱 Plant seeds to learn new words.') +
       '<small class="yfvn">' + (due ? 'Trả lời đúng từ của cây = tưới nước. Cây lớn sau mỗi lần ôn.' : 'Mỗi hạt = 1 từ mới. Tưới lần 1 sau 10 phút, ôn đủ 3 lần là thu hoạch!') + '</small></div>' +
-      boostBar + sceneHtml() +
-      '<div class="yfplots">' + S.plots.map(function (p, i) {
-        var s = plotState(p), tag;
-        if (s === 'empty') tag = '<em class="yftag yfplant">＋ Plant</em>';
-        else if (s === 'ripe') tag = '<em class="yftag yfripe">🧺 Harvest</em>';
-        else if (s === 'due' || s === 'thirsty') tag = '<em class="yftag yfdue">💧 Water</em>';
-        else tag = '<em class="yftag yfwait">⏳ ' + left(p.due - now()) + '</em>';
-        var lvl = p ? '<span class="yfst">' + [0, 1, 2].map(function (j) { return '<i class="' + (j < p.st ? 'yfon' : '') + '"></i>'; }).join('') + '</span>' : '';
-        return '<button type="button" class="yfplot s-' + s + '" data-p="' + i + '">' + plotSprite(p) + lvl + tag + '</button>';
-      }).join('') +
-      (S.nPlots < 6 + PLOT_PRICES.length ? '<button type="button" class="yfplot more" data-shop="1"><span class="yfi"><b>＋</b></span><em class="yftag">More land 🛒</em></button>' : '') +
-      '</div><div class="yfnote">🧠 Words learned: <b>' + Object.keys(S.words).filter(function (k) { return S.words[k].h; }).length + '</b> · growing: <b>' + growing().length + '</b>' +
+      boostBar + gardenWorld() +
+      '<div class="yfnote">🧠 Words learned: <b>' + Object.keys(S.words).filter(function (k) { return S.words[k].h; }).length + '</b> · growing: <b>' + growing().length + '</b>' +
       (S.boosts ? ' · ⚡ Magic cans: <b>' + S.boosts + '</b>' : '') + '</div>';
   }
   function tapPlot(i) {
@@ -283,7 +311,7 @@
     nextBtn(q.body, 'Plant it! 🌱', function () {
       S.plots[i] = { k: k, crop: crop, st: 0, due: now() + T(WATER_DELAY_0), at: now(), wilt: 0 };
       S.words[k] = Object.assign({ ok: 0, bad: 0 }, S.words[k] || {}); S.words[k].planted = now();
-      save(); sfx('pop'); q.close(); render();
+      save(); sfx('pop'); q.close(); render(); fxPop(i, '🌱');
     });
   }
   function waterFlow(i) {
@@ -293,7 +321,7 @@
     function done(right) {
       var r = S.words[p.k] = Object.assign({ ok: 0, bad: 0 }, S.words[p.k] || {});
       if (right) {
-        r.ok++; p.st++; p.wilt = 0; earn(1);
+        r.ok++; p.st++; p.wilt = 0; earn(1); sheet.onclose = function () { fxWater(i); bump(); };
         p.due = p.st === 1 ? now() + T(WATER_DELAY_1) : p.st === 2 ? now() + T(WATER_DELAY_2) : now();
         box.insertAdjacentHTML('beforeend', '<div class="yffb yfok">' + (p.st >= 3 ? '🎉 It’s ready to harvest!' : '💧 Great! It grew! Come back in ' + left(p.due - now()) + '.') + ' <b>+1 🌽</b>' +
           (p.st < 3 ? '<small class="yfvn">Cây lớn rồi! Quay lại sau ' + left(p.due - now()) + ' để tưới tiếp.</small>' : '') + '</div>');
@@ -340,6 +368,7 @@
     S.plots[i] = null; save(); sfx('win');
     var q = sheet('<div class="yfqh">' + pic(p.crop, CROPS[p.crop].e, 'yfbig yfpop') + '<b>You harvested a ' + CROPS[p.crop].name + '!</b></div>' +
       '<p class="yfc">You know <b>“' + esc(w.w) + '”</b> now 🧠 Sell it at the 🏪 Market!<small class="yfvn">Em đã thuộc từ này. Mang ra chợ bán lấy 🌽 nhé!</small></p>');
+    sheet.onclose = function () { fxPop(i, CROPS[p.crop].e, '+1'); };
     nextBtn(q.body, 'Yay! 🎉', function () { q.close(); });
     render();
   }
@@ -371,12 +400,46 @@
       '<small class="pf">' + (h.gold ? '✨ Golden hen' : '⭐ ' + Math.min(h.perfect, 3) + '/3 perfect days') + '</small>' +
       action + '</div>';
   }
+  var WALK = {};
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function inYard(x, y) { return Math.abs(x - 50) / 44 + Math.abs(y - 70) / 26 <= 1 && y >= 52; }
+  var HOME = [[27, 60], [73, 60], [50, 68], [22, 78], [78, 78], [50, 88]];
+  function henPos(pt, idx) { if (WALK[pt]) return WALK[pt]; var h = HOME[(idx || 0) % HOME.length]; return (WALK[pt] = { x: h[0], y: h[1], hx: h[0], hy: h[1], d: Math.random() < .5 ? -1 : 1 }); }
+  function henImg(h, mode) { return (h.gold ? 'hg-' : 'h-') + (mode || 'walk'); }
+  function henSprite(x, idx) {
+    var h = henOf(x.pt), full = h.fed >= HEN_FEED, cool = !full && h.coolUntil > now(), p = henPos(x.pt, idx);
+    var st = full ? 'sleep' : cool ? 'rest' : 'walk';
+    
+    var bub = h.egg ? '<button type="button" class="yfbb yfeggb" data-egg="' + x.pt + '">' + pic(h.gold ? 'gegg' : 'egg', '🥚', 'ico') + (h.egg > 1 ? '×' + h.egg : '') + '</button>'
+      : full ? '<em class="yfbb yfzz">💤</em>' : cool ? '<em class="yfbb yfwait">⏳ ' + left(h.coolUntil - now()) + '</em>' : '<em class="yfbb yfhun">🌾</em>';
+    return '<div class="yfhen3 ' + st + (p.d < 0 ? ' flip' : '') + (h.gold ? ' gold' : '') + '" data-hen="' + x.pt + '" style="' + at(p.x.toFixed(1), p.y.toFixed(1)) + '">' +
+      '<button type="button" class="yfhb"' + (full || cool ? ' data-henmsg="' + x.pt + '"' : ' data-feed="' + x.pt + '"') + ' aria-label="' + esc(x.P.name) + '">' +
+      pic(henImg(h, full || cool ? 'sleep' : 'walk'), '🐔', 'spr') + '</button>' + bub +
+      '<span class="yfnt">' + esc(x.P.name) + '<span class="yfgrain">' + Array.apply(null, Array(HEN_FEED)).map(function (_, j) { return '<i class="' + (j < h.fed ? 'yfon' : '') + '"></i>'; }).join('') + '</span></span></div>';
+  }
+  function wander() {
+    if (!OV || TAB !== 'hens' || document.hidden) return;
+    $$('.yfhen3.walk', OV).forEach(function (el) {
+      var p = WALK[el.dataset.hen], im = $('.yfhb img', el), r = Math.random(); if (!p || !im || el._busy) return;
+      if (r < .45) {
+        var nx = clamp(p.hx + (Math.random() * 12 - 6), 12, 88), ny = clamp(p.hy + (Math.random() * 5 - 2.5), 52, 90); if (!inYard(nx, ny)) return;
+        var dist = Math.sqrt((nx - p.x) * (nx - p.x) + (ny - p.y) * (ny - p.y) * 2.25), dur = Math.max(.8, dist * .11);
+        p.d = nx > p.x ? 1 : -1; p.x = nx; p.y = ny;
+        el.classList.toggle('flip', p.d < 0); el.classList.add('moving'); el._busy = 1;
+        el.style.transition = 'left ' + dur + 's linear, top ' + dur + 's linear';
+        el.style.left = nx + '%'; el.style.top = ny + '%'; el.style.zIndex = Math.round(ny * 10);
+        setTimeout(function () { el.classList.remove('moving'); el._busy = 0; }, dur * 1000);
+      } else if (r < .75) {
+        im.src = im.src.replace(/h(g?)-walk/, 'h$1-peck'); el._busy = 1;
+        setTimeout(function () { im.src = im.src.replace(/h(g?)-peck/, 'h$1-walk'); el._busy = 0; }, 1100 + Math.random() * 700);
+      }
+    });
+  }
   function hensHtml() {
     var L = henList();
     if (!L.length) return '<div class="yfempty">' + pic('chick', '🐣', 'yfbig') + '<p>Finish your homework to unlock grammar hens!<small class="yfvn">Hoàn thành bài tập tuần để mở khoá các chú gà ngữ pháp nhé.</small></p></div>';
     var hungry = L.filter(function (x) { var h = henOf(x.pt); return h.fed < HEN_FEED && !(h.coolUntil > now()); }).length;
-    var limit = CFG.maxHens && L.length > CFG.maxHens ? CFG.maxHens : L.length;
-    // ưu tiên hiện các con gà có trứng hoặc đang đói ở nhóm chính
+    var limit = Math.min(CFG.maxHens || 6, 6, L.length);
     var ordered = L.slice().sort(function (a, b) {
       var ha = henOf(a.pt), hb = henOf(b.pt);
       var sa = (ha.egg ? 4 : 0) + (ha.fed < HEN_FEED && !(ha.coolUntil > now()) ? 2 : 0) + (ha.fed > 0 && ha.fed < HEN_FEED ? 1 : 0);
@@ -384,9 +447,10 @@
       return sb - sa;
     });
     var main = ordered.slice(0, limit), rest = ordered.slice(limit);
-    return '<div class="yfhint">' + (hungry ? '🌾 <b>' + hungry + '</b> hungry hen' + (hungry > 1 ? 's' : '') + '. Feed = answer ' + HEN_FEED + ' grammar questions right!' : '😴 All hens are full or resting. Come back later!') +
-      '<small class="yfvn">Mỗi con gà = 1 điểm ngữ pháp. Đúng ' + HEN_FEED + ' câu → gà đẻ 1 trứng. 3 ngày không sai → gà vàng! (Sai 2 câu liền gà nghỉ 10 phút.)</small></div>' +
-      '<div class="yfhens">' + main.map(henCardHtml).join('') + '</div>' +
+    return '<div class="yfhint">' + (hungry ? '🌾 <b>' + hungry + '</b> hungry hen' + (hungry > 1 ? 's' : '') + ' — tap a hen to feed it! (' + HEN_FEED + ' right answers)' : '😴 All hens are full or resting. Come back later!') +
+      '<small class="yfvn">Mỗi con gà = 1 điểm ngữ pháp. Chạm vào gà, đúng ' + HEN_FEED + ' câu → gà đẻ 1 trứng. 3 ngày không sai → gà vàng! (Sai 2 câu liền gà nghỉ 10 phút.)</small></div>' +
+      worldOpen('hens') + '<span class="yfdec" style="' + at(50, 44, 'width:38%') + '">' + pic('coop', '🏠', 'spr') + '</span>' +
+      main.map(henSprite).join('') + '</div>' +
       (rest.length ? '<details class="yfmorehens"><summary>🐔 More hens (' + rest.length + ') ▸</summary><div class="yfhens">' + rest.map(henCardHtml).join('') + '</div></details>' : '');
   }
   function blankOut(s, g) {
@@ -438,7 +502,7 @@
   }
   function collectEgg(pt) {
     var h = henOf(pt); if (!h.egg) return;
-    var k = h.gold ? 'gegg' : 'egg'; S.barn[k] = (S.barn[k] || 0) + h.egg; S.eggs += h.egg; h.egg = 0; save(); sfx('pop'); render();
+    var k = h.gold ? 'gegg' : 'egg'; S.barn[k] = (S.barn[k] || 0) + h.egg; S.eggs += h.egg; var n = h.egg; h.egg = 0; save(); sfx('pop'); render(); fxPop('[data-hen="' + pt + '"]', k === 'gegg' ? '🌟' : '🥚', '+' + n);
   }
 
   /* ---------- 🏪 CHỢ ---------- */
@@ -459,14 +523,20 @@
     return { items: items, text: pick(T1), c: c };
   }
   function marketHtml() {
-    var st = stock(), left_ = custToday();
+    var st = stock(), left_ = custToday(), list = CFG.site === 'a1' ? CUSTOMERS_KID : CUSTOMERS_KET;
     var inv = Object.keys(GOODS).map(function (g) { return S.barn[g] ? '<span class="yfinv">' + pic(g, GOODS[g].e, 'ico') + '<b>' + S.barn[g] + '</b></span>' : ''; }).join('');
-    return '<div class="yfstall">' + pic(S.stall.lvl ? 'stall2' : 'stall1', '🏪', 'stall') +
-      '<div class="yfsign">👥 Customers today: <b>' + Math.max(0, left_) + '</b> / ' + STALL[S.stall.lvl].n + '</div></div>' +
+    var Q = [[24, 86], [11, 80], [36, 92]], q = '';
+    if (left_ > 0 && st.length) for (var j = 0; j < Math.min(left_, 3); j++) {
+      var c = list[(S.stall.served + j + new Date().getDate()) % list.length];
+      q += '<span class="yfcq' + (j ? '' : ' first') + '" style="' + at(Q[j][0], Q[j][1], 'animation-delay:' + (j * .35) + 's') + '">' + pic('c-' + c[0], c[1], 'spr') + (j ? '' : '<em class="yfbb yfhun">💬</em>') + '</span>';
+    }
+    return '<div class="yfhint">' + (left_ <= 0 ? '🌙 The market is closed. Come back tomorrow!<small class="yfvn">Hôm nay hết khách rồi. Mai quay lại nha!</small>'
+        : !st.length ? '🥕 No goods to sell. Harvest plants 🌱 and collect eggs 🐔 first!<small class="yfvn">Chưa có hàng. Thu hoạch rau và nhặt trứng trước nhé!</small>'
+        : '🏪 Customers are waiting! Read each order carefully.<small class="yfvn">Đọc kỹ khách gọi gì, bao nhiêu.</small>') + '</div>' +
+      worldOpen('market') + '<span class="yfdec yfstall3" style="' + at(56, 66, 'width:' + [62, 70, 78][S.stall.lvl] + '%') + '">' + pic(['cart1', 'stall-2', 'stall-3'][S.stall.lvl], '🏪', 'spr') + '</span>' + q +
+      '<span class="yfsign3">👥 <b>' + Math.max(0, left_) + '</b> / ' + STALL[S.stall.lvl].n + '</span>' + (left_ <= 0 ? '<span class="yfclosed">🌙 Closed</span>' : '') + '</div>' +
       '<div class="yfbarn"><b>🧺 Your goods:</b> ' + (inv || '<i>nothing yet</i>') + '</div>' +
-      (left_ <= 0 ? '<div class="yfhint">🌙 The market is closed. Come back tomorrow!<small class="yfvn">Hôm nay hết khách rồi. Mai quay lại nha!</small></div>'
-        : !st.length ? '<div class="yfhint">🥕 No goods to sell. Harvest plants 🌱 and collect eggs 🐔 first!<small class="yfvn">Chưa có hàng. Thu hoạch rau và nhặt trứng trước nhé!</small></div>'
-        : '<button type="button" class="yfbtn yfgo yfbig" id="yfNext">Open the shop ▶ next customer</button><div class="yfhint yfsm">Read the order carefully — the right goods and the right number!<small class="yfvn">Đọc kỹ khách gọi gì, bao nhiêu.</small></div>');
+      (left_ > 0 && st.length ? '<button type="button" class="yfbtn yfgo yfbig" id="yfNext">Open the shop ▶ next customer</button>' : '');
   }
   function serveFlow() {
     if (custToday() <= 0 || !stock().length) return;
@@ -497,7 +567,7 @@
         q.done = true; btn.remove();
         var pay = o.items.reduce(function (s, it) { return s + GOODS[it.g].price * it.n; }, 0), tip = tries === 1 ? Math.ceil(pay * .2) : 0;
         o.items.forEach(function (it) { S.barn[it.g] -= it.n; });
-        earn(pay + tip); S.sold += o.items.reduce(function (s, it) { return s + it.n; }, 0); S.stall.served++; save(); render(); sfx('win');
+        earn(pay + tip); S.sold += o.items.reduce(function (s, it) { return s + it.n; }, 0); S.stall.served++; save(); render(); sfx('win'); bump();
         box.insertAdjacentHTML('beforeend', '<div class="yffb yfok">😄 Thank you! <b>+' + pay + ' 🌽</b>' + (tip ? ' + tip <b>' + tip + ' 🌽</b>' : '') + '</div>');
         bonusQ(box, q);
       } else if (tries < 2) {
@@ -536,8 +606,8 @@
     Object.keys(CROPS).forEach(function (c) { if (CROPS[c].unlock) rows.push({ id: 'seed:' + c, art: pic(c, CROPS[c].e, 'mid'), name: CROPS[c].name + ' seeds', sub: 'sells ' + CROPS[c].price + ' 🌽 each', price: CROPS[c].unlock, own: !!S.seeds[c] }); });
     var np = S.nPlots - 6;
     if (np < PLOT_PRICES.length) rows.push({ id: 'plot', art: pic('soil', '🟫', 'mid'), name: 'More land', sub: 'one more plot = one more word', price: PLOT_PRICES[np] });
-    if (S.stall.lvl < STALL.length - 1) rows.push({ id: 'stall', art: pic('stall2', '🏪', 'mid'), name: 'Bigger stall', sub: STALL[S.stall.lvl + 1].n + ' customers a day', price: STALL[S.stall.lvl + 1].price });
-    DECOR.forEach(function (d) { rows.push({ id: 'decor:' + d.id, art: pic('d-' + d.id, d.e, 'mid'), name: d.name, sub: 'decoration', price: d.price, own: S.decor.indexOf(d.id) >= 0 }); });
+    if (S.stall.lvl < STALL.length - 1) rows.push({ id: 'stall', art: pic(['cart1', 'stall-2', 'stall-3'][S.stall.lvl + 1], '🏪', 'mid'), name: 'Bigger stall', sub: STALL[S.stall.lvl + 1].n + ' customers a day', price: STALL[S.stall.lvl + 1].price });
+    DECOR.forEach(function (d) { rows.push({ id: 'decor:' + d.id, art: pic('v-' + d.id, d.e, 'mid'), name: d.name, sub: 'decoration', price: d.price, own: S.decor.indexOf(d.id) >= 0 }); });
     var ex = S.ex.day === today() ? S.ex.n : 0, canEx = Math.min(EX_DAY - ex, Math.floor(S.corn / EX_RATE));
     var logged = window.YumiAuth && YumiAuth.token && YumiAuth.token();
     return '<div class="yfex">' + pic('corns', '🌽', 'mid') + '<div><b>Change 🌽 → 🪙</b><small>' + EX_RATE + ' 🌽 = 1 🪙 for your wardrobe · today ' + ex + '/' + EX_DAY + ' 🪙</small></div>' +
@@ -643,6 +713,7 @@
       var pl = t.closest('.yfplot'); if (pl) { if (pl.dataset.shop) { TAB = 'shop'; return render(); } return tapPlot(+pl.dataset.p); }
       var fd = t.closest('[data-feed]'); if (fd) return feedFlow(fd.dataset.feed);
       var eg = t.closest('[data-egg]'); if (eg) return collectEgg(eg.dataset.egg);
+      var hm = t.closest('[data-henmsg]'); if (hm) { var hh = henOf(hm.dataset.henmsg); sfx('tick'); return toast(hh.fed >= HEN_FEED ? '😴 This hen is full today. Come back tomorrow!' : '⏳ This hen is resting. Read the tip and try again soon!'); }
       if (t.closest('#yfNext')) return serveFlow();
       var by = t.closest('[data-buy]'); if (by) return buy(by.dataset.buy);
       var ex = t.closest('#yfEx'); if (ex) return exchangeModal();
@@ -651,10 +722,11 @@
     document.addEventListener('keydown', OV._key);
     render();
     clearInterval(open.tm); open.tm = setInterval(function () { if (OV && !$('.yfq')) render(); }, 30e3);
+    clearInterval(open.wt); open.wt = setInterval(wander, 1600);
   }
   function close() {
     if (!OV) return;
-    document.removeEventListener('keydown', OV._key); OV.remove(); OV = null; clearInterval(open.tm);
+    document.removeEventListener('keydown', OV._key); OV.remove(); OV = null; clearInterval(open.tm); clearInterval(open.wt);
     document.documentElement.classList.remove('yf-open');
     try { speechSynthesis.cancel(); } catch (e) {}
     if (CFG.onClose) CFG.onClose();
@@ -667,7 +739,7 @@
     var locked = CFG.hwLocked && !S.plots.some(Boolean) && !S.harvested && !(CFG.words || []).length;
     if (locked) {
       var wLbl = CFG.nextWeek ? 'Week ' + CFG.nextWeek : 'your first lesson';
-      return '<section class="card yfcard yflocked" id="yfCard"><div class="yfcpic">' + pic('stall1', '🏡', 'cp') + pic('hen', '🐔', 'cp2') + pic('p-carrot', '🥕', 'cp3') + '</div>' +
+      return '<section class="card yfcard yflocked" id="yfCard"><div class="yfcpic">' + pic('coop', '🏡', 'cp') + pic('h-walk', '🐔', 'cp2') + pic('pl-carrot', '🥕', 'cp3') + '</div>' +
         '<div class="yfct"><b>🔒 🌾 My Farm</b><span>Finish ' + esc(wLbl) + ' to unlock your farm!</span>' +
         '<small>Hoàn thành bài tập ' + esc(wLbl) + ' để mở khoá nông trại + nhận gói hạt giống đầu tiên &amp; ⚡ bình tưới thần!</small></div></section>';
     }
@@ -678,7 +750,7 @@
     if (henN) todo.push('🐔 ' + henN + ' hen' + (henN > 1 ? 's' : ''));
     if (cust) todo.push('🏪 ' + cust + ' customer' + (cust > 1 ? 's' : ''));
     var hwLine = CFG.nextWeek ? '<small class="yfhw">🎁 Finish Week ' + esc(CFG.nextWeek) + ' → new seeds, hens, +' + HW_BONUS_CORN + ' 🌽 &amp; ⚡ Magic Can!</small>' : '';
-    return '<section class="card yfcard" id="yfCard"><div class="yfcpic">' + pic('stall1', '🏡', 'cp') + pic('hen', '🐔', 'cp2') + pic('p-carrot', '🥕', 'cp3') + '</div>' +
+    return '<section class="card yfcard" id="yfCard"><div class="yfcpic">' + pic('coop', '🏡', 'cp') + pic('h-walk', '🐔', 'cp2') + pic('pl-carrot', '🥕', 'cp3') + '</div>' +
       '<div class="yfct"><b>🌾 My Farm</b><span>' + (todo.length ? 'Waiting for you: ' + todo.join(' · ') : 'Grow words, feed hens, sell at the market!') + '</span>' +
       '<small>' + pic('corn', '🌽', 'ico') + ' ' + S.corn + (S.boosts ? ' · ⚡ ' + S.boosts : '') + ' · 🧠 ' + Object.keys(S.words).filter(function (k) { return S.words[k].h; }).length + ' words harvested</small>' +
       hwLine + '</div>' +

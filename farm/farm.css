@@ -197,3 +197,88 @@ html.yf-open,html.yf-open body{overflow:hidden}
 .yfct small{display:flex;align-items:center;gap:4px;color:#7a6c5c;font-weight:700;flex-wrap:wrap}
 .yfct .yfi.ico{width:20px;height:20px;font-size:18px}
 .yfct .yfhw{color:#2b6b37;margin-top:2px}
+
+/* ================= v3: cảnh nông trại 2.5D ================= */
+.yfworld{position:relative;width:min(100%,calc((100vh - 170px)*.6667));aspect-ratio:2/3;margin:2px auto 10px;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 #0001,0 10px 26px #2a4a1a33;border:3px solid #fff;background:#a6d98a;container-type:inline-size;-webkit-user-select:none;user-select:none}
+@media (min-width:760px){.yfworld{width:min(100%,calc((min(92vh,860px) - 175px)*.6667))}}
+.yfworld .yfbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.yfworld>.yfplot,.yfworld>.yfdec,.yfworld>.yfhen3,.yfworld>.yfcq,.yfworld>.yfsc-pet,.yfworld>.yffx{position:absolute;transform:translate(-50%,-100%)}
+.yfworld .yfi.spr{display:block;width:100%;height:auto;font-size:0}
+.yfworld .yfi.spr img{width:100%;height:auto;display:block;pointer-events:none}
+/* mây + bướm */
+.yfcl{position:absolute;z-index:3;height:7%;aspect-ratio:2.4;border-radius:50%;background:radial-gradient(closest-side,#fff 60%,#fff0);opacity:.9;filter:drop-shadow(0 4px 6px #8bb8d955);animation:yfcloud linear infinite;pointer-events:none}
+.yfcl::before,.yfcl::after{content:"";position:absolute;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,#fff0)}
+.yfcl::before{width:55%;height:120%;left:14%;top:-45%}.yfcl::after{width:45%;height:100%;left:46%;top:-30%}
+.yfcl.c1{top:3%;animation-duration:70s}.yfcl.c2{top:9%;height:5%;animation-duration:95s;opacity:.75}.yfcl.c3{top:1%;height:4.5%;animation-duration:120s;opacity:.6}
+@keyframes yfcloud{from{left:-30%}to{left:110%}}
+.yfbf{position:absolute;z-index:1500;font-style:normal;font-size:5.5cqw;pointer-events:none;animation:yfbfly 17s ease-in-out infinite}
+.yfbf.b2{animation-duration:23s;animation-direction:reverse;font-size:4.5cqw}
+@keyframes yfbfly{0%{left:8%;top:40%;transform:scaleX(1) rotate(-8deg)}20%{left:30%;top:30%}35%{left:52%;top:42%;transform:scaleX(1) rotate(8deg)}50%{left:80%;top:34%;transform:scaleX(-1)}70%{left:62%;top:56%}85%{left:30%;top:48%;transform:scaleX(-1) rotate(-6deg)}100%{left:8%;top:40%;transform:scaleX(1)}}
+/* ô đất */
+.yfworld .yfplot{width:34%;pointer-events:none;padding:0;margin:0;border:0;background:none;box-shadow:none;border-radius:0;transform:translate(-50%,-88%);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .15s}
+.yfworld .yfplot:active{transform:translate(-50%,-88%) scale(.95)}
+.yfworld .yfplot.s-due,.yfworld .yfplot.s-thirsty,.yfworld .yfplot.s-ripe{background:none;box-shadow:none}
+.yfworld .yfplot.s-due .spr img,.yfworld .yfplot.s-thirsty .spr img{filter:drop-shadow(0 0 5px #6cc4ff) drop-shadow(0 0 2px #fff)}
+.yfworld .yfplot.s-ripe .spr img{filter:drop-shadow(0 0 6px #ffc94d) drop-shadow(0 0 2px #fff)}
+.yfworld .yfplot.g1 .spr img,.yfworld .yfplot.g2 .spr img,.yfworld .yfplot.s-ripe .spr img{transform-origin:50% 85%;animation:yfsway 3.4s ease-in-out infinite}
+.yfworld .yfplot.s-ripe .yfi{animation:none}
+@keyframes yfsway{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.6deg)}70%{transform:rotate(1.6deg)}}
+.yfworld .yfplot.yfgrow .spr img{animation:yfgrowk .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes yfgrowk{0%{transform:scale(.8,.7)}60%{transform:scale(1.08,1.12)}100%{transform:scale(1)}}
+.yfworld .yfplot .yfst{position:absolute;top:auto;left:50%;bottom:4%;transform:translateX(-50%);display:flex;gap:3px;padding:2px 5px;border-radius:10px;background:#fff9}
+.yfworld .yfplot .yfst i{width:7px;height:7px;border-radius:50%;background:#d8cdb8}.yfworld .yfplot .yfst i.yfon{background:#3aa34a}
+/* bong bóng trạng thái */
+.yfbb{position:absolute;left:50%;top:2%;transform:translate(-50%,-30%);font-style:normal;font-weight:900;font-size:max(13px,3.6cqw);line-height:1;padding:.35em .55em;border-radius:999px;background:#fff;color:#5b4a36;box-shadow:0 3px 0 #0002,0 0 0 2px #fff;white-space:nowrap;z-index:5;border:0;font-family:inherit;cursor:pointer}
+.yfbb.yfdue{background:#2d96ff;color:#fff;animation:yfbub 1.1s ease-in-out infinite}
+.yfbb.yfripe{background:#ff8a2b;color:#fff;animation:yfbub .9s ease-in-out infinite}
+.yfbb.yfplant{background:#3aa34a;color:#fff;font-size:max(15px,4.4cqw);padding:.2em .5em}
+.yfbb.yfwait{background:#fffef6;color:#7a6650;font-size:max(11px,3cqw)}
+.yfbb.yfsale{background:#fff3c4;color:#7a5200}
+.yfbb.yfhun{background:#ffd166;animation:yfbub 1.3s ease-in-out infinite}
+.yfbb.yfzz{background:#e9e4ff}
+.yfbb.yfeggb{background:#fff;padding:.15em .45em;display:flex;align-items:center;gap:2px;animation:yfbub .9s ease-in-out infinite}
+.yfbb.yfeggb .yfi.ico{width:max(22px,7cqw);height:max(22px,7cqw)}
+@keyframes yfbub{0%,100%{transform:translate(-50%,-30%)}50%{transform:translate(-50%,-55%)}}
+/* hiệu ứng */
+.yffx{width:36%;aspect-ratio:1;pointer-events:none}
+.yfcan{position:absolute;width:52%;left:-12%;top:2%;animation:yfcan 1.6s ease-in-out forwards}
+@keyframes yfcan{0%{opacity:0;transform:translate(-20%,-20%) rotate(0)}15%{opacity:1;transform:translate(0,0) rotate(0)}30%,75%{transform:rotate(-22deg)}90%{opacity:1}100%{opacity:0;transform:translate(-10%,-10%) rotate(0)}}
+.yfdrop{position:absolute;top:38%;width:3.5%;aspect-ratio:.7;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#4fb3ff;box-shadow:inset -1px -2px 0 #2a7fd0;opacity:0;animation:yfdrop .7s ease-in 3}
+@keyframes yfdrop{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(220%)}}
+.yfspark{position:absolute;inset:0;animation:yfspark 1.2s ease-out forwards}
+@keyframes yfspark{0%{transform:scale(.3);opacity:0}30%{opacity:1}100%{transform:scale(1.3);opacity:0}}
+.yffly{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-size:max(26px,9cqw);font-weight:900;color:#fff;text-shadow:0 2px 0 #c4691a,0 0 6px #0004;white-space:nowrap;animation:yffly 1.5s ease-out forwards}
+.yffly small{font-size:.6em}
+@keyframes yffly{0%{opacity:0;transform:translate(-50%,20%) scale(.4)}25%{opacity:1;transform:translate(-50%,-10%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-160%) scale(.9)}}
+.yfcorn.yfbump{animation:yfbumpk .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes yfbumpk{40%{transform:scale(1.25)}}
+/* trại gà */
+.yfhen3{width:20%;transition:left 1s linear,top 1s linear}
+.yfhen3 .yfhb{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.yfhen3 .yfhb .spr img{transform-origin:50% 100%;transition:transform .2s}
+.yfhen3.flip .yfhb .spr img{transform:scaleX(-1)}
+.yfhen3.moving .yfhb .spr{animation:yfhop .32s ease-in-out infinite}
+@keyframes yfhop{50%{transform:translateY(-6%)}}
+.yfhen3.sleep .yfhb .spr{animation:yfbreathe 2.6s ease-in-out infinite}
+@keyframes yfbreathe{50%{transform:scale(1.03,.97)}}
+.yfhen3.rest{opacity:.85}
+.yfhen3 .yfbb{top:-6%}
+.yfhen3 .yfnt{z-index:2;position:absolute;left:50%;top:100%;transform:translate(-50%,-30%);white-space:nowrap;font-weight:900;font-size:max(10px,2.9cqw);line-height:1.1;color:#4a3826;background:#fffdf5ee;border-radius:8px;padding:1px 6px 2px;box-shadow:0 2px 0 #0002;text-align:center;pointer-events:none;max-width:36cqw;overflow:hidden;text-overflow:ellipsis}
+.yfhen3 .yfnt .yfgrain{display:flex;justify-content:center;gap:2px;margin-top:1px}
+.yfhen3 .yfnt .yfgrain i{width:6px;height:6px;border-radius:50%;background:#e2d6bf}.yfhen3 .yfnt .yfgrain i.yfon{background:#f2b300}
+.yfhen3.gold .yfnt{background:#fff4c2}
+/* chợ */
+.yfcq{width:26%;animation:yfidle 1.6s ease-in-out infinite}
+.yfcq:not(.first){width:17%;filter:saturate(.9)}
+@keyframes yfidle{50%{transform:translate(-50%,-103%)}}
+.yfcq .yfbb{top:-4%}
+.yfsign3{position:absolute;right:3%;top:3%;z-index:1600;font-weight:900;font-size:max(13px,3.8cqw);background:#fff;border-radius:999px;padding:.3em .7em;box-shadow:0 3px 0 #0002;color:#5b4a36}
+.yfclosed{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:1700;font-weight:900;font-size:max(18px,6cqw);background:#2b2d5ce6;color:#ffe9a8;padding:.4em 1em;border-radius:16px}
+.yfworld .yfsc-pet{width:24%}
+.yfworld .yfplot .yfhit{position:absolute;inset:0;pointer-events:auto;cursor:pointer;clip-path:polygon(50% 30%,92% 52%,92% 74%,50% 99%,8% 74%,8% 52%)}
+.yfworld .yfplot .yfbb{pointer-events:auto}
+.yffx{width:34%}
+.yfworld .yfplot .yfbb{top:56%;transform:translate(-50%,-50%);animation:none}
+.yfworld .yfplot .yfbb.yfdue,.yfworld .yfplot .yfbb.yfripe{animation:yfbub2 1s ease-in-out infinite}
+.yfworld .yfplot.g1 .yfbb,.yfworld .yfplot.g2 .yfbb,.yfworld .yfplot.s-ripe .yfbb{top:72%}
+@keyframes yfbub2{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-75%)}}
