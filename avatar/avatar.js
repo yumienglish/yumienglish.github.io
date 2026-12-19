@@ -44,7 +44,7 @@
   // Sự kiện (khớp AV_EVENTS trong Code.gs): đồ giới hạn thời gian
   // ltd = biểu tượng nhãn 'Limited' trên món; chest = dòng giới thiệu đồ sự kiện trong rương
   var EVENTS = [{ id: 'xmas', icon: '🎄', ltd: '❄️', name: 'Christmas Event', start: '2026-12-01', end: '2026-12-31', chest: 'Christmas items inside!', chestSub: 'Snow Queen, Ice Prince, snowflake wings…' },
-    { id: 'tet', icon: '🧧', ltd: '🧧', name: 'Tết Event', start: '2027-01-02', end: '2027-02-28', chest: 'Tết items inside!', chestSub: 'Golden Dragon & Phoenix áo dài, firework wings, lion dancer…' }];
+    { id: 'tet', icon: '🧧', ltd: '🧧', name: 'Tết Event', start: '2027-01-02', end: '2027-02-28', chest: 'Tết items inside!', chestSub: 'Golden Dragon & Phoenix áo dài, Lion Emperor, Koi & Lotus Fairy, firework wings…' }];
   var evById = function (id) { return EVENTS.filter(function (e) { return e.id === id; })[0] || null; };
   var todayStr = function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
   var eventNow = function () { var t = todayStr(); return EVENTS.filter(function (e) { return e.start <= t && e.end >= t; })[0] || null; };
@@ -62,7 +62,7 @@
     if (LOADING[style]) return LOADING[style];
     LOADING[style] = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = BASE + style + '/catalog.js?v=' + (window.YUMI_AV_V || 4);
+      s.src = BASE + style + '/catalog.js?v=' + Math.max(window.YUMI_AV_V || 0, 5);
       s.onload = function () { if (CATS[style]) res(CATS[style]); else { delete LOADING[style]; rej(new Error('catalog')); } };
       s.onerror = function () { delete LOADING[style]; rej(new Error('catalog')); };
       document.head.appendChild(s);
