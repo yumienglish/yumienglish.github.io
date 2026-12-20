@@ -92,8 +92,36 @@
     var s = sst(g); if (s.user !== m.user) return; // máy chưa xác định chủ → chờ lần tải đầu
     s.dirty = s.dirty || {}; s.dirty[k] = 1; setSst(g, s); schedulePush(10000);
   }
+  /* ---- Tài khoản chưa được cô duyệt (chưa ghép học sinh): chỉ làm thử 1 bài (cô chọn 20/12) ----
+   * "Bài" = khoá lưu bài của trang (ket-w3, pet-unit5, b2-w2-1, grad-sq-x, btvn-…-a1-w4, btvn-<bài IELTS>-v1).
+   * Em đã có 1 bài trên máy (= dữ liệu máy chủ của em) mà trang muốn mở bài khác → không ghi + màn "Waiting for your teacher". */
+  var LESSON_KEY = { ket: /^ket-w\d+$/, pet: /^pet-(unit|w)\d+$/, b2: /^b2-(w\d+-\d+|sq-.+)$/, grad: /^grad-(w\d+-\d+|sq-.+)$/,
+    a1: /^btvn-listening-trainer-a1-w\d+$/, ielts: /^btvn-(?!listening-trainer-a1).+-v\d+$/ };
+  function trialBlocked(k) {
+    var re = SITE && LESSON_KEY[SITE.id]; if (!re || !re.test(k)) return false;
+    var m = me(); if (!m || m.approved !== false || m.tester || m.site === '*') return false;
+    if (localStorage.getItem(k) != null) return false; // bài thử đang làm → làm tiếp bình thường
+    if (sst(SITE).user !== m.user) return false; // chưa tải xong dữ liệu của em → chưa xét
+    return lkeys(SITE).some(function (x) { return x !== k && re.test(x); });
+  }
+  var trialShown = false;
+  function trialLock() {
+    if (trialShown) return; trialShown = true;
+    var show = function () {
+      var m = me() || {}, ov = overlay('ya-full', null), home = '/' + (location.pathname.split('/')[1] || '') + '/';
+      ov.innerHTML = '<div class="ya-card" style="text-align:center"><div style="font-size:46px;line-height:1.1">⏳</div>' +
+        '<h1 class="ya-h">Waiting for your teacher</h1>' +
+        '<p class="ya-sub">You have used your <b>free trial lesson</b>. Your teacher needs to approve your account <b>' + esc(m.name || m.user || '') + '</b> before you can open more lessons.</p>' +
+        '<p class="ya-hint">In this class? Message your teacher on Zalo 💬</p>' +
+        '<button class="ya-btn" type="button">Back to my trial lesson</button></div>';
+      ov.querySelector('.ya-btn').addEventListener('click', function () { location.href = home; });
+    };
+    if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+  }
   if (hasLS) {
-    Storage.prototype.setItem = function (k, v) { rawSet.call(this, k, v); try { if (this === window.localStorage) mark(String(k)); } catch (_) {} };
+    Storage.prototype.setItem = function (k, v) {
+      try { if (this === window.localStorage && trialBlocked(String(k))) { trialLock(); return; } } catch (_) {}
+      rawSet.call(this, k, v); try { if (this === window.localStorage) mark(String(k)); } catch (_) {} };
     Storage.prototype.removeItem = function (k) { rawDel.call(this, k); try { if (this === window.localStorage) mark(String(k)); } catch (_) {} };
   }
   var pushTimer = null, pushing = false, firstWait = 0, urgentDue = 0;
@@ -125,7 +153,7 @@
     if (keepalive && body.length < 60000) o.keepalive = true;
     pushing = true;
     return fetch(SCRIPT_URL, o).then(function (r) { return r.json(); }).then(function (j) {
-      pushing = false; if (!j || !j.ok) { if (!(j && j.auth)) schedulePush(20000); return; }
+      pushing = false; if (!j || !j.ok) { if (j && j.auth) sessionGone(j); else schedulePush(20000); return; }
       Object.keys(pg).forEach(function (id) {
         var g = gById(id), s = sst(g); if (s.user !== u) return; s.dirty = s.dirty || {};
         Object.keys(pg[id].snap).forEach(function (k) { if (localStorage.getItem(k) === pg[id].snap[k]) delete s.dirty[k]; }); // đổi tiếp trong lúc gửi → gửi lần sau
@@ -134,6 +162,19 @@
       });
       if (pendingGroups(u)) schedulePush(1500);
     }).catch(function () { pushing = false; schedulePush(20000); });
+  }
+  /* ---- 1 tài khoản = 1 máy (cô chọn 20/12): máy chủ trả {auth, kicked} → máy này đăng xuất, hiện màn đăng nhập ---- */
+  var kickShown = false;
+  function sessionGone(j) {
+    if (kickShown) return; kickShown = true;
+    var a = auth(), old = LS.get(LEGACY_KEY);
+    if (old && old.me && a && old.me.user === a.me.user) LS.del(LEGACY_KEY);
+    LS.set(KEY, { token: '', me: null, last: a && a.me && (a.me.name || a.me.user) });
+    var go = function () {
+      loginScreen({ sub: j && j.kicked ? '🔒 Your account was opened on another device, so this device was logged out. One account = one device.' : 'Please log in again 🙂' })
+        .then(function () { location.reload(); });
+    };
+    if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
   }
   function pullData() {
     var a = auth(); if (!a) return Promise.reject(new Error('no login'));
@@ -189,6 +230,7 @@
     if (SITE) { var s = sst(SITE); if (s.user && s.user !== m.user) { wipe(SITE); setSst(SITE, { user: m.user, at: 0, dirty: {} }); } } // dọn trước khi trang đọc
     useStyle();
     pullData().then(function (j) {
+      if (j && j.auth && me() && me().user === m.user) { sessionGone(j); return; }
       if (!j || !j.ok || !me() || me().user !== m.user) return;
       if (reconcile(j, m.user)) {
         var key = 'yumi-sync-reload', last = 0; try { last = Number(sessionStorage.getItem(key)) || 0; } catch (_) {}
