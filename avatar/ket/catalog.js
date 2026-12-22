@@ -735,6 +735,7 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
  },
  "kxfset": {
   "slot": "set",
+  "feet": 1392,
   "ownShoes": 1,
   "name": "Snow Queen dress",
   "src": "chest",

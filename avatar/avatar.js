@@ -62,7 +62,7 @@
     if (LOADING[style]) return LOADING[style];
     LOADING[style] = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = BASE + style + '/catalog.js?v=' + Math.max(window.YUMI_AV_V || 0, 5);
+      s.src = BASE + style + '/catalog.js?v=' + Math.max(window.YUMI_AV_V || 0, 6);
       s.onload = function () { if (CATS[style]) res(CATS[style]); else { delete LOADING[style]; rej(new Error('catalog')); } };
       s.onerror = function () { delete LOADING[style]; rej(new Error('catalog')); };
       document.head.appendChild(s);
@@ -111,6 +111,7 @@
     if (setIt && setIt.shoesOver) { order = order.filter(function (s) { return s !== 'shoes'; }); order.splice(order.indexOf('set') + 1, 0, 'shoes'); }
     // giày có feet = dòng y (khung gốc) mà từ đó trở xuống giày phủ kín cổ chân → ẩn bàn chân trần của thân dưới dòng này (hết lòi ngón / mép bàn chân)
     var shoeIt = o.shoes && cat.items[o.shoes] && !(setIt && setIt.ownShoes) ? cat.items[o.shoes] : null;
+    if (!shoeIt && setIt && setIt.ownShoes && setIt.feet) shoeIt = setIt; // bộ có giày riêng + feet (VD Snow Queen KET) → ẩn gót/ngón chân thân lòi ra ngoài giày của bộ (Linh 22/12)
     return order.map(function (slot) {
       if (slot === 'hairback') { var hb = o.hair && cat.items[o.hair]; return hb && hb.back ? Object.assign({ slot: 'hairback' }, hb.back) : null; }
       var it = o[slot] && cat.items[o[slot]];
@@ -135,7 +136,7 @@
   }
   /** HTML nhân vật từ chuỗi outfit (bảng xếp hạng). Danh mục chưa nạp → chỗ trống, nạp xong tự vẽ lại. */
   /* Đầu nhân vật (bảng xếp hạng, trang chủ): ghép các lớp thành 1 ảnh nhỏ 128px rồi nhớ lại → mỗi bạn 1 ảnh nhỏ thay vì 5–8 lớp ảnh lớn. */
-  var HEAD_PX = 128, HEAD_VER = 'h13', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
+  var HEAD_PX = 128, HEAD_VER = 'h14', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
   var canHead = (function () { try { var c = document.createElement('canvas'); return !!(c.getContext && c.getContext('2d')); } catch (_) { return false; } })();
   function headStore() { try { return JSON.parse(localStorage.getItem(HKEY)) || {}; } catch (_) { return {}; } }
   function headGet(k) {
