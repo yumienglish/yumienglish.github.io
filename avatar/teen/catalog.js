@@ -204,7 +204,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "mset1": {
   "slot": "set",
-  "shoesOver": 1,
   "name": "Esports team kit",
   "src": "shop",
   "rar": "e",
@@ -235,7 +234,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "mset2": {
   "slot": "set",
-  "shoesOver": 1,
   "name": "Galaxy idol suit",
   "src": "chest",
   "rar": "x",
@@ -370,7 +368,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fset1": {
   "slot": "set",
-  "shoesOver": 1,
   "name": "Esports team kit",
   "src": "shop",
   "rar": "e",
@@ -477,7 +474,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fset2": {
   "slot": "set",
-  "shoesOver": 1,
   "name": "Galaxy idol dress",
   "src": "chest",
   "rar": "x",
@@ -562,7 +558,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "xmset": {
   "slot": "set",
-  "shoesOver": 1,
   "name": "Ice Prince suit",
   "src": "chest",
   "rar": "x",
@@ -656,7 +651,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "xfset": {
   "slot": "set",
-  "shoesOver": 1,
   "name": "Snow Queen dress",
   "src": "chest",
   "rar": "x",
@@ -1626,7 +1620,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "thumb": "th-mb6.webp"
  },
  "mset3": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Techwear set",
   "src": "shop",
@@ -1642,7 +1635,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "thumb": "th-mset3.webp"
  },
  "mset4": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Retro football kit",
   "src": "shop",
@@ -1718,7 +1710,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "thumb": "th-fb5.webp"
  },
  "fset3": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Y2K velour tracksuit",
   "src": "shop",
@@ -1734,7 +1725,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "thumb": "th-fset3.webp"
  },
  "fset4": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Preppy school look",
   "src": "shop",
@@ -1750,7 +1740,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "thumb": "th-fset4.webp"
  },
  "nmset": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Red áo dài",
   "src": "shop",
@@ -1786,6 +1775,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "nms": {
   "slot": "shoes",
+  "feet": 1390,
   "name": "Embroidered hài",
   "src": "shop",
   "rar": "c",
@@ -1802,7 +1792,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "thumb": "th-nms.webp"
  },
  "nmset2": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Golden Dragon áo dài",
   "src": "chest",
@@ -1820,7 +1809,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "thumb": "th-nmset2.webp"
  },
  "nfset": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Hoa mai áo dài",
   "src": "shop",
@@ -1856,6 +1844,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "nfs": {
   "slot": "shoes",
+  "feet": 1392,
   "name": "Pearl hài",
   "src": "shop",
   "rar": "c",
@@ -1872,7 +1861,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "thumb": "th-nfs.webp"
  },
  "nfset2": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Phoenix áo dài",
   "src": "chest",
@@ -2009,7 +1997,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "thumb": "th-nmb1.webp"
  },
  "nmset3": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Royal Navy Áo Tấc",
   "src": "shop",
@@ -2027,7 +2014,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "thumb": "th-nmset3.webp"
  },
  "nmset4": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Celestial Lion Emperor",
   "src": "chest",
@@ -2079,7 +2065,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "thumb": "th-nfb1.webp"
  },
  "nfset3": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Imperial Nhật Bình Gown",
   "src": "shop",
@@ -2097,7 +2082,6 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "thumb": "th-nfset3.webp"
  },
  "nfset4": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Koi & Lotus Fairy",
   "src": "chest",

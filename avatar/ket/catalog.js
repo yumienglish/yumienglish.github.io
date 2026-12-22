@@ -1,5 +1,5 @@
 /* Bộ nhân vật KET (chibi vũ trụ ~11 tuổi). Sinh bằng build-ket.mjs – khớp AV_CATALOG.ket trong Code.gs. */
-YumiAvatar.register('ket', {"w":1024,"h":1536,"dir":"ket","head":{"x":232,"y":0,"w":560,"h":560},"defaults":{"kbm":{"hair":"kmh1","top":"kmt1","bottom":"kmb1","shoes":"kms1"},"kbf":{"hair":"kfh1","top":"kft1","bottom":"kfb1","shoes":"kfs1"}}, "items": {
+YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":{"x":232,"y":0,"w":560,"h":560},"defaults":{"kbm":{"hair":"kmh1","top":"kmt1","bottom":"kmb1","shoes":"kms1"},"kbf":{"hair":"kfh1","top":"kft1","bottom":"kfb1","shoes":"kfs1"}}, "items": {
  "kbm": {
   "slot": "body",
   "name": "Boy",
@@ -1279,7 +1279,6 @@ YumiAvatar.register('ket', {"w":1024,"h":1536,"dir":"ket","head":{"x":232,"y":0,
   "thumb": "th-kbag2.webp"
  },
  "knmset": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Red áo dài",
   "src": "shop",
@@ -1315,6 +1314,7 @@ YumiAvatar.register('ket', {"w":1024,"h":1536,"dir":"ket","head":{"x":232,"y":0,
  },
  "knms": {
   "slot": "shoes",
+  "feet": 1440,
   "name": "Embroidered hài",
   "src": "shop",
   "rar": "c",
@@ -1331,7 +1331,6 @@ YumiAvatar.register('ket', {"w":1024,"h":1536,"dir":"ket","head":{"x":232,"y":0,
   "thumb": "th-knms.webp"
  },
  "knmset2": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Golden Dragon áo dài",
   "src": "chest",
@@ -1349,7 +1348,6 @@ YumiAvatar.register('ket', {"w":1024,"h":1536,"dir":"ket","head":{"x":232,"y":0,
   "thumb": "th-knmset2.webp"
  },
  "knfset": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Hoa mai áo dài",
   "src": "shop",
@@ -1385,6 +1383,7 @@ YumiAvatar.register('ket', {"w":1024,"h":1536,"dir":"ket","head":{"x":232,"y":0,
  },
  "knfs": {
   "slot": "shoes",
+  "feet": 1432,
   "name": "Pearl hài",
   "src": "shop",
   "rar": "c",
@@ -1401,7 +1400,6 @@ YumiAvatar.register('ket', {"w":1024,"h":1536,"dir":"ket","head":{"x":232,"y":0,
   "thumb": "th-knfs.webp"
  },
  "knfset2": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Phoenix áo dài",
   "src": "chest",
@@ -1538,7 +1536,6 @@ YumiAvatar.register('ket', {"w":1024,"h":1536,"dir":"ket","head":{"x":232,"y":0,
   "thumb": "th-knmb1.webp"
  },
  "knmset3": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Royal Navy Áo Tấc",
   "src": "shop",
@@ -1556,7 +1553,6 @@ YumiAvatar.register('ket', {"w":1024,"h":1536,"dir":"ket","head":{"x":232,"y":0,
   "thumb": "th-knmset3.webp"
  },
  "knmset4": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Celestial Lion Emperor",
   "src": "chest",
@@ -1608,7 +1604,6 @@ YumiAvatar.register('ket', {"w":1024,"h":1536,"dir":"ket","head":{"x":232,"y":0,
   "thumb": "th-knfb1.webp"
  },
  "knfset3": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Imperial Nhật Bình Gown",
   "src": "shop",
@@ -1626,7 +1621,6 @@ YumiAvatar.register('ket', {"w":1024,"h":1536,"dir":"ket","head":{"x":232,"y":0,
   "thumb": "th-knfset3.webp"
  },
  "knfset4": {
-  "shoesOver": 1,
   "slot": "set",
   "name": "Koi & Lotus Fairy",
   "src": "chest",
