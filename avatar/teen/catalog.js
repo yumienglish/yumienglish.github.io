@@ -1137,6 +1137,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "w1": {
   "slot": "wings",
+  "imgs": {"f":{"img":"w1-f.webp","x":39.5,"y":225,"w":945,"h":713}},
   "name": "Angel wings",
   "src": "chest",
   "rar": "x",
@@ -1915,6 +1916,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "nw": {
   "slot": "wings",
+  "imgs": {"f":{"img":"nw-f.webp","x":41,"y":53,"w":942,"h":1247}},
   "name": "Firework wings",
   "src": "chest",
   "rar": "x",
