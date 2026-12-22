@@ -1132,6 +1132,7 @@ YumiAvatar.register('a1', {"shoesUnder":1,"w":1024,"h":1536,"dir":"a1","head":{"
  },
  "anh1": {
   "slot": "hand",
+  "nohand": 1,
   "name": "Lucky money envelope",
   "src": "shop",
   "rar": "c",
@@ -1149,6 +1150,7 @@ YumiAvatar.register('a1', {"shoesUnder":1,"w":1024,"h":1536,"dir":"a1","head":{"
  },
  "anh2": {
   "slot": "hand",
+  "nohand": 1,
   "name": "Red lantern",
   "src": "shop",
   "rar": "c",

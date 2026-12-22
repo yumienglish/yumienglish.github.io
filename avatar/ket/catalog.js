@@ -530,6 +530,7 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
  },
  "kh1": {
   "slot": "hand",
+  "nohand": 1,
   "name": "Star wand",
   "src": "shop",
   "rar": "c",
@@ -546,6 +547,7 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
  },
  "kh2": {
   "slot": "hand",
+  "nohand": 1,
   "name": "Planet balloon",
   "src": "shop",
   "rar": "c",
@@ -1418,6 +1420,7 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
  },
  "knh1": {
   "slot": "hand",
+  "nohand": 1,
   "name": "Lucky money envelope",
   "src": "shop",
   "rar": "c",
@@ -1435,6 +1438,7 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
  },
  "knh2": {
   "slot": "hand",
+  "nohand": 1,
   "name": "Red lantern",
   "src": "shop",
   "rar": "c",

@@ -1879,6 +1879,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "nh1": {
   "slot": "hand",
+  "nohand": 1,
   "name": "Lucky money envelope",
   "src": "shop",
   "rar": "c",
@@ -1896,6 +1897,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "nh2": {
   "slot": "hand",
+  "nohand": 1,
   "name": "Red lantern",
   "src": "shop",
   "rar": "c",
