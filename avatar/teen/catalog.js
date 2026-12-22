@@ -243,10 +243,10 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "g": "m",
   "rel": "",
   "img": "mset2.webp",
-  "x": 257,
-  "y": 309,
-  "w": 508,
-  "h": 1120,
+  "x": 220.9,
+  "y": 273,
+  "w": 580.1,
+  "h": 1192.1,
   "thumb": "th-mset2.webp"
  },
  "fh1": {
@@ -572,10 +572,10 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "end": "2026-12-31",
   "ev": "xmas",
   "img": "xmset.webp",
-  "x": 216,
-  "y": 273,
-  "w": 588,
-  "h": 1075,
+  "x": 180,
+  "y": 237,
+  "w": 660,
+  "h": 1147.1,
   "thumb": "th-xmset.webp"
  },
  "xfh": {
@@ -1761,10 +1761,10 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "ev": "tet",
   "end": "2027-02-28",
   "img": "nmset.webp",
-  "x": 254,
-  "y": 295,
-  "w": 517,
-  "h": 1109,
+  "x": 217.9,
+  "y": 259,
+  "w": 589.1,
+  "h": 1181,
   "thumb": "th-nmset.webp"
  },
  "nmh": {
@@ -1813,10 +1813,10 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "ev": "tet",
   "end": "2027-02-28",
   "img": "nmset2.webp",
-  "x": 253,
-  "y": 292,
-  "w": 516,
-  "h": 1156,
+  "x": 217,
+  "y": 256,
+  "w": 588,
+  "h": 1228.1,
   "thumb": "th-nmset2.webp"
  },
  "nfset": {
@@ -2020,10 +2020,10 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "ev": "tet",
   "end": "2027-02-28",
   "img": "nmset3.webp",
-  "x": 225,
-  "y": 299,
-  "w": 570,
-  "h": 1052,
+  "x": 189,
+  "y": 263,
+  "w": 642,
+  "h": 1124,
   "thumb": "th-nmset3.webp"
  },
  "nmset4": {
