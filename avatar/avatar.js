@@ -44,7 +44,7 @@
   // Sự kiện (khớp AV_EVENTS trong Code.gs): đồ giới hạn thời gian
   // ltd = biểu tượng nhãn 'Limited' trên món; chest = dòng giới thiệu đồ sự kiện trong rương
   var EVENTS = [{ id: 'xmas', icon: '🎄', ltd: '❄️', name: 'Christmas Event', start: '2026-12-01', end: '2026-12-31', chest: 'Christmas items inside!', chestSub: 'Snow Queen, Ice Prince, snowflake wings…' },
-    { id: 'tet', icon: '🧧', ltd: '🧧', name: 'Tết Event', start: '2027-01-02', end: '2027-02-28', chest: 'Tết items inside!', chestSub: 'Golden Dragon & Phoenix áo dài, Lion Emperor, Koi & Lotus Fairy, firework wings…' }];
+    { id: 'tet', icon: '🧧', ltd: '🧧', name: 'Tết Event', start: '2027-01-02', end: '2027-02-28', chest: 'Tết items inside!', chestSub: 'Lion Dance Hero, Spring Festival tứ thân, Koi & Lotus Fairy, firework wings…' }];
   var evById = function (id) { return EVENTS.filter(function (e) { return e.id === id; })[0] || null; };
   var todayStr = function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
   var eventNow = function () { var t = todayStr(); return EVENTS.filter(function (e) { return e.start <= t && e.end >= t; })[0] || null; };
@@ -62,7 +62,7 @@
     if (LOADING[style]) return LOADING[style];
     LOADING[style] = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = BASE + style + '/catalog.js?v=' + Math.max(window.YUMI_AV_V || 0, 6);
+      s.src = BASE + style + '/catalog.js?v=' + Math.max(window.YUMI_AV_V || 0, 7);
       s.onload = function () { if (CATS[style]) res(CATS[style]); else { delete LOADING[style]; rej(new Error('catalog')); } };
       s.onerror = function () { delete LOADING[style]; rej(new Error('catalog')); };
       document.head.appendChild(s);
@@ -117,6 +117,7 @@
       var it = o[slot] && cat.items[o[slot]];
       if (slot === 'shoes' && setIt && setIt.ownShoes) return null;
       if (it && slot === 'body' && held && held.nohand && it.nohand) it = Object.assign({}, it, { img: it.nohand });
+      if (it && slot === 'body' && setIt && setIt.bare && it.g === setIt.g) it = Object.assign({}, it, { img: setIt.bare + (held && held.nohand && it.nohand ? '-nh' : '') + '.webp' }); // bộ có thân riêng (Tết 2027): chỉ vẽ phần da thấy được → không lộ áo phông / vai / tay thân
       if (it && slot === 'body' && shoeIt && shoeIt.feet) it = Object.assign({}, it, { cutY: shoeIt.feet });
       // đệm / bệ ngồi (seat) → nâng thú cưng lên để chân đặt trên mặt đệm (~45% chiều cao đệm tính từ trên)
       var acc = o.petacc && cat.items[o.petacc];
@@ -136,7 +137,7 @@
   }
   /** HTML nhân vật từ chuỗi outfit (bảng xếp hạng). Danh mục chưa nạp → chỗ trống, nạp xong tự vẽ lại. */
   /* Đầu nhân vật (bảng xếp hạng, trang chủ): ghép các lớp thành 1 ảnh nhỏ 128px rồi nhớ lại → mỗi bạn 1 ảnh nhỏ thay vì 5–8 lớp ảnh lớn. */
-  var HEAD_PX = 128, HEAD_VER = 'h16', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
+  var HEAD_PX = 128, HEAD_VER = 'h17', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
   var canHead = (function () { try { var c = document.createElement('canvas'); return !!(c.getContext && c.getContext('2d')); } catch (_) { return false; } })();
   function headStore() { try { return JSON.parse(localStorage.getItem(HKEY)) || {}; } catch (_) { return {}; } }
   function headGet(k) {
@@ -892,7 +893,7 @@
                 var n = all.filter(function (id) { return inCat(c, id); }).length, nn = all.filter(function (id) { return inCat(c, id) && fresh.indexOf(id) >= 0; }).length;
                 return '<button data-c="' + c[0] + '" title="' + c[2] + '" aria-label="' + c[2] + '"' + (c[0] === shopCat ? ' class="on"' : '') + '><i>' + c[1] + '</i>' +
                   (c[0] === 'new' ? '<span class="yw-cn">' + n + '</span>' : nn ? '<span class="yw-cn">NEW</span>' : '') + '</button>'; }).join('');
-              if (ev) body += '<div class="yw-ev">' + ev.icon + ' ' + esc(ev.name) + '<small>Limited items · ends in ' + daysLeft(ev) + ' day' + (daysLeft(ev) === 1 ? '' : 's') + '!</small></div>';
+              if (ev) body += '<div class="yw-ev">' + (evById(ev.id) || { icon: '✨' }).icon + ' ' + esc(ev.name) + '<small>Limited items · ends in ' + daysLeft(ev) + ' day' + (daysLeft(ev) === 1 ? '' : 's') + '!</small></div>';
               else if (soon) body += '<div class="yw-ev">' + soon.icon + ' ' + esc(soon.name) + ' in ' + daysTo(soon) + ' day' + (daysTo(soon) === 1 ? '' : 's') + '!<small>Save your coins! 🪙</small></div>';
               // chạm thẻ = mặc thử ngay (mọi món, kể cả chưa đủ xu); chạm lần nữa = cởi ra
               body += '<div class="yw-grid">' + list.map(function (id) {

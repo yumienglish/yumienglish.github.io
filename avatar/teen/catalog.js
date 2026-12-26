@@ -67,6 +67,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "mh3": {
   "slot": "hair",
+  "end": "2026-12-26",
   "name": "Electric blue hair",
   "src": "shop",
   "rar": "r",
@@ -112,6 +113,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "mt2": {
   "slot": "top",
+  "end": "2026-12-26",
   "name": "Neon hoodie",
   "src": "shop",
   "rar": "r",
@@ -127,6 +129,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "mt3": {
   "slot": "top",
+  "end": "2026-12-26",
   "name": "Varsity jacket",
   "src": "shop",
   "rar": "c",
@@ -157,6 +160,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "mb2": {
   "slot": "bottom",
+  "end": "2026-12-26",
   "name": "Black cargo pants",
   "src": "shop",
   "rar": "c",
@@ -188,6 +192,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "ms2": {
   "slot": "shoes",
+  "end": "2026-12-26",
   "feet": 1287,
   "name": "Neon high-tops",
   "src": "shop",
@@ -219,6 +224,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "mhat1": {
   "slot": "hair",
+  "end": "2026-12-26",
   "name": "Backwards cap",
   "src": "shop",
   "rar": "c",
@@ -234,6 +240,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "mset2": {
   "slot": "set",
+  "end": "2026-12-26",
   "name": "Galaxy idol suit",
   "src": "chest",
   "rar": "x",
@@ -293,6 +300,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fh3": {
   "slot": "hair",
+  "end": "2026-12-26",
   "name": "Pink space buns",
   "src": "shop",
   "rar": "r",
@@ -323,6 +331,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "ft2": {
   "slot": "top",
+  "end": "2026-12-26",
   "name": "Cropped neon hoodie",
   "src": "shop",
   "rar": "r",
@@ -353,6 +362,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fd1": {
   "slot": "dress",
+  "end": "2026-12-26",
   "name": "Pastel pleated dress",
   "src": "shop",
   "rar": "r",
@@ -368,6 +378,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fset1": {
   "slot": "set",
+  "end": "2026-12-26",
   "name": "Esports team kit",
   "src": "shop",
   "rar": "e",
@@ -399,6 +410,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fs2": {
   "slot": "shoes",
+  "end": "2026-12-26",
   "feet": 1327,
   "name": "Pastel platform sneakers",
   "src": "shop",
@@ -415,6 +427,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fhat1": {
   "slot": "hair",
+  "end": "2026-12-26",
   "back": {
    "img": "fhat1-back.webp",
    "x": 338,
@@ -437,6 +450,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fbag1": {
   "slot": "bag",
+  "end": "2026-12-26",
   "name": "Mini backpack",
   "src": "shop",
   "rar": "c",
@@ -452,6 +466,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fhat2": {
   "slot": "hair",
+  "end": "2026-12-26",
   "back": {
    "img": "fhat2-back.webp",
    "x": 338,
@@ -474,6 +489,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fset2": {
   "slot": "set",
+  "end": "2026-12-26",
   "name": "Galaxy idol dress",
   "src": "chest",
   "rar": "x",
@@ -755,7 +771,11 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "rel": "2026-12-01",
   "end": "2026-12-31",
   "ev": "xmas",
-  "imgs": { "f": { "img": "xh2-f.webp" } },
+  "imgs": {
+   "f": {
+    "img": "xh2-f.webp"
+   }
+  },
   "img": "xh2.webp",
   "x": 650,
   "y": 726,
@@ -1071,6 +1091,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "g1": {
   "slot": "glasses",
+  "end": "2026-12-26",
   "name": "Round glasses",
   "src": "shop",
   "rar": "c",
@@ -1097,12 +1118,17 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "hd1": {
   "slot": "hand",
+  "end": "2026-12-26",
   "nohand": 1,
   "name": "Bubble tea",
   "src": "shop",
   "rar": "c",
   "price": 120,
-  "imgs": { "f": { "img": "hd1-f.webp" } },
+  "imgs": {
+   "f": {
+    "img": "hd1-f.webp"
+   }
+  },
   "img": "hd1.webp",
   "x": 693,
   "y": 672,
@@ -1112,6 +1138,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "p1": {
   "slot": "pet",
+  "end": "2026-12-26",
   "name": "Robo-cat",
   "src": "shop",
   "rar": "e",
@@ -1125,6 +1152,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "pa1": {
   "slot": "petacc",
+  "end": "2026-12-26",
   "seat": 1,
   "name": "Glow cushion",
   "src": "shop",
@@ -1139,7 +1167,16 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "w1": {
   "slot": "wings",
-  "imgs": {"f":{"img":"w1-f.webp","x":39.5,"y":225,"w":945,"h":713}},
+  "end": "2026-12-26",
+  "imgs": {
+   "f": {
+    "img": "w1-f.webp",
+    "x": 39.5,
+    "y": 225,
+    "w": 945,
+    "h": 713
+   }
+  },
   "name": "Angel wings",
   "src": "chest",
   "rar": "x",
@@ -1179,6 +1216,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "p2": {
   "slot": "pet",
+  "end": "2026-12-26",
   "name": "Baby dragon",
   "src": "chest",
   "rar": "x",
@@ -1206,6 +1244,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "pa2": {
   "slot": "petacc",
+  "end": "2026-12-26",
   "name": "Star sparkle ring",
   "src": "chest",
   "rar": "x",
@@ -1219,6 +1258,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "mh5": {
   "slot": "hair",
+  "end": "2026-12-26",
   "name": "Beanie & fringe",
   "src": "shop",
   "rar": "r",
@@ -1234,6 +1274,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "mt4": {
   "slot": "top",
+  "end": "2026-12-26",
   "name": "Green puffer jacket",
   "src": "shop",
   "rar": "r",
@@ -1249,6 +1290,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "mb3": {
   "slot": "bottom",
+  "end": "2026-12-26",
   "name": "Dark jeans",
   "src": "shop",
   "rar": "c",
@@ -1264,6 +1306,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "ms3": {
   "slot": "shoes",
+  "end": "2026-12-26",
   "feet": 1267,
   "name": "Hiking boots",
   "src": "shop",
@@ -1280,6 +1323,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fh4": {
   "slot": "hair",
+  "end": "2026-12-26",
   "back": {
    "img": "fh4-back.webp",
    "x": 327,
@@ -1302,6 +1346,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "ft3": {
   "slot": "top",
+  "end": "2026-12-26",
   "name": "Cable-knit sweater",
   "src": "shop",
   "rar": "r",
@@ -1332,6 +1377,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "fs3": {
   "slot": "shoes",
+  "end": "2026-12-26",
   "feet": 1270,
   "name": "Fluffy winter boots",
   "src": "shop",
@@ -1918,7 +1964,15 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "nw": {
   "slot": "wings",
-  "imgs": {"f":{"img":"nw-f.webp","x":41,"y":53,"w":942,"h":1247}},
+  "imgs": {
+   "f": {
+    "img": "nw-f.webp",
+    "x": 41,
+    "y": 53,
+    "w": 942,
+    "h": 1247
+   }
+  },
   "name": "Firework wings",
   "src": "chest",
   "rar": "x",
@@ -2103,5 +2157,77 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "w": 566,
   "h": 1126,
   "thumb": "th-nfset4.webp"
+ },
+ "nmset5": {
+  "slot": "set",
+  "name": "Midnight Velvet Áo Dài",
+  "src": "shop",
+  "rar": "e",
+  "price": 480,
+  "g": "m",
+  "rel": "2027-01-02",
+  "ev": "tet",
+  "end": "2027-02-28",
+  "img": "nmset5.webp",
+  "x": 261,
+  "y": 308,
+  "w": 507,
+  "h": 1049,
+  "thumb": "th-nmset5.webp",
+  "bare": "nmset5-b"
+ },
+ "nfset6": {
+  "slot": "set",
+  "name": "Spring Festival Tứ Thân",
+  "src": "chest",
+  "rar": "x",
+  "price": 0,
+  "g": "f",
+  "rel": "2027-01-02",
+  "ev": "tet",
+  "end": "2027-02-28",
+  "img": "nfset6.webp",
+  "x": 183,
+  "y": 299,
+  "w": 647,
+  "h": 1119,
+  "thumb": "th-nfset6.webp",
+  "bare": "nfset6-b"
+ },
+ "nmset6": {
+  "slot": "set",
+  "name": "Lion Dance Hero",
+  "src": "chest",
+  "rar": "x",
+  "price": 0,
+  "g": "m",
+  "rel": "2027-01-02",
+  "ev": "tet",
+  "end": "2027-02-28",
+  "img": "nmset6.webp",
+  "x": 238,
+  "y": 285,
+  "w": 529,
+  "h": 1145,
+  "thumb": "th-nmset6.webp",
+  "bare": "nmset6-b"
+ },
+ "nfset5": {
+  "slot": "set",
+  "name": "Ruby Velvet Pearl Áo Dài",
+  "src": "shop",
+  "rar": "e",
+  "price": 480,
+  "g": "f",
+  "rel": "2027-01-02",
+  "ev": "tet",
+  "end": "2027-02-28",
+  "img": "nfset5.webp",
+  "x": 272,
+  "y": 301,
+  "w": 473,
+  "h": 1087,
+  "thumb": "th-nfset5.webp",
+  "bare": "nfset5-b"
  }
 } });
