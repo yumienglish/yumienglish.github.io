@@ -793,7 +793,7 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
  },
  "xpa": {
   "slot": "petacc",
-  "seat": 1,
+  "seat": 0.55,
   "name": "Gift box pile",
   "src": "shop",
   "rar": "c",
@@ -816,25 +816,25 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "rar": "c",
   "price": 0,
   "img": "f1.webp",
-  "x": 430,
+  "x": 417,
   "y": 168,
-  "w": 165,
-  "h": 129,
+  "w": 191,
+  "h": 131,
   "imgs": {
    "m": {
     "img": "f1-m.webp",
-    "x": 430,
+    "x": 417,
     "y": 168,
-    "w": 165,
-    "h": 129,
+    "w": 191,
+    "h": 131,
     "thumb": "th-f1-m.webp"
    },
    "f": {
     "img": "f1-f.webp",
-    "x": 430,
+    "x": 417,
     "y": 168,
-    "w": 165,
-    "h": 129,
+    "w": 191,
+    "h": 131,
     "thumb": "th-f1-f.webp"
    }
   },
@@ -847,25 +847,25 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "rar": "c",
   "price": 0,
   "img": "f2.webp",
-  "x": 430,
+  "x": 417,
   "y": 168,
-  "w": 165,
-  "h": 129,
+  "w": 191,
+  "h": 131,
   "imgs": {
    "m": {
     "img": "f2-m.webp",
-    "x": 430,
+    "x": 417,
     "y": 168,
-    "w": 165,
-    "h": 129,
+    "w": 191,
+    "h": 131,
     "thumb": "th-f2-m.webp"
    },
    "f": {
     "img": "f2-f.webp",
-    "x": 430,
+    "x": 417,
     "y": 168,
-    "w": 165,
-    "h": 129,
+    "w": 191,
+    "h": 131,
     "thumb": "th-f2-f.webp"
    }
   },
@@ -878,25 +878,25 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "rar": "r",
   "price": 150,
   "img": "f3.webp",
-  "x": 430,
+  "x": 417,
   "y": 168,
-  "w": 165,
-  "h": 129,
+  "w": 191,
+  "h": 131,
   "imgs": {
    "m": {
     "img": "f3-m.webp",
-    "x": 430,
+    "x": 417,
     "y": 168,
-    "w": 165,
-    "h": 129,
+    "w": 191,
+    "h": 131,
     "thumb": "th-f3-m.webp"
    },
    "f": {
     "img": "f3-f.webp",
-    "x": 430,
+    "x": 417,
     "y": 168,
-    "w": 165,
-    "h": 129,
+    "w": 191,
+    "h": 131,
     "thumb": "th-f3-f.webp"
    }
   },
@@ -1109,10 +1109,10 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "rar": "c",
   "price": 140,
   "img": "g1.webp",
-  "x": 418,
-  "y": 195,
-  "w": 190,
-  "h": 63,
+  "x": 416,
+  "y": 193,
+  "w": 194,
+  "h": 72,
   "thumb": "th-g1.webp"
  },
  "bg1": {
@@ -1417,26 +1417,26 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "imgs": {
    "m": {
     "img": "f4-m.webp",
-    "x": 430,
+    "x": 417,
     "y": 168,
-    "w": 165,
-    "h": 129,
+    "w": 191,
+    "h": 131,
     "thumb": "th-f4-m.webp"
    },
    "f": {
     "img": "f4-f.webp",
-    "x": 430,
+    "x": 417,
     "y": 168,
-    "w": 165,
-    "h": 129,
+    "w": 191,
+    "h": 131,
     "thumb": "th-f4-f.webp"
    }
   },
   "img": "f4-m.webp",
-  "x": 430,
+  "x": 417,
   "y": 168,
-  "w": 165,
-  "h": 129,
+  "w": 191,
+  "h": 131,
   "thumb": "th-f4-m.webp"
  },
  "mh6": {
@@ -1581,8 +1581,8 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "img": "g2.webp",
   "x": 423,
   "y": 207,
-  "w": 176,
-  "h": 42,
+  "w": 175,
+  "h": 43,
   "thumb": "th-g2.webp"
  },
  "hd3": {
@@ -2037,7 +2037,8 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "y": 950,
   "w": 359,
   "h": 470,
-  "thumb": "th-np1.webp"
+  "thumb": "th-np1.webp",
+  "stand": 1
  },
  "np2": {
   "slot": "pet",
@@ -2054,7 +2055,8 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
   "y": 950,
   "w": 387,
   "h": 482,
-  "thumb": "th-np2.webp"
+  "thumb": "th-np2.webp",
+  "stand": 1
  },
  "nmt1": {
   "slot": "top",
@@ -2323,4 +2325,4 @@ YumiAvatar.register('teen', {"shoesUnder":1,"w":1024,"h":1536,"dir":"teen","head
    "h": 159
   }
  }
-} });
+}} );

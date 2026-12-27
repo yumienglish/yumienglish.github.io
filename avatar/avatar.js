@@ -62,7 +62,7 @@
     if (LOADING[style]) return LOADING[style];
     LOADING[style] = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = BASE + style + '/catalog.js?v=' + Math.max(window.YUMI_AV_V || 0, 8);
+      s.src = BASE + style + '/catalog.js?v=' + Math.max(window.YUMI_AV_V || 0, 9);
       s.onload = function () { if (CATS[style]) res(CATS[style]); else { delete LOADING[style]; rej(new Error('catalog')); } };
       s.onerror = function () { delete LOADING[style]; rej(new Error('catalog')); };
       document.head.appendChild(s);
@@ -127,7 +127,11 @@
       if (it && slot === 'shoes' && legs && legs.hem && !legs.tight && it.y < legs.hem - 16) it = Object.assign({}, it, { cutTop: legs.hem - 16, img: it.long || it.img });
       // đệm / bệ ngồi (seat) → nâng thú cưng lên để chân đặt trên mặt đệm (~45% chiều cao đệm tính từ trên)
       var acc = o.petacc && cat.items[o.petacc];
-      if (it && slot === 'pet' && acc && acc.seat) { var lift = (it.y + it.h) - (acc.y + acc.h * 0.45); if (lift > 0) it = Object.assign({}, it, { y: it.y - lift }); }
+      if (it && slot === 'pet' && acc && acc.seat) {
+        var at = acc.y + acc.h * (acc.seat === 1 || !it.stand ? 0.45 : acc.seat);
+        if (it.stand) { var vw = it.w * it.stand, sc = Math.min(1, acc.w * 1.12 / vw); it = Object.assign({}, it, { x: Math.max(0, acc.x + acc.w / 2 - vw * sc / 2), y: it.y + it.h * (1 - sc), w: it.w * sc, h: it.h * sc }); } // stand = thú đứng 4 chân: thu vừa mặt đệm, cả 4 chân đặt trên đệm; số = phần bề ngang ảnh có hình
+        var lift = (it.y + it.h) - at; if (lift > 0) it = Object.assign({}, it, { y: it.y - lift });
+      }
       return it ? variant(it, g) : null; }).filter(Boolean);
   }
   function render(cat, o, opts) {
@@ -144,7 +148,7 @@
   }
   /** HTML nhân vật từ chuỗi outfit (bảng xếp hạng). Danh mục chưa nạp → chỗ trống, nạp xong tự vẽ lại. */
   /* Đầu nhân vật (bảng xếp hạng, trang chủ): ghép các lớp thành 1 ảnh nhỏ 128px rồi nhớ lại → mỗi bạn 1 ảnh nhỏ thay vì 5–8 lớp ảnh lớn. */
-  var HEAD_PX = 128, HEAD_VER = 'h18', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
+  var HEAD_PX = 128, HEAD_VER = 'h19', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
   var canHead = (function () { try { var c = document.createElement('canvas'); return !!(c.getContext && c.getContext('2d')); } catch (_) { return false; } })();
   function headStore() { try { return JSON.parse(localStorage.getItem(HKEY)) || {}; } catch (_) { return {}; } }
   function headGet(k) {

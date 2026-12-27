@@ -532,7 +532,8 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
   "y": 542,
   "w": 502,
   "h": 330,
-  "thumb": "th-kw1.webp"
+  "thumb": "th-kw1.webp",
+  "overHair": 1
  },
  "kw2": {
   "slot": "wings",
@@ -594,10 +595,10 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
   "g": "",
   "rel": "",
   "img": "kg1.webp",
-  "x": 297,
-  "y": 297,
-  "w": 431,
-  "h": 177,
+  "x": 290,
+  "y": 300,
+  "w": 435,
+  "h": 170,
   "thumb": "th-kg1.webp"
  },
  "kxmh": {
@@ -866,7 +867,7 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
  },
  "kxpa": {
   "slot": "petacc",
-  "seat": 1,
+  "seat": 0.5,
   "name": "Gift box pile",
   "src": "shop",
   "rar": "c",
@@ -891,26 +892,26 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
   "imgs": {
    "m": {
     "img": "kf1-m.webp",
-    "x": 337,
-    "y": 282,
-    "w": 351,
-    "h": 237,
+    "x": 304,
+    "y": 238,
+    "w": 408,
+    "h": 283,
     "thumb": "th-kf1-m.webp"
    },
    "f": {
     "img": "kf1-f.webp",
-    "x": 337,
-    "y": 282,
-    "w": 351,
-    "h": 237,
+    "x": 304,
+    "y": 238,
+    "w": 408,
+    "h": 283,
     "thumb": "th-kf1-f.webp"
    }
   },
   "img": "kf1-m.webp",
-  "x": 337,
-  "y": 282,
-  "w": 351,
-  "h": 237,
+  "x": 304,
+  "y": 238,
+  "w": 408,
+  "h": 283,
   "thumb": "th-kf1-m.webp"
  },
  "kf2": {
@@ -922,26 +923,26 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
   "imgs": {
    "m": {
     "img": "kf2-m.webp",
-    "x": 337,
-    "y": 282,
-    "w": 351,
-    "h": 237,
+    "x": 304,
+    "y": 238,
+    "w": 408,
+    "h": 283,
     "thumb": "th-kf2-m.webp"
    },
    "f": {
     "img": "kf2-f.webp",
-    "x": 337,
-    "y": 282,
-    "w": 351,
-    "h": 237,
+    "x": 304,
+    "y": 238,
+    "w": 408,
+    "h": 283,
     "thumb": "th-kf2-f.webp"
    }
   },
   "img": "kf2-m.webp",
-  "x": 337,
-  "y": 282,
-  "w": 351,
-  "h": 237,
+  "x": 304,
+  "y": 238,
+  "w": 408,
+  "h": 283,
   "thumb": "th-kf2-m.webp"
  },
  "kf3": {
@@ -953,26 +954,26 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
   "imgs": {
    "m": {
     "img": "kf3-m.webp",
-    "x": 337,
-    "y": 282,
-    "w": 351,
-    "h": 237,
+    "x": 304,
+    "y": 238,
+    "w": 408,
+    "h": 283,
     "thumb": "th-kf3-m.webp"
    },
    "f": {
     "img": "kf3-f.webp",
-    "x": 337,
-    "y": 282,
-    "w": 351,
-    "h": 237,
+    "x": 304,
+    "y": 238,
+    "w": 408,
+    "h": 283,
     "thumb": "th-kf3-f.webp"
    }
   },
   "img": "kf3-m.webp",
-  "x": 337,
-  "y": 282,
-  "w": 351,
-  "h": 237,
+  "x": 304,
+  "y": 238,
+  "w": 408,
+  "h": 283,
   "thumb": "th-kf3-m.webp"
  },
  "kmh5": {
@@ -1116,26 +1117,26 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
   "imgs": {
    "m": {
     "img": "kf4-m.webp",
-    "x": 337,
-    "y": 282,
-    "w": 351,
-    "h": 237,
+    "x": 304,
+    "y": 238,
+    "w": 408,
+    "h": 283,
     "thumb": "th-kf4-m.webp"
    },
    "f": {
     "img": "kf4-f.webp",
-    "x": 337,
-    "y": 282,
-    "w": 351,
-    "h": 237,
+    "x": 304,
+    "y": 238,
+    "w": 408,
+    "h": 283,
     "thumb": "th-kf4-f.webp"
    }
   },
   "img": "kf4-m.webp",
-  "x": 337,
-  "y": 282,
-  "w": 351,
-  "h": 237,
+  "x": 304,
+  "y": 238,
+  "w": 408,
+  "h": 283,
   "thumb": "th-kf4-m.webp"
  },
  "kmh6": {
@@ -1272,10 +1273,10 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
   "g": "",
   "rel": "2026-12-05",
   "img": "kg2.webp",
-  "x": 300,
-  "y": 324,
-  "w": 412,
-  "h": 152,
+  "x": 279.4,
+  "y": 309.4,
+  "w": 453.2,
+  "h": 167.2,
   "thumb": "th-kg2.webp"
  },
  "kh3": {
@@ -1533,7 +1534,8 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
   "y": 1013,
   "w": 324,
   "h": 461,
-  "thumb": "th-knp1.webp"
+  "thumb": "th-knp1.webp",
+  "stand": 1
  },
  "knp2": {
   "slot": "pet",
@@ -1550,7 +1552,8 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
   "y": 1019,
   "w": 355,
   "h": 441,
-  "thumb": "th-knp2.webp"
+  "thumb": "th-knp2.webp",
+  "stand": 1
  },
  "knmt1": {
   "slot": "top",
@@ -1778,4 +1781,4 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
   "bare": "knfset5-b",
   "hem": 1412
  }
-} });
+}} );

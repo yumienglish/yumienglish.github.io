@@ -555,10 +555,10 @@ YumiAvatar.register('a1', {"shoesUnder":1,"w":1024,"h":1536,"dir":"a1","head":{"
   "g": "",
   "rel": "",
   "img": "ag1.webp",
-  "x": 260,
-  "y": 370,
-  "w": 504,
-  "h": 190,
+  "x": 249,
+  "y": 352,
+  "w": 520,
+  "h": 192,
   "thumb": "th-ag1.webp"
  },
  "abag1": {
@@ -594,26 +594,26 @@ YumiAvatar.register('a1', {"shoesUnder":1,"w":1024,"h":1536,"dir":"a1","head":{"
   "imgs": {
    "m": {
     "img": "af1-m.webp",
-    "x": 302,
-    "y": 300,
-    "w": 421,
-    "h": 331,
+    "x": 274,
+    "y": 292,
+    "w": 476,
+    "h": 341,
     "thumb": "th-af1-m.webp"
    },
    "f": {
     "img": "af1-f.webp",
-    "x": 302,
-    "y": 300,
-    "w": 421,
-    "h": 331,
+    "x": 274,
+    "y": 292,
+    "w": 476,
+    "h": 341,
     "thumb": "th-af1-f.webp"
    }
   },
   "img": "af1-m.webp",
-  "x": 302,
-  "y": 300,
-  "w": 421,
-  "h": 331,
+  "x": 274,
+  "y": 292,
+  "w": 476,
+  "h": 341,
   "thumb": "th-af1-m.webp"
  },
  "af2": {
@@ -625,26 +625,26 @@ YumiAvatar.register('a1', {"shoesUnder":1,"w":1024,"h":1536,"dir":"a1","head":{"
   "imgs": {
    "m": {
     "img": "af2-m.webp",
-    "x": 302,
-    "y": 300,
-    "w": 421,
-    "h": 331,
+    "x": 274,
+    "y": 292,
+    "w": 476,
+    "h": 341,
     "thumb": "th-af2-m.webp"
    },
    "f": {
     "img": "af2-f.webp",
-    "x": 302,
-    "y": 300,
-    "w": 421,
-    "h": 331,
+    "x": 274,
+    "y": 292,
+    "w": 476,
+    "h": 341,
     "thumb": "th-af2-f.webp"
    }
   },
   "img": "af2-m.webp",
-  "x": 302,
-  "y": 300,
-  "w": 421,
-  "h": 331,
+  "x": 274,
+  "y": 292,
+  "w": 476,
+  "h": 341,
   "thumb": "th-af2-m.webp"
  },
  "af3": {
@@ -656,26 +656,26 @@ YumiAvatar.register('a1', {"shoesUnder":1,"w":1024,"h":1536,"dir":"a1","head":{"
   "imgs": {
    "m": {
     "img": "af3-m.webp",
-    "x": 302,
-    "y": 300,
-    "w": 421,
-    "h": 331,
+    "x": 274,
+    "y": 292,
+    "w": 476,
+    "h": 341,
     "thumb": "th-af3-m.webp"
    },
    "f": {
     "img": "af3-f.webp",
-    "x": 302,
-    "y": 300,
-    "w": 421,
-    "h": 331,
+    "x": 274,
+    "y": 292,
+    "w": 476,
+    "h": 341,
     "thumb": "th-af3-f.webp"
    }
   },
   "img": "af3-m.webp",
-  "x": 302,
-  "y": 300,
-  "w": 421,
-  "h": 331,
+  "x": 274,
+  "y": 292,
+  "w": 476,
+  "h": 341,
   "thumb": "th-af3-m.webp"
  },
  "amh4": {
@@ -822,26 +822,26 @@ YumiAvatar.register('a1', {"shoesUnder":1,"w":1024,"h":1536,"dir":"a1","head":{"
   "imgs": {
    "m": {
     "img": "af4-m.webp",
-    "x": 302,
-    "y": 300,
-    "w": 421,
-    "h": 331,
+    "x": 274,
+    "y": 292,
+    "w": 476,
+    "h": 341,
     "thumb": "th-af4-m.webp"
    },
    "f": {
     "img": "af4-f.webp",
-    "x": 302,
-    "y": 300,
-    "w": 421,
-    "h": 331,
+    "x": 274,
+    "y": 292,
+    "w": 476,
+    "h": 341,
     "thumb": "th-af4-f.webp"
    }
   },
   "img": "af4-m.webp",
-  "x": 302,
-  "y": 300,
-  "w": 421,
-  "h": 331,
+  "x": 274,
+  "y": 292,
+  "w": 476,
+  "h": 341,
   "thumb": "th-af4-m.webp"
  },
  "amh5": {
@@ -977,10 +977,10 @@ YumiAvatar.register('a1', {"shoesUnder":1,"w":1024,"h":1536,"dir":"a1","head":{"
   "g": "",
   "rel": "2026-12-05",
   "img": "ag2.webp",
-  "x": 252,
-  "y": 377,
-  "w": 506,
-  "h": 172,
+  "x": 239.3,
+  "y": 365.7,
+  "w": 531.3,
+  "h": 180.6,
   "thumb": "th-ag2.webp"
  },
  "ah3": {
@@ -1238,7 +1238,8 @@ YumiAvatar.register('a1', {"shoesUnder":1,"w":1024,"h":1536,"dir":"a1","head":{"
   "y": 1029,
   "w": 339,
   "h": 421,
-  "thumb": "th-anp1.webp"
+  "thumb": "th-anp1.webp",
+  "stand": 1
  },
  "anp2": {
   "slot": "pet",
@@ -1255,7 +1256,8 @@ YumiAvatar.register('a1', {"shoesUnder":1,"w":1024,"h":1536,"dir":"a1","head":{"
   "y": 950,
   "w": 482,
   "h": 497,
-  "thumb": "th-anp2.webp"
+  "thumb": "th-anp2.webp",
+  "stand": 0.6822429906542057
  },
  "anmt1": {
   "slot": "top",
@@ -1483,4 +1485,4 @@ YumiAvatar.register('a1', {"shoesUnder":1,"w":1024,"h":1536,"dir":"a1","head":{"
   "bare": "anfset6-b",
   "hem": 1395
  }
-} });
+}} );
