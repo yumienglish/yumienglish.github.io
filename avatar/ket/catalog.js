@@ -532,8 +532,7 @@ YumiAvatar.register('ket', {"shoesUnder":1,"w":1024,"h":1536,"dir":"ket","head":
   "y": 542,
   "w": 502,
   "h": 330,
-  "thumb": "th-kw1.webp",
-  "overHair": 1
+  "thumb": "th-kw1.webp"
  },
  "kw2": {
   "slot": "wings",
