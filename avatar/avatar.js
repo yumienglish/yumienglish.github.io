@@ -44,7 +44,7 @@
   // Sự kiện (khớp AV_EVENTS trong Code.gs): đồ giới hạn thời gian
   // ltd = biểu tượng nhãn 'Limited' trên món; chest = dòng giới thiệu đồ sự kiện trong rương
   var EVENTS = [{ id: 'xmas', icon: '🎄', ltd: '❄️', name: 'Christmas Event', start: '2026-12-01', end: '2026-12-31', chest: 'Christmas items inside!', chestSub: 'Snow Queen, Ice Prince, snowflake wings…' },
-    { id: 'tet', icon: '🧧', ltd: '🧧', name: 'Tết Event', start: '2027-01-02', end: '2027-02-28', chest: 'Tết items inside!', chestSub: 'Lion Dance Hero, Spring Festival tứ thân, Koi & Lotus Fairy, firework wings…' }];
+    { id: 'tet', icon: '🧧', ltd: '🧧', name: 'Tết Event', start: '2027-01-02', end: '2027-02-28', chest: 'Tết items inside!', chestSub: 'Lion Dance Hero, Pastel Bow Áo Dài, Young General ponytail, firework wings…' }];
   var evById = function (id) { return EVENTS.filter(function (e) { return e.id === id; })[0] || null; };
   var todayStr = function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
   var eventNow = function () { var t = todayStr(); return EVENTS.filter(function (e) { return e.start <= t && e.end >= t; })[0] || null; };
@@ -62,7 +62,7 @@
     if (LOADING[style]) return LOADING[style];
     LOADING[style] = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = BASE + style + '/catalog.js?v=' + Math.max(window.YUMI_AV_V || 0, 7);
+      s.src = BASE + style + '/catalog.js?v=' + Math.max(window.YUMI_AV_V || 0, 8);
       s.onload = function () { if (CATS[style]) res(CATS[style]); else { delete LOADING[style]; rej(new Error('catalog')); } };
       s.onerror = function () { delete LOADING[style]; rej(new Error('catalog')); };
       document.head.appendChild(s);
@@ -109,6 +109,11 @@
     // cat.shoesUnder (teen): giày vẽ dưới quần → ống quần phủ cổ giày
     if (cat.shoesUnder) { order = order.filter(function (s) { return s !== 'shoes'; }); order.splice(order.indexOf('bottom'), 0, 'shoes'); }
     if (setIt && setIt.shoesOver) { order = order.filter(function (s) { return s !== 'shoes'; }); order.splice(order.indexOf('set') + 1, 0, 'shoes'); }
+    // hem = dòng y gấu quần dài → phần giày / cổ bốt nằm trên gấu được giấu trong ống quần; long = ảnh bốt không quả bông, dùng khi mặc quần dài; tight = legging bó → bốt mang ra ngoài (Mai 27/12)
+    var legs = setIt || (o.dress && cat.items[o.dress]) || (o.bottom && cat.items[o.bottom]), boot = o.shoes && cat.items[o.shoes];
+    if (legs && legs.tight && boot && boot.y < legs.hem - 40 && !legs.ownShoes) { order = order.filter(function (s) { return s !== 'shoes'; }); order.splice(order.indexOf(legs.slot) + 1, 0, 'shoes'); }
+    if (setIt && setIt.hairUp) { order = order.filter(function (s) { return s !== 'hairback'; }); order.splice(order.indexOf('set') + 1, 0, 'hairback'); } // hairUp = bộ có mũ trùm: tóc dài phủ ra trước mũ
+    var bareIt = [setIt, o.top && !setIt && cat.items[o.top]].filter(function (x) { return x && x.bare; })[0];
     // giày có feet = dòng y (khung gốc) mà từ đó trở xuống giày phủ kín cổ chân → ẩn bàn chân trần của thân dưới dòng này (hết lòi ngón / mép bàn chân)
     var shoeIt = o.shoes && cat.items[o.shoes] && !(setIt && setIt.ownShoes) ? cat.items[o.shoes] : null;
     if (!shoeIt && setIt && setIt.ownShoes && setIt.feet) shoeIt = setIt; // bộ có giày riêng + feet (VD Snow Queen KET) → ẩn gót/ngón chân thân lòi ra ngoài giày của bộ (Linh 22/12)
@@ -117,8 +122,9 @@
       var it = o[slot] && cat.items[o[slot]];
       if (slot === 'shoes' && setIt && setIt.ownShoes) return null;
       if (it && slot === 'body' && held && held.nohand && it.nohand) it = Object.assign({}, it, { img: it.nohand });
-      if (it && slot === 'body' && setIt && setIt.bare && it.g === setIt.g) it = Object.assign({}, it, { img: setIt.bare + (held && held.nohand && it.nohand ? '-nh' : '') + '.webp' }); // bộ có thân riêng (Tết 2027): chỉ vẽ phần da thấy được → không lộ áo phông / vai / tay thân
+      if (it && slot === 'body' && bareIt && it.g === bareIt.g) it = Object.assign({}, it, { img: bareIt.bare + (held && held.nohand && it.nohand ? '-nh' : '') + '.webp' }); // bộ / áo có thân riêng (Tết 2027): chỉ vẽ phần da thấy được → không lộ áo phông / vai / tay thân
       if (it && slot === 'body' && shoeIt && shoeIt.feet) it = Object.assign({}, it, { cutY: shoeIt.feet });
+      if (it && slot === 'shoes' && legs && legs.hem && !legs.tight && it.y < legs.hem - 16) it = Object.assign({}, it, { cutTop: legs.hem - 16, img: it.long || it.img });
       // đệm / bệ ngồi (seat) → nâng thú cưng lên để chân đặt trên mặt đệm (~45% chiều cao đệm tính từ trên)
       var acc = o.petacc && cat.items[o.petacc];
       if (it && slot === 'pet' && acc && acc.seat) { var lift = (it.y + it.h) - (acc.y + acc.h * 0.45); if (lift > 0) it = Object.assign({}, it, { y: it.y - lift }); }
@@ -130,6 +136,7 @@
     var layers = layersOf(cat, o).map(function (it) {
       // cutY: chỉ giữ phần ảnh phía trên dòng cutY (bàn chân trần nằm dưới giày)
       var mk = it.cutY ? (function (p) { var g = 'linear-gradient(to bottom,#000 ' + p + '%,transparent ' + p + '%)'; return ';-webkit-mask-image:' + g + ';mask-image:' + g; })(((it.cutY - it.y) / it.h * 100).toFixed(2)) : '';
+      if (it.cutTop) mk = (function (c) { return ';-webkit-clip-path:' + c + ';clip-path:' + c; })('inset(' + ((it.cutTop - it.y) / it.h * 100).toFixed(2) + '% 0 0 0)'); // giấu phần trên gấu quần
       return '<img alt="" draggable="false" src="' + esc(BASE + cat.dir + '/' + it.img) + '" style="position:absolute;left:' + ((it.x - box.x) / box.w * 100) + '%;top:' +
         ((it.y - box.y) / box.h * 100) + '%;width:' + (it.w / box.w * 100) + '%;height:' + (it.h / box.h * 100) + '%' + mk + '">';
     }).join('');
@@ -137,7 +144,7 @@
   }
   /** HTML nhân vật từ chuỗi outfit (bảng xếp hạng). Danh mục chưa nạp → chỗ trống, nạp xong tự vẽ lại. */
   /* Đầu nhân vật (bảng xếp hạng, trang chủ): ghép các lớp thành 1 ảnh nhỏ 128px rồi nhớ lại → mỗi bạn 1 ảnh nhỏ thay vì 5–8 lớp ảnh lớn. */
-  var HEAD_PX = 128, HEAD_VER = 'h17', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
+  var HEAD_PX = 128, HEAD_VER = 'h18', HKEY = 'yumi-heads', HMAX = 60, HMEM = {}, HPEND = {}, IMGS = {};
   var canHead = (function () { try { var c = document.createElement('canvas'); return !!(c.getContext && c.getContext('2d')); } catch (_) { return false; } })();
   function headStore() { try { return JSON.parse(localStorage.getItem(HKEY)) || {}; } catch (_) { return {}; } }
   function headGet(k) {
