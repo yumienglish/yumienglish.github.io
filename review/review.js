@@ -7,6 +7,7 @@
 (function () {
   'use strict';
   if (window.YumiReview) return;
+  var HIDDEN = true; // cô 28/12/2026: ẩn nút 🔁 Review ở mọi trang (cả tháng chỉ 3 em bấm). Mở lại = false
   var A = function () { return window.YumiAuth; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var CK = function () { var m = A() && A().me(); return 'yumi-review-' + (m && m.user); };
@@ -141,6 +142,7 @@
   }
   /** Gắn nút Review ngay trước nút Wardrobe (gọi từ avatar.js). */
   function attachNear(wb, opts) {
+    if (HIDDEN) return;
     setTimeout(function () {
       var row = wb && wb.parentNode; if (!row || !A() || !A().token()) return;
       if (row.querySelector('[data-yr-btn]')) return;
