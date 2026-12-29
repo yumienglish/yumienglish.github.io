@@ -1,0 +1,50 @@
+/* 🖍️ Sửa bài trên lớp (?sua=) cho KET, PET, B2 First – đi kèm sua.js. Màn chiếu gọn: chỉ đề + audio + hình. */
+:root{--sz:1;--simg:60vh}
+body.sua .hero,body.sua #back,body.sua #bar,body.sua #topbar,body.sua #summaryBox,body.sua #whoBar,body.sua #start,body.sua .guide,body.sua .gramcard,body.sua .gram,body.sua h2.part,
+body.sua section.card.ex:not(.sua-sec),body.sua .sua-hide,body.sua .ex-head,body.sua .buddy,body.sua .aiimg,body.sua .how-vi,body.sua .vsub,body.sua .how .tr,body.sua .fix,body.sua .again,
+body.sua .sol,body.sua .ex .tip,body.sua .tk,body.sua .recbox,body.sua .cnt,body.sua .bank-h,body.sua .words,body.sua .xwfx,body.sua .mtgh,body.sua .tswipe,body.sua footer,body.sua .foot{display:none!important}
+body.sua main{margin:0 auto!important;max-width:none;padding:0 14px 14px}
+body.sua section.card.ex{margin:0;padding:10px 16px;min-height:0;scroll-margin:0}
+body.sua .how{margin:0 0 6px;font-weight:700;opacity:.85}
+body.sua .it,body.sua .qi{border-bottom:none}
+body.sua .listen{position:static!important;box-shadow:none!important;padding:2px 0!important;margin:0 0 4px!important}
+body.sua .listen audio{height:36px}
+/* thanh nút trên cùng */
+#suabar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;padding:8px 14px;margin:0 0 10px;background:#16203f;color:#fff;font-family:inherit}
+#suabar .sua-n{flex:1;min-width:0;font-size:24px;font-weight:800;white-space:nowrap}
+#suabar .sb{font:inherit;font-size:21px;font-weight:800;line-height:1.2;border:0;border-radius:12px;padding:9px 18px;cursor:pointer;color:#16203f;background:#dfe7ff}
+#suabar .sb:disabled{opacity:.3;cursor:default}
+#suabar .sb.org{background:#ffb545}#suabar .sb.grn{background:#6fe3a1}
+#suabar .sdone{font-size:22px;color:#9df0c0;white-space:nowrap}
+@media (max-width:760px){#suabar{flex-wrap:wrap;gap:6px;padding:7px 10px}#suabar .sua-n{flex:1 1 40%;font-size:18px}#suabar .sb{font-size:16px;padding:8px 12px}}
+/* ô chưa mở đáp án: để màu thường, không tô đỏ */
+body.sua input.txt.bad,body.sua textarea.txt.bad,body.sua .slot.bad{background:rgba(120,140,190,.16);border-color:#8fa0c8;color:inherit}
+body.sua .qi.bad,body.sua .qi.bad:not(.ok){background:transparent;border-color:rgba(120,140,190,.4)}
+/* KET: lựa chọn đúng sau khi mở đáp án → xanh rõ */
+body.sua .qi.ok .pk.on,body.sua .qi.ok .cb.on,body.sua .qi.ok .tf.on,body.sua .pqi.ok .cb.on{background:#23a35c;border-color:#1b8449;color:#fff;opacity:1}
+body.sua .qi.ok .pk.on .pkl,body.sua .qi.ok .pk.on .pkt{color:#fff}
+body.sua .xw .xwr.sua-cur{background:rgba(255,181,69,.18)}
+/* câu đang sửa trong khối nhiều câu */
+body.sua .sua-gap,body.sua .pqi.sua-cur,body.sua .xwr.sua-cur{outline:3px solid #ffb545;outline-offset:3px;border-radius:9px}
+body.sua .pqi.sua-cur{outline-offset:1px}
+body.sua .qi.sua-cur.dlg,body.sua .lr.sua-cur{outline:3px solid #ffb545;outline-offset:2px;border-radius:12px}
+body.sua .sua-no{background:#ffe3e5!important;border-color:#e5484d!important;color:#b4232a!important;text-decoration:line-through}
+/* hình: chiếm phần còn trống của màn hình (--simg đặt trong sua.js, chia cho độ phóng) */
+@media (min-width:1200px){
+  body.sua .picgrid{display:block}body.sua .pc{max-width:none;display:flex;align-items:center;gap:20px;justify-content:center}
+  body.sua .pc img,body.sua .it.haspic .itpic,body.sua .eximg,body.sua .pkpic,body.sua .rtext>img{width:auto!important;height:auto!important;max-width:58vw;max-width:calc(58vw / var(--sz));max-height:calc(var(--simg) / var(--sz));object-fit:contain}
+  body.sua .lg{grid-template-columns:auto minmax(0,1fr)}
+  body.sua .lg>img{width:auto;max-width:calc(56vw / var(--sz));max-height:calc(var(--simg) / var(--sz))}
+  body.sua .plg{display:block}body.sua .plg .qi{max-width:none}body.sua .plg .plc{display:flex;align-items:center;gap:20px;justify-content:center}
+  body.sua .plc img{width:auto;max-width:calc(45vw / var(--sz));max-height:calc(var(--simg) / var(--sz))}
+  body.sua .people{display:block}body.sua .person{max-width:none}
+  body.sua .person .ph img{width:auto;max-height:calc(var(--simg) / var(--sz))}
+  body.sua .pko:not(.lt):not(.nl) .pk img{width:auto;max-width:calc(26vw / var(--sz));max-height:calc(var(--simg) / var(--sz))}
+  body.sua .split .sp-text{max-height:calc((100vh - 110px) / var(--sz));top:0}
+  body.sua .split .sp-q{max-height:none}
+  body.sua .rd2 .rdt{position:static;max-height:calc((100vh - 170px) / var(--sz));overflow:auto}
+  body.sua .mt2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}body.sua .mt2 .mtg{position:static;max-height:none}body.sua .mt2 .gal{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.sua section.ex:has(.xw){display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:4px 16px;align-items:start}body.sua section.ex:has(.xw)>*{grid-column:1/-1}
+  body.sua section.ex:has(.xw)>.xw{grid-column:1;grid-row:3}body.sua section.ex:has(.xw)>.xwp{grid-column:2;grid-row:3;display:block}body.sua .xwp img{width:100%;height:auto;margin:0 0 6px}
+  body.sua .dz-side{position:static;max-height:none}
+}
