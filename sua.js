@@ -73,6 +73,32 @@
   const seenStep = s => s.keys.every(k => seen.has(k));
   const audioOf = s => $('audio', s.el) || $('.listen audio', s.sec);
 
+  /* ---------- ▶ Listen: phát đúng đoạn của câu (sua-cue.js: {'track|id bài': {số câu: [giây đầu, giây cuối]}}) ---------- */
+  function cueOf(s){
+    const c = (window.SUA_CUE || {})[s.e.track + '|' + s.e.id]; if (!c || audioOf(s) !== $('.listen audio', s.sec)) return null;
+    const r = s.keys.map(k => { const l = k.slice(s.e.id.length + 1); return c[l] || c[parseInt(l)]; }).filter(Boolean); // 1a, 1b = cùng câu 1
+    return r.length ? [Math.min(...r.map(x => x[0])), Math.max(...r.map(x => x[1]))] : null;
+  }
+  let seg = null; // đoạn đang phát: {a, c, i}
+  setInterval(() => {
+    if (!seg || seg.over || seg.a.paused || seg.a.seeking) return;
+    const t = seg.a.currentTime, [x, y] = seg.c;
+    if (t < x - 1 || t > y + 1) seg = null; // cô tự kéo thanh nghe ra ngoài đoạn → phát bình thường
+    else if (t >= y){ seg.a.pause(); seg.over = true; }
+  }, 60);
+  function listen(s, a){
+    if (!a.paused){ a.pause(); return; }
+    const c = cueOf(s); if (!c){ seg = null; a.play().catch(() => {}); return; }
+    const cont = seg && seg.a === a && seg.i === at && !seg.over && a.currentTime > c[0] && a.currentTime < c[1]; // dừng giữa đoạn → nghe tiếp
+    seg = { a, c, i: at };
+    const go = () => { if (!cont) a.currentTime = c[0]; a.play().catch(() => {}); };
+    if (a.readyState >= 1) go(); else { a.addEventListener('loadedmetadata', go, { once: true }); a.load(); }
+  }
+  function back5(a){ // lùi 5 giây (trong đoạn thì không lùi quá đầu đoạn), đã dừng ở cuối đoạn thì phát lại 5 giây cuối
+    const c = seg && seg.a === a && seg.i === at ? seg.c : null;
+    a.currentTime = Math.max(c ? c[0] : 0, a.currentTime - 5); if (seg && seg.over){ seg.over = false; a.play().catch(() => {}); }
+  }
+
   function show(i, scroll = true){
     at = Math.max(0, Math.min(steps.length - 1, i));
     const s = steps[at];
@@ -95,9 +121,9 @@
       ${!done ? '<button type="button" class="sb org" id="suaA">👁 Answer</button>' : last ? '<b class="sdone">🎉 All done!</b>' : '<button type="button" class="sb grn" id="suaN">Next question ▶</button>'}`;
     const on = (q, f) => { const x = $(q); if (x) x.onclick = f; };
     on('#suaB', () => { hush(); show(at - 1); }); on('#suaN', () => { hush(); show(at + 1); }); on('#suaA', reveal);
-    on('#suaP', () => { if (a.paused) a.play().catch(() => {}); else a.pause(); }); on('#suaR', () => { a.currentTime = Math.max(0, a.currentTime - 5); });
+    on('#suaP', () => listen(s, a)); on('#suaR', () => back5(a));
   }
-  const hush = () => $$('audio').forEach(a => a.pause());
+  const hush = () => { seg = null; $$('audio').forEach(a => a.pause()); };
   function reveal(){
     const s = steps[at]; if (seenStep(s)) return;
     const wrong = []; // lựa chọn em vừa bấm thử mà sai → tô đỏ
@@ -159,7 +185,8 @@
     });
     show(0);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    window.SUA_T = { get steps(){ return steps; }, get at(){ return at; }, show, reveal, pickKeys, seen, seenStep }; // cho bài kiểm tự động
+    window.SUA_T = { get steps(){ return steps; }, get at(){ return at; }, get seg(){ return seg; }, cueOf, show, reveal, pickKeys, seen, seenStep }; // cho bài kiểm tự động
   }
-  start();
+  // giờ từng câu trong bài nghe: tải xong mới dựng (không tải được thì ▶ Listen phát cả bài)
+  const js = document.createElement('script'); js.src = '/sua-cue.js?v=1'; js.onload = js.onerror = start; document.body.appendChild(js);
 })();
