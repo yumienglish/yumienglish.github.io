@@ -23,27 +23,39 @@
   function stop() { A.onended = A.onerror = null; A.pause(); }
   /* ---- xáo cố định theo câu (mở lại không đổi chỗ) ---- */
   function mix(a, seed) { var x = 7; for (var i = 0; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) >>> 0; a = a.slice(); for (i = a.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) >>> 0; var j = (x >>> 8) % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  var env = function (cls, n) { return '<span class="env ' + cls + '"><i></i><b>' + n + '</b></span>'; };
+  var ui = function (f) { return '/tet/ui/' + f + '.webp'; }, env = function (cls, n) { return '<span class="env ' + cls + '"><img src="' + ui(cls === 'done' ? 'open' : 'env' + n) + '" alt="">' + '</span>'; };
+  /* ---- chống bấm bừa (cô 1/1/2027): SAI mà bấm quá nhanh = đoán. 2 lần → nghỉ 10 giây; 6 lần → làm lại bao từ đầu. Vòng sửa lỗi: phải TỰ đúng mới hết câu, xem đáp án rồi thì câu đó quay lại. */
+  var REST = 10, MAXFAST = 6;
+  function quick(q) { return Date.now() - R.u < ({ tap: 900, pic: 900, gap: 1500 }[q.t] || (q.t === 'order' ? 500 * q.s.split(' ').length : 350 * label(q.w).length)); }
+  var tries = function (q) { return !R.again ? 3 : q.t === 'pic' || q.t === 'gap' ? 1 : 2; };
+  function slow() {
+    var me = R, back = S.fast >= MAXFAST, d = document.createElement('div'), n = REST; stop(); d.className = 'slow';
+    d.innerHTML = '<section class="card mid"><img class="goat" src="' + ui('goat') + '" alt=""><h2>' + (back ? 'Too many guesses!' : 'Slow down!') + '</h2><p>' + (back ? 'Let’s start this envelope again. Listen first, then choose.' : 'Listen first. Look at all the choices. Then tap.') + '</p><p class="vn">' + (back ? 'Em bấm đoán nhiều quá, làm lại bao này từ đầu nha.' : 'Từ từ nha, nghe kỹ rồi hãy chọn.') + '</p><button class="btn" id="rdy" disabled>' + n + '</button></section>';
+    app.appendChild(d); var b = $('#rdy'), t = setInterval(function () { if (!b.isConnected) return clearInterval(t); if (--n > 0) { b.textContent = n; return; } clearInterval(t); b.disabled = false; b.textContent = back ? 'Start again' : 'I’m ready'; }, 1000);
+    b.onclick = function () { d.remove(); if (back) { var k = (S.re || 0) + 1, f = (S.fsum || 0) + S.fast, at = S.at, old = S.old; S = fresh(); S.re = k; S.fsum = f; S.at = at; S.old = old; save(P.n, S); return next(); } if (R === me) show(me.q, me.i, me.again, me.wrong); };
+  }
+  function fresh() { return { i: 0, q: P.qs.map(function () { return { w: [], s: 0 }; }), again: null, fast: 0, at: new Date().toISOString(), old: null }; }
 
   /* ================= các bao lì xì ================= */
   function home() {
     stop(); document.body.className = 'home';
     var st = T.packs.map(function (p) { return load(p.n) || {}; }), nd = st.filter(function (s) { return s.done; }).length;
-    app.innerHTML = '<section class="hero"><h1>Tết Lucky Money</h1><p>Open ' + T.packs.length + ' envelopes. Every envelope you finish = <b>more lucky money</b> from your teacher after Tết.</p>' +
-      '<p class="vn">Mỗi bao khoảng 10 phút. Làm lúc nào cũng được, tới hết 14/2.</p></section><div class="packs">' + T.packs.map(function (p, i) {
+    app.innerHTML = petals() + '<section class="hero"><img class="goat" src="' + ui('goat') + '" alt=""><div><h1><span>Tết Lucky Money</span></h1><p>Open ' + T.packs.length + ' envelopes. Every envelope you finish = <b>more lucky money</b> from your teacher after Tết.</p>' +
+      '<p class="vn">Mỗi bao khoảng 10 phút. Làm lúc nào cũng được, tới hết 14/2.</p></div></section><div class="packs">' + T.packs.map(function (p, i) {
         var s = st[i], o = opened(p), c = s.done ? 'done' : !o ? 'lock' : over() ? 'lock' : 'open';
-        return '<button class="pack ' + c + '" data-n="' + p.n + '"' + (c === 'lock' ? ' disabled' : '') + '>' + env(c, p.n) + '<b>' + esc(p.title) + '</b><small>' + (s.done ? '✓ Done · ' + s.first + '/' + p.qs.length + ' first try' : c === 'lock' ? (over() && o ? 'Finished' : 'Opens ' + dm(p.open)) : s.i ? 'Go on · ' + (s.i) + '/' + p.qs.length : 'Open me') + '</small></button>';
-      }).join('') + '</div><p class="sum">' + (nd ? 'You have <b>' + nd + '</b> of ' + T.packs.length + ' envelopes ' + '🧧'.repeat(nd) : 'No envelopes yet. Start with number 1!') + '</p>' +
+        return (i % 3 ? '' : '<img class="branch b3' + (i ? '' : ' b1') + '" src="' + ui('branch') + '" alt="">') + (i % 2 ? '' : '<img class="branch b2" src="' + ui('branch') + '" alt="">') + '<button class="pack ' + c + '" data-n="' + p.n + '"' + (c === 'lock' ? ' disabled' : '') + '>' + env(c, p.n) + '<span class="tag"><b>' + p.n + '. ' + esc(p.title) + '</b><small>' + (s.done ? '✓ Done · ' + s.first + '/' + p.qs.length : c === 'lock' ? (over() && o ? 'Finished' : 'Opens ' + dm(p.open)) : s.i ? 'Go on · ' + (s.i) + '/' + p.qs.length : 'Open me') + '</small></span></button>';
+      }).join('') + '</div><p class="sum">' + (nd ? 'You have <b>' + nd + '</b> of ' + T.packs.length + ' envelopes' : 'No envelopes yet. Start with number 1!') + '</p>' +
       (FREE ? '<p class="sum"><button class="btn lite" id="all">👁 All questions + answers</button></p>' : '') + '<p class="sum"><a class="back" href="' + T.home + '">← Back to my homework</a></p>';
     $$('.pack', app).forEach(function (b) { b.onclick = function () { start(+b.dataset.n); }; });
     if ($('#all')) $('#all').onclick = all;
     T.packs.forEach(function (p) { var s = load(p.n); if (s && s.done && !s.sent) send(p, s); });
   }
+  function petals() { var h = '<div class="petals" aria-hidden="true">'; for (var i = 0; i < 12; i++) h += '<i style="left:' + (i * 8.3 + 2) + '%;animation-delay:-' + (i * 1.7 % 12).toFixed(1) + 's;animation-duration:' + (10 + i % 5 * 1.6) + 's"' + (i % 2 ? ' class="pk"' : '') + '></i>'; return h + '</div>'; }
   /* ================= làm bài ================= */
-  var P, S, R; // bao, trạng thái đã lưu, câu đang làm
+  var SD = '', P, S, R; // bao, trạng thái đã lưu, câu đang làm
   function start(n) {
     P = T.packs.filter(function (p) { return p.n === n; })[0]; S = load(n);
-    if (!S || S.done || S.q.length !== P.qs.length) S = { i: 0, q: P.qs.map(function () { return { w: [], s: 0 }; }), again: null, at: new Date().toISOString(), old: S && S.done ? { first: S.first, sent: S.sent, done: S.done } : null };
+    if (!S || S.done || S.q.length !== P.qs.length) { var o = S && S.done ? { first: S.first, sent: S.sent, done: S.done } : null; S = fresh(); S.old = o; }
     document.body.className = 'play'; next();
   }
   function next() {
@@ -54,25 +66,25 @@
     finish();
   }
   function between() {
-    app.innerHTML = '<section class="card mid"><div class="big">💪</div><h2>One more time!</h2><p>Let’s fix ' + S.again.length + (S.again.length > 1 ? ' questions' : ' question') + '.</p><p class="vn">Làm lại mấy câu lúc nãy chưa đúng nha.</p><button class="btn" id="go">Go</button></section>';
+    app.innerHTML = '<section class="card mid"><img class="goat" src="' + ui('goat') + '" alt=""><h2>One more time!</h2><p>Let’s fix ' + S.again.length + (S.again.length > 1 ? ' questions' : ' question') + '.</p><p class="vn">Làm lại mấy câu lúc nãy chưa đúng nha. Đúng hết mới mở được bao.</p><button class="btn" id="go">Go</button></section>';
     $('#go').onclick = next;
   }
-  function bar(again) { var n = again ? S.again.length : P.qs.length, i = again ? S.ai : S.i; return '<header><button class="x" id="x" aria-label="Back">←</button><div class="prog"><i style="width:' + Math.round(i / n * 100) + '%"></i></div><span>' + (i + 1) + '/' + n + '</span></header>'; }
+  function bar(again) { var n = again ? S.q.filter(function (r) { return r.w.length; }).length : P.qs.length, left = again ? S.again.length - S.ai : 0, i = again ? n - left : S.i; return '<header><button class="x" id="x" aria-label="Back">←</button><div class="prog"><i style="width:' + Math.round(i / n * 100) + '%"></i></div><span>' + (again ? left + ' left' : (i + 1) + '/' + n) + '</span></header>'; }
   var ASK = { tap: 'Listen and tap', pic: 'Listen. Tap the picture', spell: 'Listen. Spell the word', gap: 'Choose the word', order: 'Make the sentence' };
-  function show(q, i, again) {
-    R = { q: q, i: i, again: again, wrong: 0, t: Date.now(), lock: true };
+  function show(q, i, again, wr) {
+    R = { q: q, i: i, again: again, wrong: wr || 0, t: Date.now(), u: 1e15, lock: true }; SD = again ? '~' + S.ai : ''; // vòng sửa: xáo lại chỗ, không nhớ vị trí được
     var h = bar(again) + '<section class="card q-' + q.t + '"><div class="ask"><h2>' + ASK[q.t] + '</h2>' + (srcOf(q) && q.t !== 'gap' && q.t !== 'order' ? '<button class="btn play" id="play">🔊 Listen</button>' : '') + '</div><p class="say" id="say"></p>' + body(q) + '<div class="foot" id="foot"></div></section>';
     app.innerHTML = h; $('#x').onclick = function () { stop(); home(); }; scrollTo(0, 0);
     bind(q);
-    var pb = $('#play'), un = function () { R.lock = false; app.classList.remove('wait'); if (pb) pb.textContent = '🔊 Again'; };
+    var pb = $('#play'), un = function () { R.lock = false; R.u = Date.now(); app.classList.remove('wait'); if (pb) pb.textContent = '🔊 Again'; };
     if (pb) { app.classList.add('wait'); pb.onclick = function () { play(srcOf(q), un); }; var me = R; setTimeout(function () { if (R === me) play(srcOf(q), function () { if (R === me) un(); }); }, 450); } else un();
   }
   function body(q) {
     if (q.t === 'tap') return '<div class="scene" id="scene"><img src="' + T.dir + P.img + '" alt="">' + '</div>';
-    if (q.t === 'pic') return '<div class="pics">' + mix([q.w].concat(q.opts), q.w + P.n).map(function (w) { return '<button class="pic" data-v="' + w + '"><img src="' + picSrc(w) + '" alt=""></button>'; }).join('') + '</div>';
-    if (q.t === 'spell') { var L = label(q.w).split(''); return '<div class="sp"><img src="' + picSrc(q.w) + '" alt=""><div class="slots">' + L.map(function () { return '<i></i>'; }).join('') + '</div><div class="tiles">' + mix(L.concat(q.x.split('')), q.w + 'sp').map(function (c) { return '<button class="tile">' + c + '</button>'; }).join('') + '</div></div>'; }
-    if (q.t === 'gap') return '<p class="sen">' + esc(q.s).replace('___', '<span class="hole">&nbsp;</span>') + '</p><div class="opts">' + mix([q.g].concat(q.x), q.s).map(function (w) { return '<button class="opt" data-v="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>';
-    var W = q.s.split(' '); return '<div class="line" id="line"></div><div class="opts">' + mix(W, q.s + '!').map(function (w) { return '<button class="opt wd">' + esc(w) + '</button>'; }).join('') + '</div>';
+    if (q.t === 'pic') return '<div class="pics">' + mix([q.w].concat(q.opts), q.w + P.n + SD).map(function (w) { return '<button class="pic" data-v="' + w + '"><img src="' + picSrc(w) + '" alt=""></button>'; }).join('') + '</div>';
+    if (q.t === 'spell') { var L = label(q.w).split(''); return '<div class="sp"><img src="' + picSrc(q.w) + '" alt=""><div class="slots">' + L.map(function () { return '<i></i>'; }).join('') + '</div><div class="tiles">' + mix(L.concat(q.x.split('')), q.w + 'sp' + SD).map(function (c) { return '<button class="tile">' + c + '</button>'; }).join('') + '</div></div>'; }
+    if (q.t === 'gap') return '<p class="sen">' + esc(q.s).replace('___', '<span class="hole">&nbsp;</span>') + '</p><div class="opts">' + mix([q.g].concat(q.x), q.s + SD).map(function (w) { return '<button class="opt" data-v="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>';
+    var W = q.s.split(' '); return '<div class="line" id="line"></div><div class="opts">' + mix(W, q.s + '!' + SD).map(function (w) { return '<button class="opt wd">' + esc(w) + '</button>'; }).join('') + '</div>';
   }
   function bind(q) {
     if (q.t === 'tap') {
@@ -106,10 +118,11 @@
   function answer(ok, v, undo) {
     var q = R.q, me = R; R.lock = true;
     if (!ok) {
-      R.wrong++; if (!R.again) { S.q[R.i].w.push(String(v).slice(0, 40)); save(P.n, S); } // lưu ngay: thoát giữa chừng vẫn tính là sai lần 1
+      if (quick(q)) S.fast = (S.fast || 0) + 1; var rest = quick(q) && (S.fast % 2 === 0 || S.fast >= MAXFAST); R.wrong++; if (!R.again) { S.q[R.i].w.push(String(v).slice(0, 40)); } save(P.n, S); // lưu ngay: thoát giữa chừng vẫn tính là sai lần 1
       var c = $('.card', app); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
-      if (R.wrong >= 3) return setTimeout(function () { if (R === me) reveal(q); }, 900);
-      setTimeout(function () { if (R !== me) return; if (undo) undo(); $$('.ring.no', app).forEach(function (x) { x.remove(); }); var go = function () { if (R === me) R.lock = false; }; if (srcOf(q) && q.t !== 'gap' && q.t !== 'order') play(srcOf(q), go); else go(); }, 1100); return;
+      if (rest && (S.fast >= MAXFAST || R.wrong < tries(q))) return setTimeout(function () { if (R === me) slow(); }, 900);
+      if (R.wrong >= tries(q)) return setTimeout(function () { if (R === me) reveal(q); }, 900);
+      setTimeout(function () { if (R !== me) return; if (undo) undo(); $$('.ring.no', app).forEach(function (x) { x.remove(); }); var go = function () { if (R === me) { R.lock = false; R.u = Date.now(); } }; if (srcOf(q) && q.t !== 'gap' && q.t !== 'order') play(srcOf(q), go); else go(); }, R.wrong > 1 ? 2200 : 1100); return;
     }
     good(q);
   }
@@ -119,8 +132,8 @@
   }
   function good(q, shown) {
     if (!R.again) S.q[R.i].s = Math.min(600, Math.round((Date.now() - R.t) / 1000));
-    if (R.again) S.ai++; else S.i++; save(P.n, S);
-    var t = fullText(q); $('#say').innerHTML = (shown ? '👉 ' : '✓ ') + esc(t); $('#say').classList.add(shown ? 'see' : 'yes');
+    if (R.again) { if (shown) S.again.push(R.i); S.ai++; } else S.i++; save(P.n, S);
+    var t = fullText(q); $('#say').innerHTML = (shown ? '👉 ' : '✓ ') + esc(t) + (shown && R.again ? ' <small>We’ll try this one again.</small>' : ''); $('#say').classList.add(shown ? 'see' : 'yes');
     if (q.t === 'gap') { var h = $('.hole', app); h.textContent = q.g; h.classList.add('ok'); }
     if (srcOf(q)) play(srcOf(q));
     $('#foot').innerHTML = '<button class="btn" id="nx">Next ▶</button>'; $('#nx').onclick = next; $('#nx').scrollIntoView({ block: 'nearest' });
@@ -130,8 +143,9 @@
     if (S.old) { S = Object.assign(S, { first: Math.max(first, S.old.first), done: S.old.done, sent: S.old.sent, old: null }); } else { S.first = first; S.done = new Date().toISOString(); S.sent = false; }
     save(P.n, S);
     var nd = T.packs.filter(function (p) { var s = load(p.n); return s && s.done; }).length;
-    app.innerHTML = '<section class="card mid fin">' + env('done', P.n) + '<h2>Envelope ' + P.n + ' is yours!</h2><p class="sc">' + first + '/' + P.qs.length + ' right the first time</p><p class="coin">🪙 +50</p><p>You have <b>' + nd + '</b> of ' + T.packs.length + ' envelopes.</p><p class="vn">Đi học lại, cô sẽ lì xì theo số bao em đã mở.</p><p class="st" id="st"></p><button class="btn" id="hm">OK</button></section>';
-    $('#hm').onclick = home; confetti(); send(P, S);
+    app.innerHTML = '<section class="card mid fin"><h2 id="ft">Tap your envelope!</h2><button class="gift" id="gift">' + env('', P.n) + '</button><div id="res" hidden><p class="sc">' + first + '/' + P.qs.length + ' right the first time</p><p class="coin"><img src="' + ui('coins') + '" alt=""> +50 coins</p><p>You have <b>' + nd + '</b> of ' + T.packs.length + ' envelopes.</p><p class="vn">Đi học lại, cô sẽ lì xì theo số bao em đã mở.</p></div><p class="st" id="st"></p><button class="btn" id="hm" hidden>OK</button></section>';
+    $('#gift').onclick = function () { this.onclick = null; this.innerHTML = env('done', P.n); this.classList.add('pop'); $('#ft').textContent = 'Envelope ' + P.n + ' is yours!'; $('#res').hidden = $('#hm').hidden = false; confetti(); };
+    $('#hm').onclick = home; send(P, S);
   }
   function confetti() { for (var i = 0; i < 36; i++) { var d = document.createElement('i'); d.className = 'cf'; d.style.cssText = 'left:' + (i * 2.8) + '%;background:' + ['#ffcf3f', '#ff5b4d', '#ff9ec0', '#fff'][i % 4] + ';animation-delay:' + (i % 9) * .09 + 's'; document.body.appendChild(d); setTimeout(function (x) { x.remove(); }, 3200, d); } }
   /* ---- gửi: máy chủ cộng 50 xu (mỗi bao 1 lần) + ghi tab cho cô ---- */
@@ -140,7 +154,7 @@
     var el = function (t) { var e = $('#st'); if (e) e.textContent = t; };
     if (FREE) return el('Preview: nothing is saved or sent.');
     if (s.sent || busy[p.n] || !YA) return; busy[p.n] = 1; el('Sending…');
-    fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ app: 'tet', token: YA.token(), cls: T.cls, pack: p.n, first: s.first, total: p.qs.length, startedAt: s.at, endedAt: s.done, items: s.q.map(function (r, i) { return { q: fullText(p.qs[i]), w: r.w.slice(0, 3), s: r.s }; }) }) })
+    fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ app: 'tet', token: YA.token(), cls: T.cls, pack: p.n, first: s.first, total: p.qs.length, startedAt: s.at, endedAt: s.done, fast: (s.fast || 0) + (s.fsum || 0), re: s.re || 0, items: s.q.map(function (r, i) { return { q: fullText(p.qs[i]), w: r.w.slice(0, 3), s: r.s }; }) }) })
       .then(function (r) { return r.json(); }).then(function (j) {
         busy[p.n] = 0; if (!j.ok && j.auth && !n) return YA.authFailed(T.login).then(function () { send(p, s, 1); });
         if (!j.ok) throw new Error(j.error || 'server'); var c = load(p.n); if (c) { c.sent = true; save(p.n, c); } s.sent = true; el('✓ Your teacher got it.');
