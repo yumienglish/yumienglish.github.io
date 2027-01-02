@@ -768,6 +768,37 @@
   }
   if (ready()) syncOnLoad();
 
+  /* ---------------- 🎁 LUCKY DRAW (cô 2/1/2027) ----------------
+   * Nộp bài lần 1 xong → hiện điểm Lucky vừa cộng + còn thiếu mấy điểm. Mọi trang gửi bài bằng fetch({app:'btvn'…}) tới SCRIPT_URL nên bắt ở đây, không phải sửa từng trang.
+   * Lỗi ở phần này không được ảnh hưởng việc nộp bài. */
+  function luckyCard(j) {
+    var old = document.getElementById('yumi-lucky'); if (old) old.remove();
+    if (!document.getElementById('yumi-lucky-css')) { var st = document.createElement('style'); st.id = 'yumi-lucky-css';
+      st.textContent = '#yumi-lucky{position:fixed;left:50%;top:14px;z-index:2147483000;width:min(360px,calc(100vw - 24px));box-sizing:border-box;padding:14px 44px 14px 16px;border-radius:18px;background:#fff;color:#2b2540;font:600 15px/1.4 inherit;box-shadow:0 10px 34px rgba(30,20,70,.28);border:2px solid #ffd36b;transform:translate(-50%,-150%);transition:transform .45s cubic-bezier(.2,1.2,.4,1)}#yumi-lucky.on{transform:translate(-50%,0)}#yumi-lucky .yl-p{font-size:20px;color:#b45309}#yumi-lucky .yl-up{margin-top:2px;color:#15803d}#yumi-lucky .yl-bar{height:10px;border-radius:9px;background:#f1ecfa;overflow:hidden;margin:9px 0 5px}#yumi-lucky .yl-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffc53d,#ff8a3d)}#yumi-lucky .yl-t{font-size:14px;color:#5b5470}#yumi-lucky button{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:none;color:#8a83a0;font-size:20px;line-height:1;cursor:pointer}@media (prefers-reduced-motion:reduce){#yumi-lucky{transition:none}}';
+      document.head.appendChild(st); }
+    var d = document.createElement('div'), left = j.goal - j.bal, all = j.add + (j.up || 0); d.id = 'yumi-lucky'; d.setAttribute('role', 'status');
+    d.innerHTML = '<b class="yl-p">🎁 +' + all + ' Lucky point' + (all > 1 ? 's' : '') + '</b>' + (j.up ? '<div class="yl-up">⭐ ' + j.up + ' of them for beating your own average!</div>' : '') +
+      '<div class="yl-bar"><i style="width:' + Math.max(3, Math.min(100, j.bal / j.goal * 100)) + '%"></i></div><div class="yl-t">' + (left > 0 ? j.bal + ' / ' + j.goal + ' · ' + left + ' more for a Lucky Draw' : '🎉 You can draw a gift! Tell your teacher.') + '</div><button type="button" aria-label="Close">✕</button>';
+    document.body.appendChild(d); var off = function () { d.classList.remove('on'); setTimeout(function () { d.remove(); }, 500); };
+    d.querySelector('button').onclick = off; setTimeout(function () { d.classList.add('on'); }, 30); setTimeout(off, 14000);
+  }
+  function luckyAfter(title) {
+    var tk = token(); if (!tk) return;
+    rawFetch(SCRIPT_URL + '?action=lucky&t=' + encodeURIComponent(title) + '&token=' + encodeURIComponent(tk)).then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok && j.on && j.add > 0) luckyCard(j); }).catch(function () {});
+  }
+  var rawFetch = window.fetch ? window.fetch.bind(window) : null;
+  if (rawFetch) window.fetch = function (u, o) {
+    var pr = rawFetch.apply(null, arguments);
+    try {
+      var bd = o && o.body; if (typeof u === 'string' && u.indexOf(SCRIPT_URL) === 0 && typeof bd === 'string' && /"app":"btvn"/.test(bd.slice(0, 4000))) {
+        var p = JSON.parse(bd);
+        if (p.app === 'btvn' && !p.action && p.token && Number(p.attempt) !== 2 && p.title) pr.then(function (r) { return r.clone().json(); }).then(function (j) { if (j && j.ok) luckyAfter(p.title); }).catch(function () {});
+      }
+    } catch (_) {}
+    return pr;
+  };
+
   // nạp sẵn avatar.js (nhân vật + tủ đồ) để bảng xếp hạng vẽ được nhân vật
   (function () {
     var src = (document.currentScript ? document.currentScript.src : '');
