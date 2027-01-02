@@ -280,11 +280,11 @@ window.TET = {
     {
      "t": "mc",
      "clip": "a",
-     "q": "Who makes the salad?",
-     "g": "the speaker",
+     "q": "What does the speaker say about his father?",
+     "g": "He can’t cook.",
      "x": [
-      "his mother",
-      "his father"
+      "He cooks the fish.",
+      "He comes home late."
      ],
      "aud": "3-a"
     },
@@ -418,13 +418,13 @@ window.TET = {
     {
      "t": "mc",
      "clip": "a",
-     "q": "What was the problem?",
-     "g": "the weather",
+     "q": "How long did she stay?",
+     "g": "three days",
      "x": [
-      "the food",
-      "the hotel"
+      "five days",
+      "a week"
      ],
-     "h": "It … a lot.",
+     "h": "Only …",
      "aud": "4-a"
     },
     {
@@ -552,15 +552,12 @@ window.TET = {
      "aud": "5-a"
     },
     {
-     "t": "mc",
+     "t": "type",
+     "s": "___",
+     "a": "5:30|5.30|5 30|five thirty|half past five|5:30 am|5:30 a.m",
+     "p": "The sports centre opens at …",
+     "h": "thirteen or thirty?",
      "clip": "b",
-     "q": "The sports centre is next to …",
-     "g": "the river",
-     "x": [
-      "the lake",
-      "the swimming club"
-     ],
-     "h": "“not the …”",
      "aud": "5-b"
     },
     {
