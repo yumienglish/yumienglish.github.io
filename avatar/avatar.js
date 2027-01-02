@@ -62,7 +62,7 @@
     if (LOADING[style]) return LOADING[style];
     LOADING[style] = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = BASE + style + '/catalog.js?v=' + Math.max(window.YUMI_AV_V || 0, 10);
+      s.src = BASE + style + '/catalog.js?v=' + Math.max(window.YUMI_AV_V || 0, 11);
       s.onload = function () { if (CATS[style]) res(CATS[style]); else { delete LOADING[style]; rej(new Error('catalog')); } };
       s.onerror = function () { delete LOADING[style]; rej(new Error('catalog')); };
       document.head.appendChild(s);
@@ -118,7 +118,7 @@
     var shoeIt = o.shoes && cat.items[o.shoes] && !(setIt && setIt.ownShoes) ? cat.items[o.shoes] : null;
     if (!shoeIt && setIt && setIt.ownShoes && setIt.feet) shoeIt = setIt; // bộ có giày riêng + feet (VD Snow Queen KET) → ẩn gót/ngón chân thân lòi ra ngoài giày của bộ (Linh 22/12)
     return order.map(function (slot) {
-      if (slot === 'hairback') { var hb = o.hair && cat.items[o.hair]; return hb && hb.back ? Object.assign({ slot: 'hairback' }, hb.back) : null; }
+      if (slot === 'hairback') { var hb = o.hair && cat.items[o.hair] && variant(cat.items[o.hair], g); return hb && hb.back ? Object.assign({ slot: 'hairback' }, hb.back) : null; }
       var it = o[slot] && cat.items[o[slot]];
       if (slot === 'shoes' && setIt && setIt.ownShoes) return null;
       if (it && slot === 'body' && held && held.nohand && it.nohand) it = Object.assign({}, it, { img: it.nohand });
